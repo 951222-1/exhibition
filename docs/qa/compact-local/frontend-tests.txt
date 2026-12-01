@@ -1,0 +1,206 @@
+
+> test
+> node --test tests/frontend.test.mjs
+
+TAP version 13
+# Subtest: real HTML contains all region options and no attributes on closing tags
+ok 1 - real HTML contains all region options and no attributes on closing tags
+  ---
+  duration_ms: 8.9404
+  type: 'test'
+  ...
+# Subtest: safeURL only permits absolute HTTP and HTTPS URLs
+ok 2 - safeURL only permits absolute HTTP and HTTPS URLs
+  ---
+  duration_ms: 0.3581
+  type: 'test'
+  ...
+# Subtest: eventStatus uses event timezone and inclusive local end dates; unknown dates stay unknown
+ok 3 - eventStatus uses event timezone and inclusive local end dates; unknown dates stay unknown
+  ---
+  duration_ms: 18.7644
+  type: 'test'
+  ...
+# Subtest: filter validation reports invalid and reversed date ranges without erasing input
+ok 4 - filter validation reports invalid and reversed date ranges without erasing input
+  ---
+  duration_ms: 0.2592
+  type: 'test'
+  ...
+# Subtest: filters combine search, OR multi-topics, region, country, city, status and inclusive date overlap
+ok 5 - filters combine search, OR multi-topics, region, country, city, status and inclusive date overlap
+  ---
+  duration_ms: 5.8854
+  type: 'test'
+  ...
+# Subtest: facets derive country/city and every overlapping month from actual events
+ok 6 - facets derive country/city and every overlapping month from actual events
+  ---
+  duration_ms: 0.5808
+  type: 'test'
+  ...
+# Subtest: freshness never mistakes generated or attempt timestamps for a successful update
+ok 7 - freshness never mistakes generated or attempt timestamps for a successful update
+  ---
+  duration_ms: 0.3152
+  type: 'test'
+  ...
+# Subtest: weekly payload stays fresh for 72 hours and becomes stale only beyond its interval plus grace
+ok 8 - weekly payload stays fresh for 72 hours and becomes stale only beyond its interval plus grace
+  ---
+  duration_ms: 0.2857
+  type: 'test'
+  ...
+# Subtest: incomplete or unsafe freshness policy falls back to legacy 48 hours without mutating payloads
+ok 9 - incomplete or unsafe freshness policy falls back to legacy 48 hours without mutating payloads
+  ---
+  duration_ms: 0.7985
+  type: 'test'
+  ...
+# Subtest: loadEvents fetches a relative no-store resource and rejects broken responses with Chinese messages
+ok 10 - loadEvents fetches a relative no-store resource and rejects broken responses with Chinese messages
+  ---
+  duration_ms: 2.081
+  type: 'test'
+  ...
+# Subtest: page is an accessible relative-path directory with all labelled controls and fallback states
+ok 11 - page is an accessible relative-path directory with all labelled controls and fallback states
+  ---
+  duration_ms: 4.7037
+  type: 'test'
+  ...
+# Subtest: compact entry assets and transitive core import share the release cache token
+ok 12 - compact entry assets and transitive core import share the release cache token
+  ---
+  duration_ms: 1.9648
+  type: 'test'
+  ...
+# Subtest: filter markup groups advanced criteria in a closed disclosure without removing basic controls
+ok 13 - filter markup groups advanced criteria in a closed disclosure without removing basic controls
+  ---
+  duration_ms: 1.2262
+  type: 'test'
+  ...
+# Subtest: styles use editorial Explore layout, chosen Chinese fonts, touch targets and keyboard focus
+ok 14 - styles use editorial Explore layout, chosen Chinese fonts, touch targets and keyboard focus
+  ---
+  duration_ms: 0.9538
+  type: 'test'
+  ...
+# Subtest: compact styles reduce whitespace rather than shrinking text and distinguish both primary facts
+ok 15 - compact styles reduce whitespace rather than shrinking text and distinguish both primary facts
+  ---
+  duration_ms: 2.5433
+  type: 'test'
+  ...
+# Subtest: event rendering keeps source text inert, original title and local dates, and warns on stale verification
+ok 16 - event rendering keeps source text inert, original title and local dates, and warns on stale verification
+  ---
+  duration_ms: 4.5225
+  type: 'test'
+  ...
+# Subtest: primary facts show labelled full dates and location outside every disclosure
+ok 17 - primary facts show labelled full dates and location outside every disclosure
+  ---
+  duration_ms: 0.9299
+  type: 'test'
+  ...
+# Subtest: secondary information is in a closed native disclosure while links and warnings stay visible
+ok 18 - secondary information is in a closed native disclosure while links and warnings stay visible
+  ---
+  duration_ms: 1.0358
+  type: 'test'
+  ...
+# Subtest: unknown primary facts remain explicit outside details without fabricated dates or unsafe links
+ok 19 - unknown primary facts remain explicit outside details without fabricated dates or unsafe links
+  ---
+  duration_ms: 2.4798
+  type: 'test'
+  ...
+# Subtest: event warnings use the safe legacy threshold when a caller supplies an invalid age limit
+ok 20 - event warnings use the safe legacy threshold when a caller supplies an invalid age limit
+  ---
+  duration_ms: 2.1402
+  type: 'test'
+  ...
+# Subtest: source panel reports real counts, partial/full success separately and Chinese failure notices
+ok 21 - source panel reports real counts, partial/full success separately and Chinese failure notices
+  ---
+  duration_ms: 1.4283
+  type: 'test'
+  ...
+# Subtest: official catalog exploration reports verified versus pending items and warns on incomplete scans
+ok 22 - official catalog exploration reports verified versus pending items and warns on incomplete scans
+  ---
+  duration_ms: 6.087
+  type: 'test'
+  ...
+# Subtest: source details explain payload cadence and grace without relabelling legacy data as weekly
+ok 23 - source details explain payload cadence and grace without relabelling legacy data as weekly
+  ---
+  duration_ms: 5.3936
+  type: 'test'
+  ...
+# Subtest: directory applies weekly freshness consistently to banner, events and individual sources
+ok 24 - directory applies weekly freshness consistently to banner, events and individual sources
+  ---
+  duration_ms: 6.2053
+  type: 'test'
+  ...
+# Subtest: record-level freshness uses each success timestamp even when the overall payload was just updated
+ok 25 - record-level freshness uses each success timestamp even when the overall payload was just updated
+  ---
+  duration_ms: 10.6091
+  type: 'test'
+  ...
+# Subtest: mobile filter disclosure follows breakpoint changes without resetting any filter values
+ok 26 - mobile filter disclosure follows breakpoint changes without resetting any filter values
+  ---
+  duration_ms: 4.5105
+  type: 'test'
+  ...
+# Subtest: optional filter disclosure tolerates missing views, matchMedia and disclosure nodes
+ok 27 - optional filter disclosure tolerates missing views, matchMedia and disclosure nodes
+  ---
+  duration_ms: 4.6559
+  type: 'test'
+  ...
+# Subtest: directory transitions from loading to actual results and offers a working retry after failure
+ok 28 - directory transitions from loading to actual results and offers a working retry after failure
+  ---
+  duration_ms: 2.8987
+  type: 'test'
+  ...
+# Subtest: filter controls update results, preserve invalid dates, show empty results and reset every criterion
+ok 29 - filter controls update results, preserve invalid dates, show empty results and reset every criterion
+  ---
+  duration_ms: 9.9067
+  type: 'test'
+  ...
+# Subtest: empty official dataset is distinguished from no matching results and never implies a successful update
+ok 30 - empty official dataset is distinguished from no matching results and never implies a successful update
+  ---
+  duration_ms: 0.6836
+  type: 'test'
+  ...
+# Subtest: browser module entry actually boots against document and fetch without a backend dependency
+ok 31 - browser module entry actually boots against document and fetch without a backend dependency
+  ---
+  duration_ms: 11.2969
+  type: 'test'
+  ...
+# Subtest: malformed localized fields are rejected before the UI can leak English runtime errors
+ok 32 - malformed localized fields are rejected before the UI can leak English runtime errors
+  ---
+  duration_ms: 0.5163
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 224.0227

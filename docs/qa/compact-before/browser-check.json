@@ -1,0 +1,571 @@
+{
+  "site": "https://951222-1.github.io/exhibition/",
+  "baseline": true,
+  "checked_at": "2026-12-01T12:17:20.499Z",
+  "isolated_browser_context": true,
+  "browser_zoom_changed": false,
+  "passed": true,
+  "checks": [
+    {
+      "name": "真實資料與筆數一致",
+      "passed": true,
+      "detail": {
+        "events": 9
+      }
+    },
+    {
+      "name": "1280×720 真實100%視窗與無橫溢",
+      "passed": true,
+      "detail": {
+        "width": 1280,
+        "height": 720,
+        "dpr": 1,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "16px",
+        "overflow": false,
+        "first": {
+          "x": 372,
+          "y": 503.046875,
+          "width": 845,
+          "height": 387.546875,
+          "bottom": 890.59375,
+          "right": 1217
+        },
+        "fullCards": 0,
+        "drawer": null,
+        "range": {
+          "x": 488,
+          "y": 695.265625,
+          "width": 729,
+          "height": 44.1875,
+          "bottom": 739.453125,
+          "right": 1217
+        },
+        "location": {
+          "x": 488,
+          "y": 636.96875,
+          "width": 729,
+          "height": 25.5,
+          "bottom": 662.46875,
+          "right": 1217
+        },
+        "venue": {
+          "x": 488,
+          "y": 664.46875,
+          "width": 729,
+          "height": 23.796875,
+          "bottom": 688.265625,
+          "right": 1217
+        },
+        "rangeContrast": {
+          "color": "rgb(37, 60, 52)",
+          "background": "rgb(247, 245, 239)",
+          "ratio": 10.85442835824767
+        },
+        "locationContrast": {
+          "color": "rgb(37, 60, 52)",
+          "background": "rgb(247, 245, 239)",
+          "ratio": 10.85442835824767
+        }
+      }
+    },
+    {
+      "name": "1366×768 真實100%視窗與無橫溢",
+      "passed": true,
+      "detail": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "16px",
+        "overflow": false,
+        "first": {
+          "x": 372,
+          "y": 506.28125,
+          "width": 931,
+          "height": 389.796875,
+          "bottom": 896.078125,
+          "right": 1303
+        },
+        "fullCards": 0,
+        "drawer": null,
+        "range": {
+          "x": 488,
+          "y": 700.75,
+          "width": 815,
+          "height": 44.1875,
+          "bottom": 744.9375,
+          "right": 1303
+        },
+        "location": {
+          "x": 488,
+          "y": 642.453125,
+          "width": 815,
+          "height": 25.5,
+          "bottom": 667.953125,
+          "right": 1303
+        },
+        "venue": {
+          "x": 488,
+          "y": 669.953125,
+          "width": 815,
+          "height": 23.796875,
+          "bottom": 693.75,
+          "right": 1303
+        },
+        "rangeContrast": {
+          "color": "rgb(37, 60, 52)",
+          "background": "rgb(247, 245, 239)",
+          "ratio": 10.85442835824767
+        },
+        "locationContrast": {
+          "color": "rgb(37, 60, 52)",
+          "background": "rgb(247, 245, 239)",
+          "ratio": 10.85442835824767
+        }
+      }
+    },
+    {
+      "name": "1024×600 真實100%視窗與無橫溢",
+      "passed": true,
+      "detail": {
+        "width": 1024,
+        "height": 600,
+        "dpr": 1,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "16px",
+        "overflow": false,
+        "first": {
+          "x": 306,
+          "y": 495.796875,
+          "width": 675,
+          "height": 384.8125,
+          "bottom": 880.609375,
+          "right": 981
+        },
+        "fullCards": 0,
+        "drawer": null,
+        "range": {
+          "x": 396,
+          "y": 685.28125,
+          "width": 585,
+          "height": 44.1875,
+          "bottom": 729.46875,
+          "right": 981
+        },
+        "location": {
+          "x": 396,
+          "y": 626.984375,
+          "width": 585,
+          "height": 25.5,
+          "bottom": 652.484375,
+          "right": 981
+        },
+        "venue": {
+          "x": 396,
+          "y": 654.484375,
+          "width": 585,
+          "height": 23.796875,
+          "bottom": 678.28125,
+          "right": 981
+        },
+        "rangeContrast": {
+          "color": "rgb(37, 60, 52)",
+          "background": "rgb(247, 245, 239)",
+          "ratio": 10.85442835824767
+        },
+        "locationContrast": {
+          "color": "rgb(37, 60, 52)",
+          "background": "rgb(247, 245, 239)",
+          "ratio": 10.85442835824767
+        }
+      }
+    },
+    {
+      "name": "924×526 真實100%視窗與無橫溢",
+      "passed": true,
+      "detail": {
+        "width": 924,
+        "height": 526,
+        "dpr": 1,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "16px",
+        "overflow": false,
+        "first": {
+          "x": 306,
+          "y": 495.796875,
+          "width": 575,
+          "height": 412.5625,
+          "bottom": 908.359375,
+          "right": 881
+        },
+        "fullCards": 0,
+        "drawer": null,
+        "range": {
+          "x": 396,
+          "y": 685.28125,
+          "width": 485,
+          "height": 44.1875,
+          "bottom": 729.46875,
+          "right": 881
+        },
+        "location": {
+          "x": 396,
+          "y": 626.984375,
+          "width": 485,
+          "height": 25.5,
+          "bottom": 652.484375,
+          "right": 881
+        },
+        "venue": {
+          "x": 396,
+          "y": 654.484375,
+          "width": 485,
+          "height": 23.796875,
+          "bottom": 678.28125,
+          "right": 881
+        },
+        "rangeContrast": {
+          "color": "rgb(37, 60, 52)",
+          "background": "rgb(247, 245, 239)",
+          "ratio": 10.85442835824767
+        },
+        "locationContrast": {
+          "color": "rgb(37, 60, 52)",
+          "background": "rgb(247, 245, 239)",
+          "ratio": 10.85442835824767
+        }
+      }
+    },
+    {
+      "name": "390×844 真實100%視窗與無橫溢",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "16px",
+        "overflow": false,
+        "first": {
+          "x": 18,
+          "y": 1391.328125,
+          "width": 354,
+          "height": 399.6875,
+          "bottom": 1791.015625,
+          "right": 372
+        },
+        "fullCards": 0,
+        "drawer": null,
+        "range": {
+          "x": 94,
+          "y": 1576.65625,
+          "width": 278,
+          "height": 44.1875,
+          "bottom": 1620.84375,
+          "right": 372
+        },
+        "location": {
+          "x": 94,
+          "y": 1518.359375,
+          "width": 278,
+          "height": 25.5,
+          "bottom": 1543.859375,
+          "right": 372
+        },
+        "venue": {
+          "x": 94,
+          "y": 1545.859375,
+          "width": 278,
+          "height": 23.796875,
+          "bottom": 1569.65625,
+          "right": 372
+        },
+        "rangeContrast": {
+          "color": "rgb(37, 60, 52)",
+          "background": "rgb(247, 245, 239)",
+          "ratio": 10.85442835824767
+        },
+        "locationContrast": {
+          "color": "rgb(37, 60, 52)",
+          "background": "rgb(247, 245, 239)",
+          "ratio": 10.85442835824767
+        }
+      }
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 720,
+      "dpr": 1,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "16px",
+      "overflow": false,
+      "first": {
+        "x": 372,
+        "y": 503.046875,
+        "width": 845,
+        "height": 387.546875,
+        "bottom": 890.59375,
+        "right": 1217
+      },
+      "fullCards": 0,
+      "drawer": null,
+      "range": {
+        "x": 488,
+        "y": 695.265625,
+        "width": 729,
+        "height": 44.1875,
+        "bottom": 739.453125,
+        "right": 1217
+      },
+      "location": {
+        "x": 488,
+        "y": 636.96875,
+        "width": 729,
+        "height": 25.5,
+        "bottom": 662.46875,
+        "right": 1217
+      },
+      "venue": {
+        "x": 488,
+        "y": 664.46875,
+        "width": 729,
+        "height": 23.796875,
+        "bottom": 688.265625,
+        "right": 1217
+      },
+      "rangeContrast": {
+        "color": "rgb(37, 60, 52)",
+        "background": "rgb(247, 245, 239)",
+        "ratio": 10.85442835824767
+      },
+      "locationContrast": {
+        "color": "rgb(37, 60, 52)",
+        "background": "rgb(247, 245, 239)",
+        "ratio": 10.85442835824767
+      }
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "16px",
+      "overflow": false,
+      "first": {
+        "x": 372,
+        "y": 506.28125,
+        "width": 931,
+        "height": 389.796875,
+        "bottom": 896.078125,
+        "right": 1303
+      },
+      "fullCards": 0,
+      "drawer": null,
+      "range": {
+        "x": 488,
+        "y": 700.75,
+        "width": 815,
+        "height": 44.1875,
+        "bottom": 744.9375,
+        "right": 1303
+      },
+      "location": {
+        "x": 488,
+        "y": 642.453125,
+        "width": 815,
+        "height": 25.5,
+        "bottom": 667.953125,
+        "right": 1303
+      },
+      "venue": {
+        "x": 488,
+        "y": 669.953125,
+        "width": 815,
+        "height": 23.796875,
+        "bottom": 693.75,
+        "right": 1303
+      },
+      "rangeContrast": {
+        "color": "rgb(37, 60, 52)",
+        "background": "rgb(247, 245, 239)",
+        "ratio": 10.85442835824767
+      },
+      "locationContrast": {
+        "color": "rgb(37, 60, 52)",
+        "background": "rgb(247, 245, 239)",
+        "ratio": 10.85442835824767
+      }
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "dpr": 1,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "16px",
+      "overflow": false,
+      "first": {
+        "x": 306,
+        "y": 495.796875,
+        "width": 675,
+        "height": 384.8125,
+        "bottom": 880.609375,
+        "right": 981
+      },
+      "fullCards": 0,
+      "drawer": null,
+      "range": {
+        "x": 396,
+        "y": 685.28125,
+        "width": 585,
+        "height": 44.1875,
+        "bottom": 729.46875,
+        "right": 981
+      },
+      "location": {
+        "x": 396,
+        "y": 626.984375,
+        "width": 585,
+        "height": 25.5,
+        "bottom": 652.484375,
+        "right": 981
+      },
+      "venue": {
+        "x": 396,
+        "y": 654.484375,
+        "width": 585,
+        "height": 23.796875,
+        "bottom": 678.28125,
+        "right": 981
+      },
+      "rangeContrast": {
+        "color": "rgb(37, 60, 52)",
+        "background": "rgb(247, 245, 239)",
+        "ratio": 10.85442835824767
+      },
+      "locationContrast": {
+        "color": "rgb(37, 60, 52)",
+        "background": "rgb(247, 245, 239)",
+        "ratio": 10.85442835824767
+      }
+    },
+    {
+      "width": 924,
+      "height": 526,
+      "dpr": 1,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "16px",
+      "overflow": false,
+      "first": {
+        "x": 306,
+        "y": 495.796875,
+        "width": 575,
+        "height": 412.5625,
+        "bottom": 908.359375,
+        "right": 881
+      },
+      "fullCards": 0,
+      "drawer": null,
+      "range": {
+        "x": 396,
+        "y": 685.28125,
+        "width": 485,
+        "height": 44.1875,
+        "bottom": 729.46875,
+        "right": 881
+      },
+      "location": {
+        "x": 396,
+        "y": 626.984375,
+        "width": 485,
+        "height": 25.5,
+        "bottom": 652.484375,
+        "right": 881
+      },
+      "venue": {
+        "x": 396,
+        "y": 654.484375,
+        "width": 485,
+        "height": 23.796875,
+        "bottom": 678.28125,
+        "right": 881
+      },
+      "rangeContrast": {
+        "color": "rgb(37, 60, 52)",
+        "background": "rgb(247, 245, 239)",
+        "ratio": 10.85442835824767
+      },
+      "locationContrast": {
+        "color": "rgb(37, 60, 52)",
+        "background": "rgb(247, 245, 239)",
+        "ratio": 10.85442835824767
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "16px",
+      "overflow": false,
+      "first": {
+        "x": 18,
+        "y": 1391.328125,
+        "width": 354,
+        "height": 399.6875,
+        "bottom": 1791.015625,
+        "right": 372
+      },
+      "fullCards": 0,
+      "drawer": null,
+      "range": {
+        "x": 94,
+        "y": 1576.65625,
+        "width": 278,
+        "height": 44.1875,
+        "bottom": 1620.84375,
+        "right": 372
+      },
+      "location": {
+        "x": 94,
+        "y": 1518.359375,
+        "width": 278,
+        "height": 25.5,
+        "bottom": 1543.859375,
+        "right": 372
+      },
+      "venue": {
+        "x": 94,
+        "y": 1545.859375,
+        "width": 278,
+        "height": 23.796875,
+        "bottom": 1569.65625,
+        "right": 372
+      },
+      "rangeContrast": {
+        "color": "rgb(37, 60, 52)",
+        "background": "rgb(247, 245, 239)",
+        "ratio": 10.85442835824767
+      },
+      "locationContrast": {
+        "color": "rgb(37, 60, 52)",
+        "background": "rgb(247, 245, 239)",
+        "ratio": 10.85442835824767
+      }
+    }
+  ],
+  "errors": [],
+  "resource_failures": []
+}

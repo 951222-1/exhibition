@@ -1,4 +1,4 @@
-import {safeURL, isDate, eventStatus, isStale, freshnessPolicy, dataHealth, filterEvents, getFacets, loadEvents} from './core.mjs?v=weekly-discovery-1';
+import {safeURL, isDate, eventStatus, isStale, freshnessPolicy, dataHealth, filterEvents, getFacets, loadEvents} from './core.mjs?v=compact-list-1';
 
 export function renderSources(doc, data, now = new Date()) {
   const health = dataHealth(data,now);
@@ -86,22 +86,33 @@ export function renderEvent(doc, event, now = new Date(), maxAgeHours = 48) {
   const heading = element(doc,'h3');
   heading.append(externalLink(doc,event.title,event.official_url));
   content.append(kicker,heading);
-  if (event.title_original && event.title_original !== event.title) content.append(element(doc,'p','event-original',event.title_original));
-  content.append(element(doc,'p','event-location',[event.country,event.city].filter(Boolean).join(' · ') || '地點待公布'),element(doc,'p','event-venue',event.venue || '場地待公布'));
+  const facts = element(doc,'div','event-facts');
   const range = element(doc,'p','event-range');
+  range.append(element(doc,'span','fact-label','展期'));
   if (datesKnown) {
     const start = element(doc,'time','',event.start_date); start.dateTime = event.start_date;
     const end = element(doc,'time','',event.end_date); end.dateTime = event.end_date;
     range.append(start,element(doc,'span','',' — '),end);
-  } else range.textContent = '日期待確認';
-  range.append(element(doc,'span','event-timezone',`展覽當地日期 · ${event.timezone || '時區待確認'}`));
-  content.append(range);
-  if (event.summary) content.append(element(doc,'p','event-summary',event.summary));
+  } else range.append(element(doc,'span','','日期待確認'));
+  const location = element(doc,'div','event-place');
+  const locality = element(doc,'p','event-location');
+  locality.append(element(doc,'span','fact-label','地點'),element(doc,'span','',[event.country,event.city].filter(Boolean).join(' · ') || '地點待公布'));
+  location.append(locality,element(doc,'p','event-venue',event.venue || '場地待公布'));
+  facts.append(range,location);
+  content.append(facts);
+  const actions = element(doc,'div','event-actions');
+  actions.append(externalLink(doc,'官方網站',event.official_url),externalLink(doc,'公告來源',event.source_url));
+  const details = element(doc,'details','event-details');
+  details.append(element(doc,'summary','','更多資訊'));
+  if (event.title_original && event.title_original !== event.title) details.append(element(doc,'p','event-original',event.title_original));
+  if (event.summary) details.append(element(doc,'p','event-summary',event.summary));
+  details.append(element(doc,'p','event-timezone',`展覽當地日期 · ${event.timezone || '時區待確認'}`));
   const meta = element(doc,'div','event-meta');
-  meta.append(externalLink(doc,'官方網站',event.official_url),externalLink(doc,'公告來源',event.source_url));
   if (event.organizer) meta.append(element(doc,'span','',`主辦：${event.organizer}`));
   meta.append(element(doc,'span','event-verified',`最後成功查核：${instant(event.last_verified_at)}`));
-  content.append(meta);
+  details.append(meta);
+  actions.append(details);
+  content.append(actions);
   const warnings = [];
   if (isStale(event.last_verified_at,now,maxAgeHours)) warnings.push(staleMessage(maxAgeHours));
   if (event.source_status === 'error') warnings.push('本來源本次查核失敗，顯示上次成功資料。');
@@ -112,6 +123,13 @@ export function renderEvent(doc, event, now = new Date(), maxAgeHours = 48) {
 
 export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new Date()} = {}) {
   const get = id=>doc.getElementById(id);
+  const disclosure = get('filter-disclosure');
+  if (disclosure && typeof doc.defaultView?.matchMedia === 'function') {
+    const mobile = doc.defaultView.matchMedia('(max-width: 760px)');
+    const syncDisclosure = ()=>{disclosure.open = !mobile.matches;};
+    syncDisclosure();
+    mobile.addEventListener?.('change',syncDisclosure);
+  }
   let data = null;
   let pending = false;
   function setMenu(id, label, items) {

@@ -147,24 +147,73 @@ test('page is an accessible relative-path directory with all labelled controls a
   assert.doesNotMatch(html,/fonts\.google|cdn\./);
 });
 
-test('weekly entry assets and transitive core import share the release cache token',async()=>{
+test('compact entry assets and transitive core import share the release cache token',async()=>{
   const html=await file('../index.html');
   const app=await file('../assets/app.js');
-  assert.match(html,/src="\.\/assets\/app\.js\?v=weekly-discovery-1"/);
-  assert.match(html,/href="\.\/assets\/style\.css\?v=weekly-discovery-1"/);
-  assert.match(app,/from '\.\/core\.mjs\?v=weekly-discovery-1'/);
+  const tests=await file('./frontend.test.mjs');
+  assert.match(html,/src="\.\/assets\/app\.js\?v=compact-list-1"/);
+  assert.match(html,/href="\.\/assets\/style\.css\?v=compact-list-1"/);
+  assert.match(app,/from '\.\/core\.mjs\?v=compact-list-1'/);
+  assert.match(tests,/import\('\.\.\/assets\/app\.js\?v=compact-list-1'\)/);
+});
+
+test('filter markup groups advanced criteria in a closed disclosure without removing basic controls',async()=>{
+  const html=await file('../index.html');
+  assert.match(html,/<details\b[^>]*id="filter-disclosure"[^>]*\bopen(?:\s|>)/);
+  assert.match(html,/<summary\b[^>]*class="filter-toggle"[^>]*>篩選展覽/);
+  const advanced=html.match(/<details\b([^>]*class="advanced-filters"[^>]*)>([\s\S]*?)<\/details>/);
+  assert.ok(advanced,'date range and status have native progressive disclosure');
+  assert.doesNotMatch(advanced[1],/\bopen\b/);
+  assert.match(advanced[2],/<summary>日期範圍與狀態<\/summary>/);
+  for(const id of ['from','to','status']) assert.match(advanced[2],new RegExp('id="'+id+'"'));
+  for(const id of ['q','region','country','city','month']) {
+    assert.match(html,new RegExp('id="'+id+'"'));
+    assert.doesNotMatch(advanced[2],new RegExp('id="'+id+'"'));
+  }
+  assert.match(html,/<h1 id="page-title">查找醫療照護展覽<\/h1>/);
+  assert.doesNotMatch(html,/把照護的下一步|放進行事曆/);
 });
 
 test('styles use editorial Explore layout, chosen Chinese fonts, touch targets and keyboard focus',async()=>{
   const css=await file('../assets/style.css');
   assert.match(css,/Microsoft JhengHei/);
   assert.match(css,/Noto Sans TC/);
-  assert.match(css,/grid-template-columns:\s*280px\s+minmax\(0,\s*1fr\)/);
+  assert.match(css,/grid-template-columns:\s*230px\s+minmax\(0,\s*1fr\)/);
   assert.match(css,/min-height:\s*44px/);
   assert.match(css,/:focus-visible/);
   assert.match(css,/@media\s*\(max-width:\s*760px\)/);
   assert.match(css,/\[hidden\]/);
   assert.doesNotMatch(css,/@import|linear-gradient|backdrop-filter/);
+});
+
+test('compact styles reduce whitespace rather than shrinking text and distinguish both primary facts',async()=>{
+  const css=await file('../assets/style.css');
+  const rule=selector=>css.match(new RegExp('(?:^|\\n)'+selector.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*\\{([^}]+)\\}'))?.[1] || '';
+  assert.match(rule('body'),/font-size:\s*16px/);
+  assert.match(rule('.page-width'),/width:\s*min\(1440px,\s*calc\(100% - 48px\)\)/);
+  assert.match(rule('.masthead'),/padding-block:\s*8px/);
+  assert.match(rule('.intro'),/padding-block:\s*12px/);
+  assert.match(rule('.directory-layout'),/gap:\s*24px/);
+  assert.match(rule('.directory-toolbar'),/margin-bottom:\s*10px/);
+  assert.match(rule('.notice'),/padding:\s*6px 10px/);
+  assert.match(rule('.event-row'),/padding-block:\s*8px/);
+  assert.match(rule('.date-day'),/font-size:\s*24px/);
+  assert.match(rule('.event-facts'),/repeat\(auto-fit,\s*minmax\(min\(100%,\s*260px\),\s*1fr\)\)/);
+  assert.match(rule('.event-range'),/color:\s*var\(--date-ink\)/);
+  assert.match(rule('.event-range'),/background:\s*var\(--date-bg\)/);
+  assert.match(rule('.event-place'),/color:\s*var\(--place-ink\)/);
+  assert.match(rule('.event-place'),/background:\s*var\(--place-bg\)/);
+  assert.match(rule('.event-actions'),/flex-wrap:\s*wrap/);
+  assert.match(rule('.event-details[open]'),/flex-basis:\s*100%/);
+  assert.match(css,/\.event-details > summary[^}]*min-height:\s*44px/);
+  assert.match(css,/\.advanced-filters > summary[^}]*min-height:\s*44px/);
+  assert.match(css,/#filter-disclosure > \.filter-toggle\s*\{[^}]*display:\s*none/);
+  const mobile=css.slice(css.indexOf('@media (max-width: 760px)'));
+  assert.match(mobile,/#filter-disclosure > \.filter-toggle\s*\{[^}]*display:\s*list-item/);
+  assert.match(mobile,/\.advanced-filters\s*\{[^}]*grid-column:\s*1 \/ -1/);
+  assert.doesNotMatch(css,/\bzoom\s*:|transform\s*:[^;}]*scale|line-clamp|text-overflow:\s*ellipsis|position:\s*sticky|overflow-x:\s*hidden/i);
+  const html=await file('../index.html');
+  assert.match(html,/<meta name="viewport" content="width=device-width, initial-scale=1">/);
 });
 
 class NodeStub {
@@ -182,7 +231,7 @@ class NodeStub {
 }
 const docStub={createElement:tag=>new NodeStub(tag)};
 const walk=node=>[node,...node.children.flatMap(n=>typeof n==='string'?[]:walk(n))];
-async function ui(){try{return await import('../assets/app.js?v=weekly-discovery-1');}catch(e){if(e.code==='ERR_MODULE_NOT_FOUND')return {};throw e;}}
+async function ui(){try{return await import('../assets/app.js?v=compact-list-1');}catch(e){if(e.code==='ERR_MODULE_NOT_FOUND')return {};throw e;}}
 test('event rendering keeps source text inert, original title and local dates, and warns on stale verification',async()=>{
   const app=await ui();assert.equal(typeof app.renderEvent,'function');
   const row=app.renderEvent(docStub,{...base,title:'<img src=x onerror=alert(1)>',title_original:'Care Expo ORIGINAL',official_url:'javascript:alert(1)',source_url:'https://example.org/source',last_verified_at:'2026-11-20T00:00:00Z',source_status:'error'},NOW);
@@ -199,6 +248,75 @@ test('event rendering keeps source text inert, original title and local dates, a
   assert.ok(links.length>0);
   for(const a of links){assert.match(a.href,/^https?:/);assert.equal(a.target,'_blank');assert.equal(a.rel,'noopener noreferrer');}
   assert.match(app.renderEvent(docStub,{...base,start_date:null,end_date:null},NOW).textContent,/日期待確認/);
+});
+
+test('primary facts show labelled full dates and location outside every disclosure',async()=>{
+  const app=await ui();
+  const event={...base,venue:'完整場館名稱'.repeat(15),title:'完整展覽名稱'.repeat(20)};
+  const row=app.renderEvent(docStub,event,NOW);
+  const facts=walk(row).find(n=>n.className==='event-facts');
+  assert.ok(facts,'a compact primary-facts region is rendered');
+  const range=walk(facts).find(n=>n.className==='event-range');
+  const location=walk(facts).find(n=>n.className==='event-location');
+  const venue=walk(facts).find(n=>n.className==='event-venue');
+  assert.match(range.textContent,/展期.*2026-12-30.*2027-01-03/);
+  assert.deepEqual(walk(range).filter(n=>n.tagName==='TIME').map(n=>[n.dateTime,n.textContent]),[
+    ['2026-12-30','2026-12-30'],['2027-01-03','2027-01-03']
+  ]);
+  assert.match(location.textContent,/地點.*臺灣.*臺北/);
+  assert.equal(venue.textContent,event.venue);
+  assert.equal(walk(row).find(n=>n.tagName==='H3').textContent,`${event.title}（連結待確認）`);
+  const collapsed=walk(row).filter(n=>n.tagName==='DETAILS').flatMap(walk);
+  for(const node of [facts,range,location,venue]) assert.ok(!collapsed.includes(node));
+});
+
+test('secondary information is in a closed native disclosure while links and warnings stay visible',async()=>{
+  const app=await ui();
+  const row=app.renderEvent(docStub,{...base,official_url:'https://example.org/expo',source_url:'https://example.org/notice',last_verified_at:'2026-11-20T00:00:00Z',source_status:'error'},NOW);
+  const details=walk(row).find(n=>n.className==='event-details');
+  assert.equal(details?.tagName,'DETAILS','secondary information uses native keyboard disclosure');
+  assert.ok(!details.open);
+  assert.equal(details.attributes.open,undefined);
+  assert.equal(details.children[0].tagName,'SUMMARY');
+  assert.match(details.children[0].textContent,/更多資訊|簡介與查核資訊/);
+  for(const text of [base.title_original,base.summary,base.timezone,`主辦：${base.organizer}`,'最後成功查核：']) assert.ok(details.textContent.includes(text),text);
+  for(const className of ['event-original','event-summary','event-timezone','event-verified']) {
+    const matches=walk(row).filter(n=>n.className===className);
+    assert.equal(matches.length,1);
+    assert.ok(walk(details).includes(matches[0]));
+  }
+  for(const title of ['官方網站','公告來源']) {
+    const link=walk(row).find(n=>n.tagName==='A' && n.textContent===title);
+    assert.ok(link && !walk(details).includes(link));
+    assert.equal(link.rel,'noopener noreferrer');
+  }
+  const warning=walk(row).find(n=>n.className==='event-warning');
+  assert.match(warning.textContent,/資料可能過期.*本來源本次查核失敗/);
+  assert.ok(!warning.hidden && !walk(details).includes(warning));
+});
+
+test('unknown primary facts remain explicit outside details without fabricated dates or unsafe links',async()=>{
+  const app=await ui();
+  for(const dates of [
+    {start_date:null,end_date:null},
+    {start_date:'2026-02-30',end_date:'2026-12-31'},
+    {start_date:'2027-01-03',end_date:'2026-12-30'},
+    {start_date:'2026-12-30',end_date:null}
+  ]) {
+    const row=app.renderEvent(docStub,{...base,...dates,country:null,city:'',venue:null,timezone:null,official_url:'javascript:1',source_url:'data:text/html,x'},NOW);
+    const details=walk(row).find(n=>n.className==='event-details');
+    const facts=walk(row).find(n=>n.className==='event-facts');
+    assert.ok(!details.open && !walk(details).includes(facts));
+    assert.equal(walk(facts).find(n=>n.className==='event-range').textContent,'展期日期待確認');
+    assert.match(walk(facts).find(n=>n.className==='event-location').textContent,/地點.*地點待公布/);
+    assert.equal(walk(facts).find(n=>n.className==='event-venue').textContent,'場地待公布');
+    assert.equal(walk(row).filter(n=>n.tagName==='TIME').length,0);
+    assert.equal(walk(row).filter(n=>n.tagName==='A').length,0);
+    assert.match(details.textContent,/時區待確認/);
+    const actions=walk(row).find(n=>n.className==='event-actions');
+    assert.match(actions.children[0].textContent,/官方網站（連結待確認）/);
+    assert.match(actions.children[1].textContent,/公告來源（連結待確認）/);
+  }
 });
 
 test('event warnings use the safe legacy threshold when a caller supplies an invalid age limit',async()=>{
@@ -308,6 +426,55 @@ test('record-level freshness uses each success timestamp even when the overall p
     assert.match(nodes['event-list'].textContent,/本來源本次查核失敗/);
     assert.equal(walk(nodes['event-list']).filter(node=>node.className==='event-warning' && node.textContent.includes('資料可能過期')).length,
       policy.freshness_grace_hours===48?4:5);
+  }
+});
+
+test('mobile filter disclosure follows breakpoint changes without resetting any filter values',async()=>{
+  const app=await ui();
+  const {doc,nodes,topics}=pageStub();
+  const disclosure=nodes['filter-disclosure']=new NodeStub('details');
+  disclosure.open=true;
+  const media=Object.assign(new NodeStub(),{matches:true});
+  doc.defaultView={matchMedia(query){assert.equal(query,'(max-width: 760px)');return media;}};
+  const directory=app.createDirectory(doc,{fetcher:async()=>({ok:true,json:async()=>dataset()}),now:()=>NOW});
+  await directory.ready;
+  assert.equal(disclosure.open,false,'mobile starts with the native summary only');
+  disclosure.open=true;
+  const values={q:'Care',region:'taiwan',country:'TW',city:'臺北',month:'2027-01',from:'2027-01-03',to:'2027-01-02',status:'all',sort:'title'};
+  for(const [id,value] of Object.entries(values)) nodes[id].value=value;
+  topics[0].checked=true;topics[2].checked=true;
+  await nodes.filters.fire('input',{target:nodes.to});
+  assert.match(nodes['filter-error'].textContent,/不得晚於/);
+  const count=nodes['result-count'].textContent;
+  disclosure.open=false;await disclosure.fire('toggle');
+  disclosure.open=true;await disclosure.fire('toggle');
+  for(const mobile of [false,true,false]) {
+    media.matches=mobile;await media.fire('change',{matches:mobile});
+    assert.equal(disclosure.open,!mobile);
+    for(const [id,value] of Object.entries(values)) assert.equal(nodes[id].value,value,id);
+    assert.ok(topics[0].checked && topics[2].checked);
+    assert.equal(nodes['result-count'].textContent,count);
+    assert.equal(nodes['filter-error'].hidden,false);
+  }
+  await nodes.filters.fire('reset',{preventDefault(){}});
+  assert.equal(nodes.q.value,'');
+  assert.equal(nodes.from.value,'');
+  assert.equal(nodes.status.value,'not-ended');
+  assert.ok(topics.every(topic=>!topic.checked));
+});
+
+test('optional filter disclosure tolerates missing views, matchMedia and disclosure nodes',async()=>{
+  const app=await ui();
+  for(const variant of ['no-view','no-match-media','no-disclosure']) {
+    const {doc,nodes}=pageStub();
+    const disclosure=new NodeStub('details');disclosure.open=true;
+    if(variant!=='no-disclosure') nodes['filter-disclosure']=disclosure;
+    if(variant==='no-match-media') doc.defaultView={};
+    if(variant==='no-disclosure') doc.defaultView={matchMedia(){throw new Error('missing optional element must not register media listeners');}};
+    await app.createDirectory(doc,{fetcher:async()=>({ok:true,json:async()=>dataset()}),now:()=>NOW}).ready;
+    assert.equal(disclosure.open,true);
+    assert.equal(nodes['event-list'].children.length,3);
+    assert.equal(nodes['load-error'].hidden,true);
   }
 });
 
