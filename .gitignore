@@ -1,0 +1,9 @@
+node_modules/
+_site/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.tmp
+.DS_Store
