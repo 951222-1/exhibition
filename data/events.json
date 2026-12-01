@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T12:26:10Z",
+  "generated_at": "2026-12-01T12:51:59Z",
   "timezone": "Asia/Taipei",
   "refresh_interval_hours": 168,
   "freshness_grace_hours": 48,
-  "last_success_at": "2026-12-01T12:26:10Z",
-  "last_full_success_at": "2026-12-01T12:26:10Z",
+  "last_success_at": "2026-12-01T12:51:59Z",
+  "last_full_success_at": "2026-12-01T12:51:59Z",
   "events": [
     {
       "id": "healthcare-expo-2026",
@@ -28,7 +28,7 @@
       "organizer": "生策會、生策中心",
       "date_evidence": "展覽時間 2026.12.03（四）–12.05（六）10:00–18:00 2026.12.06（日）10:00–16:00 ▌ 展覽地點",
       "first_seen_at": "2026-12-01T06:05:03Z",
-      "last_verified_at": "2026-12-01T12:26:10Z",
+      "last_verified_at": "2026-12-01T12:51:59Z",
       "source_status": "ok"
     },
     {
@@ -53,7 +53,7 @@
       "organizer": "bvitg、Messe München GmbH",
       "date_evidence": "Date April 13–15, 2027 Venue",
       "first_seen_at": "2026-12-01T06:05:03Z",
-      "last_verified_at": "2026-12-01T12:26:10Z",
+      "last_verified_at": "2026-12-01T12:51:59Z",
       "source_status": "ok"
     },
     {
@@ -79,7 +79,7 @@
       "organizer": "",
       "date_evidence": "展覽日期 日期：2027/5/13(四) - 5/16",
       "first_seen_at": "2026-12-01T06:05:03Z",
-      "last_verified_at": "2026-12-01T12:26:10Z",
+      "last_verified_at": "2026-12-01T12:51:59Z",
       "source_status": "ok"
     },
     {
@@ -104,7 +104,7 @@
       "organizer": "RX Japan合同会社",
       "date_evidence": "会期 2027年5月26日(水)～28日",
       "first_seen_at": "2026-12-01T06:05:03Z",
-      "last_verified_at": "2026-12-01T12:26:10Z",
+      "last_verified_at": "2026-12-01T12:51:59Z",
       "source_status": "ok"
     },
     {
@@ -129,7 +129,7 @@
       "organizer": "生策會、生策中心",
       "date_evidence": "◷ 2027.08.06（五）— 08.08（日） ⌖",
       "first_seen_at": "2026-12-01T06:05:03Z",
-      "last_verified_at": "2026-12-01T12:26:10Z",
+      "last_verified_at": "2026-12-01T12:51:59Z",
       "source_status": "ok"
     },
     {
@@ -157,7 +157,7 @@
       "origin": "official_catalog",
       "catalog_id": "messe-international",
       "first_seen_at": "2026-12-01T07:27:24Z",
-      "last_verified_at": "2026-12-01T12:26:10Z",
+      "last_verified_at": "2026-12-01T12:51:59Z",
       "source_status": "ok"
     },
     {
@@ -182,7 +182,7 @@
       "organizer": "",
       "date_evidence": "Date & Opening hours Date 15-18 September 2027 Opening hours",
       "first_seen_at": "2026-12-01T06:05:03Z",
-      "last_verified_at": "2026-12-01T12:26:10Z",
+      "last_verified_at": "2026-12-01T12:51:59Z",
       "source_status": "ok"
     },
     {
@@ -207,7 +207,7 @@
       "organizer": "RX Japan合同会社",
       "date_evidence": "会期 2027年9月29日(水)-10月1日",
       "first_seen_at": "2026-12-01T06:05:03Z",
-      "last_verified_at": "2026-12-01T12:26:10Z",
+      "last_verified_at": "2026-12-01T12:51:59Z",
       "source_status": "ok"
     },
     {
@@ -232,7 +232,7 @@
       "organizer": "",
       "date_evidence": "Date & Opening hours Date 15-18 November 2027 Opening hours",
       "first_seen_at": "2026-12-01T06:05:03Z",
-      "last_verified_at": "2026-12-01T12:26:10Z",
+      "last_verified_at": "2026-12-01T12:51:59Z",
       "source_status": "ok"
     }
   ],
@@ -241,8 +241,8 @@
       "id": "atlife",
       "name": "ATLife 臺灣輔具暨長期照護大展",
       "url": "https://www.chanchao.com.tw/ATlife/visitor.asp",
-      "last_attempt_at": "2026-12-01T12:26:10Z",
-      "last_success_at": "2026-12-01T12:26:10Z",
+      "last_attempt_at": "2026-12-01T12:51:59Z",
+      "last_success_at": "2026-12-01T12:51:59Z",
       "status": "ok",
       "error": null,
       "event_count": 1
@@ -251,8 +251,8 @@
       "id": "healthcare-expo",
       "name": "台灣醫療科技展",
       "url": "https://expo.taiwan-healthcare.org/zh/",
-      "last_attempt_at": "2026-12-01T12:26:10Z",
-      "last_success_at": "2026-12-01T12:26:10Z",
+      "last_attempt_at": "2026-12-01T12:51:59Z",
+      "last_success_at": "2026-12-01T12:51:59Z",
       "status": "ok",
       "error": null,
       "event_count": 1
@@ -261,8 +261,8 @@
       "id": "hats",
       "name": "HATS 高齡健康產業博覽會",
       "url": "https://www.taiwan-healthcare.org/hats/zh/exhibit.php",
-      "last_attempt_at": "2026-12-01T12:26:10Z",
-      "last_success_at": "2026-12-01T12:26:10Z",
+      "last_attempt_at": "2026-12-01T12:51:59Z",
+      "last_success_at": "2026-12-01T12:51:59Z",
       "status": "ok",
       "error": null,
       "event_count": 1
@@ -271,8 +271,8 @@
       "id": "rehacare",
       "name": "REHACARE 國際復健與照護展",
       "url": "https://www.rehacare.com/en/At_a_glance",
-      "last_attempt_at": "2026-12-01T12:26:10Z",
-      "last_success_at": "2026-12-01T12:26:10Z",
+      "last_attempt_at": "2026-12-01T12:51:59Z",
+      "last_success_at": "2026-12-01T12:51:59Z",
       "status": "ok",
       "error": null,
       "event_count": 1
@@ -281,8 +281,8 @@
       "id": "dmea",
       "name": "DMEA 數位醫療展",
       "url": "https://dmea.de/en/facts/",
-      "last_attempt_at": "2026-12-01T12:26:10Z",
-      "last_success_at": "2026-12-01T12:26:10Z",
+      "last_attempt_at": "2026-12-01T12:51:59Z",
+      "last_success_at": "2026-12-01T12:51:59Z",
       "status": "ok",
       "error": null,
       "event_count": 1
@@ -291,8 +291,8 @@
       "id": "medica",
       "name": "MEDICA 國際醫療器材展",
       "url": "https://www.medica-tradefair.com/en/Exhibit/Information/At_a_glance",
-      "last_attempt_at": "2026-12-01T12:26:10Z",
-      "last_success_at": "2026-12-01T12:26:10Z",
+      "last_attempt_at": "2026-12-01T12:51:59Z",
+      "last_success_at": "2026-12-01T12:51:59Z",
       "status": "ok",
       "error": null,
       "event_count": 1
@@ -301,8 +301,8 @@
       "id": "medical-japan-tokyo",
       "name": "MEDICAL JAPAN 東京醫療與照護展",
       "url": "https://www.medical-jpn.jp/tokyo/ja-jp/about.html",
-      "last_attempt_at": "2026-12-01T12:26:10Z",
-      "last_success_at": "2026-12-01T12:26:10Z",
+      "last_attempt_at": "2026-12-01T12:51:59Z",
+      "last_success_at": "2026-12-01T12:51:59Z",
       "status": "ok",
       "error": null,
       "event_count": 1
@@ -311,8 +311,8 @@
       "id": "medical-japan-osaka",
       "name": "MEDICAL JAPAN 大阪醫療與照護展",
       "url": "https://www.medical-jpn.jp/osaka/ja-jp/about.html",
-      "last_attempt_at": "2026-12-01T12:26:10Z",
-      "last_success_at": "2026-12-01T12:26:10Z",
+      "last_attempt_at": "2026-12-01T12:51:59Z",
+      "last_success_at": "2026-12-01T12:51:59Z",
       "status": "ok",
       "error": null,
       "event_count": 1
@@ -322,8 +322,8 @@
       "name": "MEDICAL FAIR THAILAND",
       "url": "https://www.medicalfair-thailand.com/",
       "status": "ok",
-      "last_attempt_at": "2026-12-01T12:26:10Z",
-      "last_success_at": "2026-12-01T12:26:10Z",
+      "last_attempt_at": "2026-12-01T12:51:59Z",
+      "last_success_at": "2026-12-01T12:51:59Z",
       "error": null,
       "event_count": 1,
       "origin": "official_catalog",
@@ -331,7 +331,7 @@
     }
   ],
   "discovery": {
-    "generated_at": "2026-12-01T12:26:10Z",
+    "generated_at": "2026-12-01T12:51:59Z",
     "status": "partial",
     "catalogs": [
       {
@@ -339,7 +339,7 @@
         "name": "Messe Düsseldorf 官方國際展覽名錄",
         "url": "https://www.messe-duesseldorf.com/en/Trade_Fairs_Events/Trade_fairs_national_international?utd_national=international",
         "status": "partial",
-        "last_attempt_at": "2026-12-01T12:26:10Z",
+        "last_attempt_at": "2026-12-01T12:51:59Z",
         "last_success_at": "2026-12-01T10:47:37Z",
         "pages_checked": 6,
         "records_found": 8,
@@ -355,8 +355,8 @@
         "name": "展昭臺灣主辦展覽名錄",
         "url": "https://www.chanchao.com.tw/expo.asp?t=C&country=TW",
         "status": "ok",
-        "last_attempt_at": "2026-12-01T12:26:10Z",
-        "last_success_at": "2026-12-01T12:26:10Z",
+        "last_attempt_at": "2026-12-01T12:51:59Z",
+        "last_success_at": "2026-12-01T12:51:59Z",
         "pages_checked": 4,
         "records_found": 2,
         "verified_events": 0,
@@ -370,7 +370,7 @@
         "url": "https://www.prowine.in/",
         "reason": "Official catalog row could not be parsed: Missing exhibition identity or classification",
         "catalog_id": "messe-international",
-        "last_seen_at": "2026-12-01T12:26:10Z",
+        "last_seen_at": "2026-12-01T12:51:59Z",
         "status": "pending"
       },
       {
@@ -378,7 +378,7 @@
         "url": "https://www.medicalfair.cn/",
         "reason": "Official catalog row could not be parsed: Missing exhibition identity or classification",
         "catalog_id": "messe-international",
-        "last_seen_at": "2026-12-01T12:26:10Z",
+        "last_seen_at": "2026-12-01T12:51:59Z",
         "status": "pending"
       },
       {
@@ -386,14 +386,14 @@
         "url": "https://www.medicalfair.cn/",
         "reason": "Official catalog row could not be parsed: Missing exhibition identity or classification",
         "catalog_id": "messe-international",
-        "last_seen_at": "2026-12-01T12:26:10Z",
+        "last_seen_at": "2026-12-01T12:51:59Z",
         "status": "pending"
       },
       {
         "title": "MEDICAL FAIR INDIA",
         "url": "https://www.medicalfair-india.com/",
         "catalog_id": "messe-international",
-        "last_seen_at": "2026-12-01T12:26:10Z",
+        "last_seen_at": "2026-12-01T12:51:59Z",
         "status": "pending",
         "reason": "robots.txt 回傳 HTML 錯誤頁，停止探索"
       },
@@ -401,7 +401,7 @@
         "title": "REHACARE CHINA",
         "url": "https://www.rehacare-c.com/",
         "catalog_id": "messe-international",
-        "last_seen_at": "2026-12-01T12:26:10Z",
+        "last_seen_at": "2026-12-01T12:51:59Z",
         "status": "pending",
         "reason": "官方 robots.txt 不允許擷取此頁面"
       }
