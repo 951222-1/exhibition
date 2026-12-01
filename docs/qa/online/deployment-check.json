@@ -1,0 +1,57 @@
+{
+  "site": "https://951222-1.github.io/exhibition/",
+  "checked_at": "2026-12-01T06:28:46.583916+00:00",
+  "run_id": 46590495122,
+  "run_head_sha": "a60c4421cddc8b0e701b8abf730c3e62439b6ce2",
+  "deployed_commit": "b69382f7460c16b79a91a588ea80008690859f13",
+  "passed": true,
+  "checks": [
+    {
+      "path": "index.html",
+      "http_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "sha256": "5d4613df2290f548bca4d6eb7bd4171449c710f81eab52edb08b2e9257bb89d0",
+      "matches_remote_head": true
+    },
+    {
+      "path": "assets/style.css",
+      "http_status": 200,
+      "content_type": "text/css; charset=utf-8",
+      "sha256": "96ac028431aa86a57464ee46450a6d858f85e47f4480c9ac7b0739f28333e8b4",
+      "matches_remote_head": true
+    },
+    {
+      "path": "assets/app.js",
+      "http_status": 200,
+      "content_type": "application/javascript; charset=utf-8",
+      "sha256": "7770ee68e34b4e3f300a361866bba36ca09896c8e7e1e650786c38345e6ee228",
+      "matches_remote_head": true
+    },
+    {
+      "path": "assets/core.mjs",
+      "http_status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "sha256": "e60b98796fccbe0ed0c104c977b85d739e3df04476c26f1aeceefe8d74e073a1",
+      "matches_remote_head": true
+    },
+    {
+      "path": "data/events.json",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "67260a6f5ce9ae736d666175b784eda11ffe26b7fb22768c1520ef0eed193a2c",
+      "matches_remote_head": true
+    },
+    {
+      "path": "version.txt",
+      "http_status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "1d667f180d1cc4504a44ff766aefb6e3c3dd426629fffb517af7d06af0b946c6",
+      "matches_remote_head": true
+    }
+  ],
+  "events": 8,
+  "sources": 8,
+  "successful_sources": 8,
+  "cloud_generated_at": "2026-12-01T06:26:57Z",
+  "last_full_success_at": "2026-12-01T06:26:57Z"
+}

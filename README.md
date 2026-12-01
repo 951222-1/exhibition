@@ -2,7 +2,7 @@
 
 只整理**展覽資訊**的繁體中文網站，涵蓋臺灣與海外的輔具、長照、遠距醫療、智慧醫療。第一版採官方來源白名單自動更新，不是新聞聚合器或全網搜尋服務。
 
-- 網站預定網址：<https://951222-1.github.io/exhibition/>
+- 正式網站：<https://951222-1.github.io/exhibition/>
 - 原始碼：<https://github.com/951222-1/exhibition>
 - 本機資料夾：`C:\aiii\展覽`
 
