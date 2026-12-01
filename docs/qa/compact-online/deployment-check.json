@@ -1,0 +1,137 @@
+{
+  "site": "https://951222-1.github.io/exhibition/",
+  "checked_at": "2026-12-01T12:27:48.641458+00:00",
+  "run_id": 46646077898,
+  "trigger": "push",
+  "run_head_sha": "5ba5c679bc3a1ee4fd84637a8592069e45f65873",
+  "deployed_commit": "98450a48e60962be65c895839e4677deb2347e27",
+  "passed": true,
+  "checks": [
+    {
+      "path": "index.html",
+      "http_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "sha256": "d169130f8f2e5087e196f619c6536a23daed47461195a9fe8b317fd4617f0865",
+      "matches_deployed_commit": true
+    },
+    {
+      "path": "./assets/style.css?v=compact-list-1",
+      "http_status": 200,
+      "content_type": "text/css; charset=utf-8",
+      "sha256": "ad737d514d384f9730698d1df31d864a59de3ecddacf936eda1459d8c93a4e89",
+      "matches_deployed_commit": true
+    },
+    {
+      "path": "./assets/app.js?v=compact-list-1",
+      "http_status": 200,
+      "content_type": "application/javascript; charset=utf-8",
+      "sha256": "0fbf0eb5d6da52b87bd51afa3103b24677f6fc8bcbf57d5e7e4e2a45f86e66ab",
+      "matches_deployed_commit": true
+    },
+    {
+      "path": "assets/core.mjs?v=compact-list-1",
+      "http_status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "sha256": "6bdb9bc953b845196cb78ccb7ae086fea519c4bf6e3dd7108da98abe9cd47545",
+      "matches_deployed_commit": true
+    },
+    {
+      "path": "data/events.json",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "f44475f53a610914f6ee7065a610a033ac28378bdb96738c8212d73027f65439",
+      "matches_deployed_commit": true
+    }
+  ],
+  "events": 9,
+  "sources": 9,
+  "successful_sources": 9,
+  "discovery": {
+    "generated_at": "2026-12-01T12:26:10Z",
+    "status": "partial",
+    "catalogs": [
+      {
+        "id": "messe-international",
+        "name": "Messe Düsseldorf 官方國際展覽名錄",
+        "url": "https://www.messe-duesseldorf.com/en/Trade_Fairs_Events/Trade_fairs_national_international?utd_national=international",
+        "status": "partial",
+        "last_attempt_at": "2026-12-01T12:26:10Z",
+        "last_success_at": "2026-12-01T10:47:37Z",
+        "pages_checked": 6,
+        "records_found": 8,
+        "verified_events": 1,
+        "errors": [
+          "Official catalog row could not be parsed: Missing exhibition identity or classification",
+          "Official catalog row could not be parsed: Missing exhibition identity or classification",
+          "Official catalog row could not be parsed: Missing exhibition identity or classification"
+        ]
+      },
+      {
+        "id": "chanchao-taiwan",
+        "name": "展昭臺灣主辦展覽名錄",
+        "url": "https://www.chanchao.com.tw/expo.asp?t=C&country=TW",
+        "status": "ok",
+        "last_attempt_at": "2026-12-01T12:26:10Z",
+        "last_success_at": "2026-12-01T12:26:10Z",
+        "pages_checked": 4,
+        "records_found": 2,
+        "verified_events": 0,
+        "errors": []
+      }
+    ],
+    "new_events": 0,
+    "candidates": [
+      {
+        "title": "ProWine Mumbai",
+        "url": "https://www.prowine.in/",
+        "reason": "Official catalog row could not be parsed: Missing exhibition identity or classification",
+        "catalog_id": "messe-international",
+        "last_seen_at": "2026-12-01T12:26:10Z",
+        "status": "pending"
+      },
+      {
+        "title": "MEDICAL FAIR CHINA",
+        "url": "https://www.medicalfair.cn/",
+        "reason": "Official catalog row could not be parsed: Missing exhibition identity or classification",
+        "catalog_id": "messe-international",
+        "last_seen_at": "2026-12-01T12:26:10Z",
+        "status": "pending"
+      },
+      {
+        "title": "MEDICAL FAIR CHINA",
+        "url": "https://www.medicalfair.cn/",
+        "reason": "Official catalog row could not be parsed: Missing exhibition identity or classification",
+        "catalog_id": "messe-international",
+        "last_seen_at": "2026-12-01T12:26:10Z",
+        "status": "pending"
+      },
+      {
+        "title": "MEDICAL FAIR INDIA",
+        "url": "https://www.medicalfair-india.com/",
+        "catalog_id": "messe-international",
+        "last_seen_at": "2026-12-01T12:26:10Z",
+        "status": "pending",
+        "reason": "robots.txt 回傳 HTML 錯誤頁，停止探索"
+      },
+      {
+        "title": "REHACARE CHINA",
+        "url": "https://www.rehacare-c.com/",
+        "catalog_id": "messe-international",
+        "last_seen_at": "2026-12-01T12:26:10Z",
+        "status": "pending",
+        "reason": "官方 robots.txt 不允許擷取此頁面"
+      }
+    ],
+    "mode": "official_catalogs",
+    "max_catalog_pages": 12,
+    "max_detail_pages": 8,
+    "detail_attempts": 3
+  },
+  "catalog_scan_complete": false,
+  "cloud_generated_at": "2026-12-01T12:26:10Z",
+  "last_full_success_at": "2026-12-01T12:26:10Z",
+  "workflow_state": "active",
+  "schedule_utc": "17 0 * * 1",
+  "scheduled_trigger_observed": false,
+  "new_source_first_seen_preserved": true
+}
