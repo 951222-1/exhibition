@@ -92,15 +92,24 @@ export function getFacets(events, country = '') {
   return {countries:[...countries].map(([code,name])=>({code,name})).sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant')),cities:[...cities].sort((a,b)=>a.localeCompare(b,'zh-Hant')),months:[...months].sort()};
 }
 
-export function isStale(timestamp, now = new Date()) {
+const validHours = value => Number.isFinite(value) && value >= 0;
+export function freshnessPolicy(data) {
+  const intervalHours = data.refresh_interval_hours;
+  const graceHours = data.freshness_grace_hours;
+  return !validHours(intervalHours) || !validHours(graceHours) || !Number.isFinite(intervalHours + graceHours)
+    ? {intervalHours:null,graceHours:null,maxAgeHours:48}
+    : {intervalHours,graceHours,maxAgeHours:intervalHours + graceHours};
+}
+export function isStale(timestamp, now = new Date(), maxAgeHours = 48) {
   if (!timestamp) return true;
+  if (!validHours(maxAgeHours)) maxAgeHours = 48;
   const milliseconds = new Date(timestamp).getTime();
-  return !Number.isFinite(milliseconds) || milliseconds > now.getTime() || now.getTime() - milliseconds > 48*60*60*1000;
+  return !Number.isFinite(milliseconds) || milliseconds > now.getTime() || (now.getTime() - milliseconds) / (60*60*1000) > maxAgeHours;
 }
 export function dataHealth(data, now = new Date()) {
   const sources = data.sources || [];
   const failed = sources.filter(source=>source.status !== 'ok').length;
-  return {stale:isStale(data.last_success_at,now),failed,total:sources.length,successful:sources.length-failed,neverSucceeded:!data.last_success_at};
+  return {stale:isStale(data.last_success_at,now,freshnessPolicy(data).maxAgeHours),failed,total:sources.length,successful:sources.length-failed,neverSucceeded:!data.last_success_at};
 }
 
 export function validateData(data) {

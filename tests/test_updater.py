@@ -221,6 +221,11 @@ class HealthcareCalendarTests(unittest.TestCase):
 
 
 class RefreshTests(unittest.TestCase):
+    def test_refresh_declares_weekly_interval_and_grace_separately(self):
+        result = updater.refresh([], {}, "2026-12-01T00:00:00Z", lambda _: "")
+        self.assertEqual(result.get("refresh_interval_hours"), 7 * 24)
+        self.assertEqual(result.get("freshness_grace_hours"), 48)
+
     def test_network_failure_keeps_valid_data_and_success_timestamp(self):
         old = {"id": "old-2026", "source_id": "old", "last_verified_at": "2026-11-30T00:00:00Z", "start_date": "2026-12-03"}
         previous = {"events": [old], "sources": [{"id": "old", "last_success_at": "2026-11-30T00:00:00Z"}], "last_success_at": "2026-11-30T00:00:00Z", "last_full_success_at": "2026-11-30T00:00:00Z"}

@@ -2,3 +2,5 @@
 *.png binary
 *.jpg binary
 *.woff2 binary
+# 保留官方 HTML 測試片段原有縮排空白；其他檔案仍檢查行尾空白。
+tests/fixtures/discovery/*.html whitespace=-blank-at-eol

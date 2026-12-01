@@ -8,8 +8,8 @@ on:
       - '**.md'
   workflow_dispatch:
   schedule:
-    # UTC 00:17、12:17 = 臺灣時間 08:17、20:17；避開整點壅塞。
-    - cron: '17 0,12 * * *'
+    # 每週一 UTC 00:17 = 每週一臺灣時間 08:17。
+    - cron: '17 0 * * 1'
 
 permissions:
   contents: read
@@ -43,8 +43,8 @@ jobs:
           python -m unittest discover -s tests -p 'test_*.py' -v
           npm test
           node --check assets/app.js
-      - name: 查核官方來源並更新資料
-        run: python scripts/update_events.py
+      - name: 查核既有來源並探索官方名錄
+        run: python scripts/update_events.py --discover
       - name: 驗證發布資料
         run: python scripts/update_events.py --validate
       - name: 保存本次查核結果

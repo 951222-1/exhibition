@@ -1,10 +1,27 @@
-import {safeURL, isDate, eventStatus, isStale, dataHealth, filterEvents, getFacets, loadEvents} from './core.mjs';
+import {safeURL, isDate, eventStatus, isStale, freshnessPolicy, dataHealth, filterEvents, getFacets, loadEvents} from './core.mjs?v=weekly-discovery-1';
 
 export function renderSources(doc, data, now = new Date()) {
   const health = dataHealth(data,now);
+  const {intervalHours,graceHours,maxAgeHours} = freshnessPolicy(data);
   const times = [];
   for (const [label,value] of [['最近部分成功（至少一來源）',data.last_success_at],['最近全部成功（所有來源）',data.last_full_success_at],['檔案產生時間（非查核成功時間）',data.generated_at]]) {
     times.push(element(doc,'dt','',label),element(doc,'dd','',instant(value)));
+  }
+  const cadence = intervalHours === null
+    ? `未提供有效更新週期，沿用舊版 ${duration(maxAgeHours)}新鮮度門檻。`
+    : `${intervalHours === 168 ? '每週更新' : `每 ${duration(intervalHours)}更新`}；寬限 ${graceHours} 小時；超過 ${duration(maxAgeHours)}無成功查核才標示過期。`;
+  times.push(element(doc,'dt','','更新週期與新鮮度'),element(doc,'dd','',cadence));
+  if (data.discovery?.mode === 'official_catalogs' && Array.isArray(data.discovery.catalogs)) {
+    const count = value=>Number.isSafeInteger(value) && value >= 0 ? value : 0;
+    const pending = Array.isArray(data.discovery.candidates) ? data.discovery.candidates.length : 0;
+    times.push(element(doc,'dt','','官方名錄探索（非全網搜尋）'),element(doc,'dd','',`每週一臺灣時間 08:17 執行；本次新增 ${count(data.discovery.new_events)} 筆，待確認 ${pending} 筆（未上架）。`));
+    for (const catalog of data.discovery.catalogs) {
+      if (!catalog || typeof catalog.name !== 'string') continue;
+      const label=element(doc,'dt');
+      label.append(externalLink(doc,catalog.name,catalog.url));
+      const state=catalog.status==='ok' ? '本次掃描成功' : '本次未完整完成';
+      times.push(label,element(doc,'dd','',`${state} · 成功讀取 ${count(catalog.pages_checked)} 頁；最後完整成功：${instant(catalog.last_success_at)}`));
+    }
   }
   const sources = data.sources.map(source => {
     const entry = element(doc,'section','source-entry');
@@ -13,7 +30,7 @@ export function renderSources(doc, data, now = new Date()) {
     const count = data.events.filter(event=>event.source_id === source.id).length;
     entry.append(heading,element(doc,'p',source.status === 'ok' ? '' : 'source-error',source.status === 'ok' ? `本次查核成功 · 收錄 ${count} 筆展覽` : `本次查核失敗 · 保留 ${count} 筆展覽，請至官方網站確認。`));
     entry.append(element(doc,'p','',`最近嘗試：${source.last_attempt_at ? instant(source.last_attempt_at) : '尚無執行紀錄'}`),element(doc,'p','',`最後成功：${instant(source.last_success_at)}`));
-    if (isStale(source.last_success_at,now)) entry.append(element(doc,'p','source-error','資料可能過期：超過 48 小時無成功紀錄，或尚未成功查核。'));
+    if (isStale(source.last_success_at,now,maxAgeHours)) entry.append(element(doc,'p','source-error',staleMessage(maxAgeHours)));
     return entry;
   });
   return {summary:`${health.successful} / ${health.total} 來源本次查核成功`,sources,times};
@@ -44,7 +61,16 @@ function instant(value) {
   return `${new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(value))}（臺灣時間）`;
 }
 
-export function renderEvent(doc, event, now = new Date()) {
+function duration(hours) {
+  return hours >= 72 && hours % 24 === 0 ? `${hours / 24} 天` : `${hours} 小時`;
+}
+
+function staleMessage(maxAgeHours) {
+  const hours = Number.isFinite(maxAgeHours) && maxAgeHours >= 0 ? maxAgeHours : 48;
+  return `資料可能過期：超過 ${duration(hours)} 無成功查核，或成功時間缺漏、無效或在未來；請以官方公告為準。`;
+}
+
+export function renderEvent(doc, event, now = new Date(), maxAgeHours = 48) {
   const row = element(doc,'article','event-row');
   const date = element(doc,'div','event-date');
   date.setAttribute('aria-hidden','true');
@@ -77,7 +103,7 @@ export function renderEvent(doc, event, now = new Date()) {
   meta.append(element(doc,'span','event-verified',`最後成功查核：${instant(event.last_verified_at)}`));
   content.append(meta);
   const warnings = [];
-  if (isStale(event.last_verified_at,now)) warnings.push('資料可能過期：超過 48 小時未成功查核，請以官方公告為準。');
+  if (isStale(event.last_verified_at,now,maxAgeHours)) warnings.push(staleMessage(maxAgeHours));
   if (event.source_status === 'error') warnings.push('本來源本次查核失敗，顯示上次成功資料。');
   if (warnings.length) content.append(element(doc,'p','event-warning',warnings.join(' ')));
   row.append(date,content);
@@ -113,6 +139,7 @@ export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new 
   function refresh() {
     if (!data) return;
     const current = now();
+    const {maxAgeHours} = freshnessPolicy(data);
     const filters = Object.fromEntries(filterNames.map(name=>[name,get(name).value]));
     filters.topics = topicInputs.filter(input=>input.checked).map(input=>input.value);
     const nativeInvalid = ['from','to'].some(id=>get(id).validity?.badInput);
@@ -121,7 +148,7 @@ export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new 
     get('filter-error').hidden = !result.error;
     for (const id of ['from','to']) get(id).setAttribute('aria-invalid',result.error ? 'true' : 'false');
     const failed = new Set(data.sources.filter(source=>source.status === 'error').map(source=>source.id));
-    get('event-list').replaceChildren(...result.events.map(event=>renderEvent(doc,{...event,source_status:failed.has(event.source_id) ? 'error' : event.source_status},current)));
+    get('event-list').replaceChildren(...result.events.map(event=>renderEvent(doc,{...event,source_status:failed.has(event.source_id) ? 'error' : event.source_status},current,maxAgeHours)));
     get('result-count').textContent = result.error ? '請修正日期條件後查找。' : `已顯示 ${result.events.length} / ${data.events.length} 筆展覽`;
     get('empty').hidden = !!result.error || result.events.length > 0;
     get('empty-title').textContent = data.events.length ? '沒有符合條件的展覽' : '目前尚無已確認的展覽';
@@ -134,12 +161,14 @@ export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new 
     const health = dataHealth(data,current);
     const note = get('freshness');
     const messages = [];
+    const discoveryIncomplete = data.discovery?.mode === 'official_catalogs' && data.discovery.status !== 'ok';
+    if (discoveryIncomplete) messages.push('官方名錄探索未完整完成；未確認的新展覽不會自動上架。');
     if (health.neverSucceeded) messages.push('尚無成功更新紀錄，請以官方網站確認展覽資訊。');
-    else if (health.stale) messages.push('資料可能過期：最近成功更新已超過 48 小時，請以官方公告為準。');
+    else if (health.stale) messages.push(staleMessage(maxAgeHours));
     if (health.failed) messages.push(`${health.failed} / ${health.total} 個來源本次查核失敗；保留上次成功資料。`);
     if (!messages.length) messages.push(`最近至少一來源成功：${instant(data.last_success_at)}。`);
     note.textContent = messages.join(' ');
-    note.className = health.stale || health.failed ? 'notice notice--warning' : 'notice';
+    note.className = health.stale || health.failed || discoveryIncomplete ? 'notice notice--warning' : 'notice';
     note.hidden = false;
   }
   async function load() {

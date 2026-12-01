@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "max_catalog_pages": 12,
+  "max_detail_pages": 8,
+  "max_http_requests": 60,
+  "max_runtime_seconds": 240,
+  "max_candidates": 60,
+  "catalogs": [
+    {
+      "id": "messe-international",
+      "name": "Messe Düsseldorf 官方國際展覽名錄",
+      "kind": "messe",
+      "url": "https://www.messe-duesseldorf.com/en/Trade_Fairs_Events/Trade_fairs_national_international?utd_national=international",
+      "approved_organizer_patterns": ["Messe D(?:ü|ue|u)sseldorf(?: Asia)?"],
+      "countries": {
+        "t": {"name": "Thailand", "country": "泰國", "country_code": "TH", "timezone": "Asia/Bangkok"},
+        "sgp": {"name": "Singapore", "country": "新加坡", "country_code": "SG", "timezone": "Asia/Singapore"},
+        "prc": {"name": "China (PR)", "country": "中國", "country_code": "CN", "timezone": "Asia/Shanghai"},
+        "ind": {"name": "India", "country": "印度", "country_code": "IN", "timezone": "Asia/Kolkata"},
+        "vn": {"name": "Vietnam", "country": "越南", "country_code": "VN", "timezone": "Asia/Ho_Chi_Minh"}
+      }
+    },
+    {
+      "id": "chanchao-taiwan",
+      "name": "展昭臺灣主辦展覽名錄",
+      "kind": "chanchao",
+      "url": "https://www.chanchao.com.tw/expo.asp?t=C&country=TW",
+      "approved_organizer_patterns": ["展昭國際企業股份有限公司"],
+      "countries": {}
+    }
+  ]
+}

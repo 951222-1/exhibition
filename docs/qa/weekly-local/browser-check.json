@@ -1,0 +1,167 @@
+{
+  "site": "http://127.0.0.1:5188/",
+  "checked_at": "2026-12-01T11:10:12.103Z",
+  "passed": true,
+  "checks": [
+    {
+      "name": "桌機載入真實展覽",
+      "passed": true,
+      "detail": {
+        "title": "照護展覽誌｜醫療照護展覽目錄",
+        "count": 9,
+        "result": "已顯示 9 / 9 筆展覽",
+        "source": "9 / 9 來源本次查核成功",
+        "overflow": false
+      }
+    },
+    {
+      "name": "顯示筆數與真資料一致",
+      "passed": true,
+      "detail": {
+        "count": 9,
+        "total": 9
+      }
+    },
+    {
+      "name": "週更政策與官方名錄功能已啟用",
+      "passed": true,
+      "detail": {
+        "interval": 168,
+        "grace": 48,
+        "catalogs": 2
+      }
+    },
+    {
+      "name": "名錄自動發現的新展確實出現在正式結果",
+      "passed": true,
+      "detail": {
+        "count": 1,
+        "text": "2027.0908至 10 止尚未開始輔具智慧醫療MEDICAL FAIR THAILAND泰國 · BangkokBITEC - Bangkok Int. Trade & Exhibition Center2027-09-08 — 2027-09-10展覽當地日期 · Asia/Bangkok由官方主辦名錄發現，並比對展覽官網的展期與場館。官方網站公告來源主辦：Messe Düsseldorf Asia Pte. Ltd.最後成功查核：2026/12/01 19:08（臺灣時間）"
+      }
+    },
+    {
+      "name": "週更寬限與候選未上架說明可見",
+      "passed": true,
+      "detail": "最近部分成功（至少一來源）2026/12/01 19:08（臺灣時間）最近全部成功（所有來源）2026/12/01 19:08（臺灣時間）檔案產生時間（非查核成功時間）2026/12/01 19:08（臺灣時間）更新週期與新鮮度每週更新；寬限 48 小時；超過 9 天無成功查核才標示過期。官方名錄探索（非全網搜尋）每週一臺灣時間 08:17 執行；本次新增 0 筆，待確認 5 筆（未上架）。Messe Düsseldorf 官方國際展覽名錄本次未完整完成 · 成功讀取 6 頁；最後完整成功：2026/12/01 18:47（臺灣時間）展昭臺灣主辦展覽名錄本次掃描成功 · 成功讀取 4 頁；最後完整成功：2026/12/01 19:08（臺灣時間）"
+    },
+    {
+      "name": "臺灣篩選",
+      "passed": true,
+      "detail": {
+        "count": 3,
+        "locations": [
+          "臺灣 · 臺北",
+          "臺灣 · 臺北",
+          "臺灣 · 臺北"
+        ]
+      }
+    },
+    {
+      "name": "關鍵字搜尋與新場地",
+      "passed": true,
+      "detail": {
+        "count": 1,
+        "text": "2027.0413至 15 止尚未開始遠距醫療智慧醫療DMEA 數位醫療展 2027DMEA — Connecting Digital Health 2027德國 · 慕尼黑慕尼黑展覽中心2027-04-13 — 2027-04-15展覽當地日期 · Europe/Berlin以數位醫療為核心的專業展覽暨會議，官方展覽主題包含遠距醫療及數位健康應用。官方網站公告來源主辦：bvitg、Messe München GmbH最後成功查核：2026/12/01 19:08（臺灣時間）"
+      }
+    },
+    {
+      "name": "遠距醫療主題",
+      "passed": true,
+      "detail": {
+        "count": 2,
+        "titles": [
+          "DMEA 數位醫療展 2027",
+          "MEDICA 國際醫療器材展 2027"
+        ]
+      }
+    },
+    {
+      "name": "跨月展覽不漏收",
+      "passed": true,
+      "detail": {
+        "count": 1,
+        "text": "2027.0929至 2027.10.01 止尚未開始長照智慧醫療MEDICAL JAPAN 大阪醫療與照護展 2027メディカル ジャパン 大阪 2027日本 · 大阪大阪國際展覽中心（INTEX Osaka）2027-09-29 — 2027-10-01展覽當地日期 · Asia/Tokyo醫療、介護、藥局與醫療數位轉型相關產品服務展，包含跨月份的官方完整展期。官方網站公告來源主辦：RX Japan合同会社最後成功查核：2026/12/01 19:08（臺灣時間）"
+      }
+    },
+    {
+      "name": "日期倒置顯示錯誤且保留輸入",
+      "passed": true,
+      "detail": {
+        "hidden": false,
+        "text": "開始日期不得晚於結束日期，請調整日期範圍。",
+        "from": "2027-12-31",
+        "to": "2027-01-01"
+      }
+    },
+    {
+      "name": "空結果與重設",
+      "passed": true,
+      "detail": {
+        "empty": true,
+        "count": 0
+      }
+    },
+    {
+      "name": "重設恢復資料",
+      "passed": true
+    },
+    {
+      "name": "官方來源皆可追溯",
+      "passed": true
+    },
+    {
+      "name": "官方連結安全屬性",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "手機寬度無水平溢出",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "scroll": 390,
+        "columns": "354.299px"
+      }
+    },
+    {
+      "name": "週更資料72小時後不誤報過期",
+      "passed": true,
+      "detail": {
+        "banner": "官方名錄探索未完整完成；未確認的新展覽不會自動上架。",
+        "warnings": 0
+      }
+    },
+    {
+      "name": "過期／來源失敗資料明確警示",
+      "passed": true,
+      "detail": {
+        "banner": "官方名錄探索未完整完成；未確認的新展覽不會自動上架。 資料可能過期：超過 9 天 無成功查核，或成功時間缺漏、無效或在未來；請以官方公告為準。 9 / 9 個來源本次查核失敗；保留上次成功資料。",
+        "warnings": 9
+      }
+    },
+    {
+      "name": "網路失敗顯示可重試狀態",
+      "passed": true
+    },
+    {
+      "name": "重試真的重新載入成功",
+      "passed": true
+    },
+    {
+      "name": "無未捕捉例外或 console.error",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "正常載入資源無HTTP失敗",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "resource_failures": [],
+  "screenshots": [
+    "desktop.png",
+    "mobile.png",
+    "mobile-results.png"
+  ]
+}

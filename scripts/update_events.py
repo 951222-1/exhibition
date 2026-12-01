@@ -19,6 +19,13 @@ from urllib.parse import urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 from urllib.robotparser import RobotFileParser
 
+if __package__:
+    from .discovery import run_discovery
+    from .discovery_http import DiscoveryHTTP
+else:
+    from discovery import run_discovery
+    from discovery_http import DiscoveryHTTP
+
 
 BOT = "CareExhibitionDirectory"
 USER_AGENT = f"{BOT}/1.0 (+https://github.com/951222-1/exhibition)"
@@ -188,6 +195,7 @@ def refresh(sources, previous, checked_at, fetcher):
     success_count = sum(s["status"] == "ok" for s in statuses)
     return {
         "schema_version": 1, "generated_at": checked_at, "timezone": "Asia/Taipei",
+        "refresh_interval_hours": 7 * 24, "freshness_grace_hours": 48,
         "last_success_at": checked_at if success_count else previous.get("last_success_at"),
         "last_full_success_at": checked_at if success_count == len(sources) and sources else previous.get("last_full_success_at"),
         "events": sorted(events.values(), key=lambda e: (e["start_date"], e["id"])),
@@ -321,6 +329,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="官方展覽資料更新與驗證")
     parser.add_argument("--sources", type=Path, default=root / "data/sources.json")
     parser.add_argument("--output", type=Path, default=root / "data/events.json")
+    parser.add_argument("--discover", action="store_true", help="一併探索核定官方名錄並驗證新展覽")
+    parser.add_argument("--discovery-config", type=Path, default=root / "data/discovery.json")
     parser.add_argument("--validate", action="store_true", help="只檢查既有資料，不發出網路請求")
     parser.add_argument("--health", action="store_true", help="只檢查既有資料；全部來源失敗時回傳非零狀態")
     args = parser.parse_args(argv)
@@ -335,8 +345,15 @@ def main(argv=None):
         previous = json.loads(args.output.read_text(encoding="utf-8")) if args.output.exists() else {}
         if previous:
             validate_payload(previous)
+        if not args.discover and any(e.get('origin') == 'official_catalog' for e in previous.get('events', [])):
+            raise ValueError('已有官方名錄追蹤資料，請使用 --discover 一併查核，避免刪除已發現展覽')
         checked_at = datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
         payload = refresh(sources, previous, checked_at, OfficialFetcher())
+        if args.discover:
+            discovery_config = json.loads(args.discovery_config.read_text(encoding="utf-8"))
+            hosts = {urlsplit(catalog['url']).hostname for catalog in discovery_config['catalogs']}
+            client = DiscoveryHTTP(hosts, max_requests=discovery_config.get('max_http_requests',60))
+            payload = run_discovery(discovery_config, previous, payload, checked_at, client)
         write_payload(args.output, payload)
     good = sum(s["status"] == "ok" for s in payload["sources"])
     report = {

@@ -77,6 +77,39 @@ test('freshness never mistakes generated or attempt timestamps for a successful 
   assert.equal(core.dataHealth({...data,last_success_at:fresh},NOW).stale,false);
 });
 
+test('weekly payload stays fresh for 72 hours and becomes stale only beyond its interval plus grace', () => {
+  const data = {refresh_interval_hours:168, freshness_grace_hours:48, sources:[]};
+  const checked = '2026-11-23T00:17:00Z'; // 週一臺灣時間 08:17
+  const atHours = hours => new Date(new Date(checked).getTime() + hours * 60 * 60 * 1000);
+  for (const hours of [72, 168, 216]) {
+    assert.equal(core.dataHealth({...data,last_success_at:checked},atHours(hours)).stale,false,`${hours} hours is within policy`);
+  }
+  assert.equal(core.dataHealth({...data,last_success_at:checked},atHours(216 + 1/3600)).stale,true);
+  assert.equal(core.isStale(checked,atHours(72),216),false);
+  assert.equal(core.isStale(checked,atHours(72)),true,'legacy callers retain 48 hours');
+});
+
+test('incomplete or unsafe freshness policy falls back to legacy 48 hours without mutating payloads', () => {
+  const checked = '2026-11-28T03:00:00Z';
+  const weekly = {refresh_interval_hours:168, freshness_grace_hours:48};
+  const policies = [{}, {refresh_interval_hours:168}, {freshness_grace_hours:48}];
+  for (const value of [undefined, null, NaN, Infinity, -Infinity, -1, '168', {}, []]) {
+    policies.push({...weekly,refresh_interval_hours:value}, {...weekly,freshness_grace_hours:value});
+  }
+  policies.push({refresh_interval_hours:Number.MAX_VALUE,freshness_grace_hours:Number.MAX_VALUE});
+  for (const policy of policies) {
+    const data = Object.freeze({...policy,last_success_at:checked,sources:[]});
+    assert.equal(core.dataHealth(data,NOW).stale,true,`unsafe policy ${String(policy.refresh_interval_hours)} / ${String(policy.freshness_grace_hours)}`);
+    assert.deepEqual(core.freshnessPolicy(data),{intervalHours:null,graceHours:null,maxAgeHours:48});
+  }
+  assert.deepEqual(core.freshnessPolicy({...weekly,freshness_grace_hours:0}),{intervalHours:168,graceHours:0,maxAgeHours:168});
+  for (const limit of [NaN, Infinity, -Infinity, -1, null, '216']) assert.equal(core.isStale(checked,NOW,limit),true);
+  for (const timestamp of [null, '', 'not-a-date', '2026-12-02T00:00:00Z']) {
+    assert.equal(core.isStale(timestamp,NOW,216),true);
+    assert.equal(core.dataHealth({...weekly,last_success_at:timestamp},NOW).stale,true);
+  }
+});
+
 test('loadEvents fetches a relative no-store resource and rejects broken responses with Chinese messages', async () => {
   const data={schema_version:1,generated_at:'2026-12-01T00:00:00Z',timezone:'Asia/Taipei',last_success_at:null,last_full_success_at:null,events:fixtures,sources:[{id:'s',status:'ok'}]};
   const calls=[];
@@ -109,9 +142,17 @@ test('page is an accessible relative-path directory with all labelled controls a
   assert.match(html,/id="retry"/);
   assert.match(html,/id="clear-filters"/);
   assert.match(html,/value="not-ended" selected/);
-  assert.match(html,/src="\.\/assets\/app.js"/);
-  assert.match(html,/href="\.\/assets\/style.css"/);
+  assert.match(html,/src="\.\/assets\/app\.js(?:\?[^"\s]+)?"/);
+  assert.match(html,/href="\.\/assets\/style\.css(?:\?[^"\s]+)?"/);
   assert.doesNotMatch(html,/fonts\.google|cdn\./);
+});
+
+test('weekly entry assets and transitive core import share the release cache token',async()=>{
+  const html=await file('../index.html');
+  const app=await file('../assets/app.js');
+  assert.match(html,/src="\.\/assets\/app\.js\?v=weekly-discovery-1"/);
+  assert.match(html,/href="\.\/assets\/style\.css\?v=weekly-discovery-1"/);
+  assert.match(app,/from '\.\/core\.mjs\?v=weekly-discovery-1'/);
 });
 
 test('styles use editorial Explore layout, chosen Chinese fonts, touch targets and keyboard focus',async()=>{
@@ -141,7 +182,7 @@ class NodeStub {
 }
 const docStub={createElement:tag=>new NodeStub(tag)};
 const walk=node=>[node,...node.children.flatMap(n=>typeof n==='string'?[]:walk(n))];
-async function ui(){try{return await import('../assets/app.js');}catch(e){if(e.code==='ERR_MODULE_NOT_FOUND')return {};throw e;}}
+async function ui(){try{return await import('../assets/app.js?v=weekly-discovery-1');}catch(e){if(e.code==='ERR_MODULE_NOT_FOUND')return {};throw e;}}
 test('event rendering keeps source text inert, original title and local dates, and warns on stale verification',async()=>{
   const app=await ui();assert.equal(typeof app.renderEvent,'function');
   const row=app.renderEvent(docStub,{...base,title:'<img src=x onerror=alert(1)>',title_original:'Care Expo ORIGINAL',official_url:'javascript:alert(1)',source_url:'https://example.org/source',last_verified_at:'2026-11-20T00:00:00Z',source_status:'error'},NOW);
@@ -160,6 +201,16 @@ test('event rendering keeps source text inert, original title and local dates, a
   assert.match(app.renderEvent(docStub,{...base,start_date:null,end_date:null},NOW).textContent,/日期待確認/);
 });
 
+test('event warnings use the safe legacy threshold when a caller supplies an invalid age limit',async()=>{
+  const app=await ui();
+  const event={...base,last_verified_at:'2026-11-28T03:00:00Z'};
+  for(const limit of [NaN,Infinity,-1,null,'216']) {
+    const row=app.renderEvent(docStub,event,NOW,limit);
+    assert.match(row.textContent,/資料可能過期：超過 48 小時/);
+    assert.doesNotMatch(row.textContent,/NaN|Infinity/);
+  }
+});
+
 test('source panel reports real counts, partial/full success separately and Chinese failure notices',async()=>{
   const app=await ui();assert.equal(typeof app.renderSources,'function');
   const data={events:fixtures,sources:[{id:'s',name:'Official <script>',url:'https://example.org',status:'error',last_attempt_at:'2026-12-01T00:00:00Z',last_success_at:'2026-11-27T00:00:00Z',event_count:999,error:'HTTP 500 internal exception'},{id:'z',name:'No events',url:'javascript:1',status:'ok',event_count:99}],last_success_at:'2026-11-30T00:00:00Z',last_full_success_at:'2026-11-27T00:00:00Z',generated_at:'2026-12-01T00:00:00Z'};
@@ -173,6 +224,24 @@ test('source panel reports real counts, partial/full success separately and Chin
   assert.match(panel.sources[0].textContent,/最近嘗試.*最後成功/);
 });
 
+test('official catalog exploration reports verified versus pending items and warns on incomplete scans',async()=>{
+  const app=await ui();
+  const payload={...dataset(),refresh_interval_hours:168,freshness_grace_hours:48,
+    discovery:{mode:'official_catalogs',status:'partial',new_events:1,candidates:[{title:'未核定候選'}],
+      catalogs:[{id:'catalog',name:'官方 <script> 名錄',url:'https://example.org/calendar',status:'partial',pages_checked:2,
+        last_success_at:'2026-11-27T00:00:00Z',last_attempt_at:'2026-12-01T00:00:00Z'}]}};
+  const panel=app.renderSources(docStub,payload,NOW);
+  const text=panel.times.map(n=>n.textContent).join('');
+  assert.match(text,/官方名錄探索.*非全網搜尋/);
+  assert.match(text,/本次新增 1 筆.*待確認 1 筆.*未上架/);
+  assert.match(text,/官方 <script> 名錄.*未完整完成/);
+  assert.equal(panel.times.flatMap(walk).filter(n=>n.tagName==='SCRIPT').length,0);
+  const {doc,nodes}=pageStub();
+  await app.createDirectory(doc,{fetcher:async()=>({ok:true,json:async()=>payload}),now:()=>NOW}).ready;
+  assert.match(nodes.freshness.textContent,/名錄探索未完整完成/);
+  assert.equal(nodes.freshness.className,'notice notice--warning');
+});
+
 function pageStub(){
   const ids=['filters','filter-fields','q','region','country','city','month','from','to','status','sort','filter-error','event-list','loading','load-error','load-error-message','retry','empty','empty-title','empty-message','empty-clear','clear-filters','result-count','freshness','sources-summary','source-list','update-times','source-status'];
   const nodes=Object.fromEntries(ids.map(id=>[id,new NodeStub()]));
@@ -182,6 +251,66 @@ function pageStub(){
   return {doc,nodes,topics};
 }
 const dataset=()=>({schema_version:1,generated_at:'2026-12-01T00:00:00Z',last_success_at:'2026-12-01T00:00:00Z',last_full_success_at:'2026-11-27T00:00:00Z',events:fixtures,sources:[{id:'s',name:'Official',url:'https://example.org',status:'error',last_attempt_at:'2026-12-01T00:00:00Z',last_success_at:'2026-11-27T00:00:00Z'}]});
+test('source details explain payload cadence and grace without relabelling legacy data as weekly',async()=>{
+  const app=await ui();
+  const text=policy=>app.renderSources(docStub,{...dataset(),...policy},NOW).times.map(n=>n.textContent).join('');
+  assert.match(text({refresh_interval_hours:168,freshness_grace_hours:48}),/更新週期.*每週更新.*寬限 48 小時.*超過 9 天無成功查核/);
+  assert.match(text({refresh_interval_hours:72,freshness_grace_hours:12}),/每 3 天更新.*寬限 12 小時.*超過 84 小時無成功查核/);
+  for(const policy of [{}, {refresh_interval_hours:168}, {refresh_interval_hours:NaN,freshness_grace_hours:48}]) {
+    assert.match(text(policy),/舊版 48 小時/);
+    assert.doesNotMatch(text(policy),/每週更新|NaN|undefined/);
+  }
+});
+
+test('directory applies weekly freshness consistently to banner, events and individual sources',async()=>{
+  const app=await ui();
+  const checked='2026-11-23T00:17:00Z';
+  const payload={...dataset(),refresh_interval_hours:168,freshness_grace_hours:48,last_success_at:checked,
+    events:[{...base,last_verified_at:checked}],sources:[{id:'s',status:'ok',last_success_at:checked}]};
+  const {doc,nodes}=pageStub();
+  let current=new Date(new Date(checked).getTime()+72*60*60*1000);
+  const directory=app.createDirectory(doc,{fetcher:async()=>({ok:true,json:async()=>payload}),now:()=>current});
+  await directory.ready;
+  for(const hours of [72,168,216,216+1/3600]) {
+    current=new Date(new Date(checked).getTime()+hours*60*60*1000);
+    directory.refresh();
+    const stale=hours>216;
+    for(const id of ['freshness','event-list','source-list']) {
+      assert.equal(nodes[id].textContent.includes('資料可能過期'),stale,`${id} at ${hours} hours`);
+      if(stale) {
+        assert.match(nodes[id].textContent,/超過 9 天/);
+        assert.doesNotMatch(nodes[id].textContent,/超過 48 小時/);
+      }
+    }
+    assert.equal(nodes.freshness.className,stale?'notice notice--warning':'notice');
+  }
+});
+
+test('record-level freshness uses each success timestamp even when the overall payload was just updated',async()=>{
+  const app=await ui();
+  const timestamps=['2026-11-28T03:00:00Z','2026-11-20T03:00:00Z',null,'not-a-date','2026-12-02T03:00:00Z'];
+  const policies=[{refresh_interval_hours:168,freshness_grace_hours:48},{},{refresh_interval_hours:168}];
+  for(const policy of policies) {
+    const {doc,nodes}=pageStub();
+    const events=timestamps.map((timestamp,i)=>({...base,id:`record-${i}`,title:`查核紀錄 ${i}`,source_id:`source-${i}`,last_verified_at:timestamp}));
+    const sources=timestamps.map((timestamp,i)=>({id:`source-${i}`,status:i===0?'error':'ok',last_success_at:timestamp,last_attempt_at:dataset().generated_at}));
+    const payload={...dataset(),...policy,events,sources};
+    await app.createDirectory(doc,{fetcher:async()=>({ok:true,json:async()=>payload}),now:()=>NOW}).ready;
+    assert.doesNotMatch(nodes.freshness.textContent,/資料可能過期/,'a fresh aggregate must not mask stale records');
+    assert.match(nodes.freshness.textContent,/查核失敗/,'failure is independent of the freshness grace period');
+    for(const i of timestamps.keys()) {
+      const stale=i>0 || policy.freshness_grace_hours!==48;
+      const source=nodes['source-list'].children[i];
+      assert.equal(source.textContent.includes('資料可能過期'),stale,`${source.textContent} has its own timestamp`);
+      const eventRow=nodes['event-list'].children.find(node=>node.textContent.includes(events[i].title));
+      assert.equal(eventRow.textContent.includes('資料可能過期'),stale);
+    }
+    assert.match(nodes['event-list'].textContent,/本來源本次查核失敗/);
+    assert.equal(walk(nodes['event-list']).filter(node=>node.className==='event-warning' && node.textContent.includes('資料可能過期')).length,
+      policy.freshness_grace_hours===48?4:5);
+  }
+});
+
 test('directory transitions from loading to actual results and offers a working retry after failure',async()=>{
   const app=await ui();assert.equal(typeof app.createDirectory,'function');
   const {doc,nodes}=pageStub();let resolve;let attempts=0;
@@ -254,7 +383,10 @@ test('browser module entry actually boots against document and fetch without a b
   globalThis.document=doc;
   globalThis.fetch=async()=>{requests++;return {ok:true,json:async()=>({...dataset(),events:[]})};};
   try {
-    const entry=await import('../assets/app.js?browser-entry-test');
+    const src=(await file('../index.html')).match(/<script\b[^>]*\bsrc="([^"]+)"/)[1];
+    const entryURL=new URL(src,new URL('../index.html',import.meta.url));
+    entryURL.searchParams.set('test-entry','browser');
+    const entry=await import(entryURL.href);
     assert.ok(entry.directory, 'module must initialize the actual document');
     await entry.directory.ready;
     assert.equal(requests,1);
