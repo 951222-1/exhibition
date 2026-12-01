@@ -1,0 +1,236 @@
+
+> test
+> node --test tests/frontend.test.mjs
+
+TAP version 13
+# Subtest: real HTML provides a named native three-way region group and a hidden canonical value
+ok 1 - real HTML provides a named native three-way region group and a hidden canonical value
+  ---
+  duration_ms: 8.8116
+  type: 'test'
+  ...
+# Subtest: safeURL only permits absolute HTTP and HTTPS URLs
+ok 2 - safeURL only permits absolute HTTP and HTTPS URLs
+  ---
+  duration_ms: 0.5262
+  type: 'test'
+  ...
+# Subtest: eventStatus uses event timezone and inclusive local end dates; unknown dates stay unknown
+ok 3 - eventStatus uses event timezone and inclusive local end dates; unknown dates stay unknown
+  ---
+  duration_ms: 17.7688
+  type: 'test'
+  ...
+# Subtest: filter validation reports invalid and reversed date ranges without erasing input
+ok 4 - filter validation reports invalid and reversed date ranges without erasing input
+  ---
+  duration_ms: 0.2363
+  type: 'test'
+  ...
+# Subtest: filters combine search, OR multi-topics, region, country, city, status and inclusive date overlap
+ok 5 - filters combine search, OR multi-topics, region, country, city, status and inclusive date overlap
+  ---
+  duration_ms: 5.6126
+  type: 'test'
+  ...
+# Subtest: facets derive country/city and every overlapping month from actual events
+ok 6 - facets derive country/city and every overlapping month from actual events
+  ---
+  duration_ms: 0.5667
+  type: 'test'
+  ...
+# Subtest: freshness never mistakes generated or attempt timestamps for a successful update
+ok 7 - freshness never mistakes generated or attempt timestamps for a successful update
+  ---
+  duration_ms: 0.2959
+  type: 'test'
+  ...
+# Subtest: weekly payload stays fresh for 72 hours and becomes stale only beyond its interval plus grace
+ok 8 - weekly payload stays fresh for 72 hours and becomes stale only beyond its interval plus grace
+  ---
+  duration_ms: 0.2585
+  type: 'test'
+  ...
+# Subtest: incomplete or unsafe freshness policy falls back to legacy 48 hours without mutating payloads
+ok 9 - incomplete or unsafe freshness policy falls back to legacy 48 hours without mutating payloads
+  ---
+  duration_ms: 0.7094
+  type: 'test'
+  ...
+# Subtest: loadEvents fetches a relative no-store resource and rejects broken responses with Chinese messages
+ok 10 - loadEvents fetches a relative no-store resource and rejects broken responses with Chinese messages
+  ---
+  duration_ms: 2.567
+  type: 'test'
+  ...
+# Subtest: page is an accessible relative-path directory with all labelled controls and fallback states
+ok 11 - page is an accessible relative-path directory with all labelled controls and fallback states
+  ---
+  duration_ms: 3.8521
+  type: 'test'
+  ...
+# Subtest: simplified sidebar entry assets and transitive core import share the release cache token
+ok 12 - simplified sidebar entry assets and transitive core import share the release cache token
+  ---
+  duration_ms: 1.5574
+  type: 'test'
+  ...
+# Subtest: filter markup groups advanced criteria in a closed disclosure without removing basic controls
+ok 13 - filter markup groups advanced criteria in a closed disclosure without removing basic controls
+  ---
+  duration_ms: 0.8711
+  type: 'test'
+  ...
+# Subtest: basic filters remove redundant visible labels and keep the reading reminder in the footer
+ok 14 - basic filters remove redundant visible labels and keep the reading reminder in the footer
+  ---
+  duration_ms: 8.8966
+  type: 'test'
+  ...
+# Subtest: styles use editorial Explore layout, chosen Chinese fonts, touch targets and keyboard focus
+ok 15 - styles use editorial Explore layout, chosen Chinese fonts, touch targets and keyboard focus
+  ---
+  duration_ms: 1.2358
+  type: 'test'
+  ...
+# Subtest: compact styles reduce whitespace rather than shrinking text and distinguish both primary facts
+ok 16 - compact styles reduce whitespace rather than shrinking text and distinguish both primary facts
+  ---
+  duration_ms: 2.8959
+  type: 'test'
+  ...
+# Subtest: event rendering keeps source text inert, original title and local dates, and warns on stale verification
+ok 17 - event rendering keeps source text inert, original title and local dates, and warns on stale verification
+  ---
+  duration_ms: 1.1202
+  type: 'test'
+  ...
+# Subtest: primary facts show labelled full dates and location outside every disclosure
+ok 18 - primary facts show labelled full dates and location outside every disclosure
+  ---
+  duration_ms: 0.7165
+  type: 'test'
+  ...
+# Subtest: secondary information is in a closed native disclosure while links and warnings stay visible
+ok 19 - secondary information is in a closed native disclosure while links and warnings stay visible
+  ---
+  duration_ms: 0.7369
+  type: 'test'
+  ...
+# Subtest: unknown primary facts remain explicit outside details without fabricated dates or unsafe links
+ok 20 - unknown primary facts remain explicit outside details without fabricated dates or unsafe links
+  ---
+  duration_ms: 1.6304
+  type: 'test'
+  ...
+# Subtest: event warnings use the safe legacy threshold when a caller supplies an invalid age limit
+ok 21 - event warnings use the safe legacy threshold when a caller supplies an invalid age limit
+  ---
+  duration_ms: 1.4977
+  type: 'test'
+  ...
+# Subtest: source panel reports real counts, partial/full success separately and Chinese failure notices
+ok 22 - source panel reports real counts, partial/full success separately and Chinese failure notices
+  ---
+  duration_ms: 0.9971
+  type: 'test'
+  ...
+# Subtest: official catalog exploration reports verified versus pending items and warns on incomplete scans
+ok 23 - official catalog exploration reports verified versus pending items and warns on incomplete scans
+  ---
+  duration_ms: 3.0359
+  type: 'test'
+  ...
+# Subtest: source details explain payload cadence and grace without relabelling legacy data as weekly
+ok 24 - source details explain payload cadence and grace without relabelling legacy data as weekly
+  ---
+  duration_ms: 5.0423
+  type: 'test'
+  ...
+# Subtest: directory applies weekly freshness consistently to banner, events and individual sources
+ok 25 - directory applies weekly freshness consistently to banner, events and individual sources
+  ---
+  duration_ms: 4.3945
+  type: 'test'
+  ...
+# Subtest: record-level freshness uses each success timestamp even when the overall payload was just updated
+ok 26 - record-level freshness uses each success timestamp even when the overall payload was just updated
+  ---
+  duration_ms: 9.0715
+  type: 'test'
+  ...
+# Subtest: closed advanced filters indicate only extra criteria and clear the hint after reset or facet removal
+ok 27 - closed advanced filters indicate only extra criteria and clear the hint after reset or facet removal
+  ---
+  duration_ms: 53.1161
+  type: 'test'
+  ...
+# Subtest: filter hints and region choices are initialized even without data and pending loads retain the API guard
+ok 28 - filter hints and region choices are initialized even without data and pending loads retain the API guard
+  ---
+  duration_ms: 2.0767
+  type: 'test'
+  ...
+# Subtest: native region choices and canonical programmatic changes stay synchronized through facets and reset
+ok 29 - native region choices and canonical programmatic changes stay synchronized through facets and reset
+  ---
+  duration_ms: 11.3866
+  type: 'test'
+  ...
+# Subtest: region segments keep native focus and 44px targets while topics remain a two-by-two grid
+ok 30 - region segments keep native focus and 44px targets while topics remain a two-by-two grid
+  ---
+  duration_ms: 5.7983
+  type: 'test'
+  ...
+# Subtest: mobile filter disclosure follows breakpoint changes without resetting any filter values
+ok 31 - mobile filter disclosure follows breakpoint changes without resetting any filter values
+  ---
+  duration_ms: 3.9828
+  type: 'test'
+  ...
+# Subtest: optional filter disclosure tolerates missing views, matchMedia and disclosure nodes
+ok 32 - optional filter disclosure tolerates missing views, matchMedia and disclosure nodes
+  ---
+  duration_ms: 5.3149
+  type: 'test'
+  ...
+# Subtest: directory transitions from loading to actual results and offers a working retry after failure
+ok 33 - directory transitions from loading to actual results and offers a working retry after failure
+  ---
+  duration_ms: 1.7928
+  type: 'test'
+  ...
+# Subtest: filter controls update results, preserve invalid dates, show empty results and reset every criterion
+ok 34 - filter controls update results, preserve invalid dates, show empty results and reset every criterion
+  ---
+  duration_ms: 7.1029
+  type: 'test'
+  ...
+# Subtest: empty official dataset is distinguished from no matching results and never implies a successful update
+ok 35 - empty official dataset is distinguished from no matching results and never implies a successful update
+  ---
+  duration_ms: 0.9627
+  type: 'test'
+  ...
+# Subtest: browser module entry actually boots against document and fetch without a backend dependency
+ok 36 - browser module entry actually boots against document and fetch without a backend dependency
+  ---
+  duration_ms: 7.8803
+  type: 'test'
+  ...
+# Subtest: malformed localized fields are rejected before the UI can leak English runtime errors
+ok 37 - malformed localized fields are rejected before the UI can leak English runtime errors
+  ---
+  duration_ms: 0.6727
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 283.3653

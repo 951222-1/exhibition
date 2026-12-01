@@ -1,0 +1,691 @@
+{
+  "site": "https://951222-1.github.io/exhibition/",
+  "baseline": true,
+  "checked_at": "2026-12-01T12:43:04.130Z",
+  "isolated_browser_context": true,
+  "browser_zoom_changed": false,
+  "passed": true,
+  "checks": [
+    {
+      "name": "真實資料與筆數一致",
+      "passed": true,
+      "detail": {
+        "events": 9
+      }
+    },
+    {
+      "name": "1280×720 真實100%視窗與無橫溢",
+      "passed": true,
+      "detail": {
+        "width": 1280,
+        "height": 720,
+        "dpr": 1,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "16px",
+        "overflow": false,
+        "first": {
+          "x": 278,
+          "y": 259.890625,
+          "width": 963,
+          "height": 168.78125,
+          "bottom": 428.671875,
+          "right": 1241
+        },
+        "fullCards": 2,
+        "drawer": {
+          "open": true
+        },
+        "range": {
+          "x": 358,
+          "y": 322.890625,
+          "width": 437.5,
+          "height": 52.78125,
+          "bottom": 375.671875,
+          "right": 795.5
+        },
+        "location": {
+          "x": 811.5,
+          "y": 326.890625,
+          "width": 421.5,
+          "height": 22.390625,
+          "bottom": 349.28125,
+          "right": 1233
+        },
+        "venue": {
+          "x": 811.5,
+          "y": 349.28125,
+          "width": 421.5,
+          "height": 22.390625,
+          "bottom": 371.671875,
+          "right": 1233
+        },
+        "rangeContrast": {
+          "color": "rgb(140, 53, 11)",
+          "background": "rgb(255, 240, 227)",
+          "ratio": 7.160165670720308
+        },
+        "locationContrast": {
+          "color": "rgb(25, 73, 110)",
+          "background": "rgb(232, 241, 248)",
+          "ratio": 8.276035317855358
+        },
+        "sidebar": {
+          "height": 667.5,
+          "top": 129.796875,
+          "bottom": 797.296875,
+          "advancedOpen": false,
+          "summary": "日期範圍與狀態",
+          "countryVisible": true,
+          "cityVisible": true,
+          "reminderInSidebar": true
+        }
+      }
+    },
+    {
+      "name": "1366×768 真實100%視窗與無橫溢",
+      "passed": true,
+      "detail": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "16px",
+        "overflow": false,
+        "first": {
+          "x": 278,
+          "y": 259.890625,
+          "width": 1049,
+          "height": 168.78125,
+          "bottom": 428.671875,
+          "right": 1327
+        },
+        "fullCards": 3,
+        "drawer": {
+          "open": true
+        },
+        "range": {
+          "x": 358,
+          "y": 322.890625,
+          "width": 480.5,
+          "height": 52.78125,
+          "bottom": 375.671875,
+          "right": 838.5
+        },
+        "location": {
+          "x": 854.5,
+          "y": 326.890625,
+          "width": 464.5,
+          "height": 22.390625,
+          "bottom": 349.28125,
+          "right": 1319
+        },
+        "venue": {
+          "x": 854.5,
+          "y": 349.28125,
+          "width": 464.5,
+          "height": 22.390625,
+          "bottom": 371.671875,
+          "right": 1319
+        },
+        "rangeContrast": {
+          "color": "rgb(140, 53, 11)",
+          "background": "rgb(255, 240, 227)",
+          "ratio": 7.160165670720308
+        },
+        "locationContrast": {
+          "color": "rgb(25, 73, 110)",
+          "background": "rgb(232, 241, 248)",
+          "ratio": 8.276035317855358
+        },
+        "sidebar": {
+          "height": 667.5,
+          "top": 129.796875,
+          "bottom": 797.296875,
+          "advancedOpen": false,
+          "summary": "日期範圍與狀態",
+          "countryVisible": true,
+          "cityVisible": true,
+          "reminderInSidebar": true
+        }
+      }
+    },
+    {
+      "name": "1024×600 真實100%視窗與無橫溢",
+      "passed": true,
+      "detail": {
+        "width": 1024,
+        "height": 600,
+        "dpr": 1,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "16px",
+        "overflow": false,
+        "first": {
+          "x": 268,
+          "y": 259.890625,
+          "width": 717,
+          "height": 168.78125,
+          "bottom": 428.671875,
+          "right": 985
+        },
+        "fullCards": 2,
+        "drawer": {
+          "open": true
+        },
+        "range": {
+          "x": 348,
+          "y": 322.890625,
+          "width": 314.5,
+          "height": 52.78125,
+          "bottom": 375.671875,
+          "right": 662.5
+        },
+        "location": {
+          "x": 678.5,
+          "y": 326.890625,
+          "width": 298.5,
+          "height": 22.390625,
+          "bottom": 349.28125,
+          "right": 977
+        },
+        "venue": {
+          "x": 678.5,
+          "y": 349.28125,
+          "width": 298.5,
+          "height": 22.390625,
+          "bottom": 371.671875,
+          "right": 977
+        },
+        "rangeContrast": {
+          "color": "rgb(140, 53, 11)",
+          "background": "rgb(255, 240, 227)",
+          "ratio": 7.160165670720308
+        },
+        "locationContrast": {
+          "color": "rgb(25, 73, 110)",
+          "background": "rgb(232, 241, 248)",
+          "ratio": 8.276035317855358
+        },
+        "sidebar": {
+          "height": 667.5,
+          "top": 129.796875,
+          "bottom": 797.296875,
+          "advancedOpen": false,
+          "summary": "日期範圍與狀態",
+          "countryVisible": true,
+          "cityVisible": true,
+          "reminderInSidebar": true
+        }
+      }
+    },
+    {
+      "name": "924×526 真實100%視窗與無橫溢",
+      "passed": true,
+      "detail": {
+        "width": 924,
+        "height": 526,
+        "dpr": 1,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "16px",
+        "overflow": false,
+        "first": {
+          "x": 268,
+          "y": 259.890625,
+          "width": 617,
+          "height": 168.78125,
+          "bottom": 428.671875,
+          "right": 885
+        },
+        "fullCards": 1,
+        "drawer": {
+          "open": true
+        },
+        "range": {
+          "x": 348,
+          "y": 322.890625,
+          "width": 264.5,
+          "height": 52.78125,
+          "bottom": 375.671875,
+          "right": 612.5
+        },
+        "location": {
+          "x": 628.5,
+          "y": 326.890625,
+          "width": 248.5,
+          "height": 22.390625,
+          "bottom": 349.28125,
+          "right": 877
+        },
+        "venue": {
+          "x": 628.5,
+          "y": 349.28125,
+          "width": 248.5,
+          "height": 22.390625,
+          "bottom": 371.671875,
+          "right": 877
+        },
+        "rangeContrast": {
+          "color": "rgb(140, 53, 11)",
+          "background": "rgb(255, 240, 227)",
+          "ratio": 7.160165670720308
+        },
+        "locationContrast": {
+          "color": "rgb(25, 73, 110)",
+          "background": "rgb(232, 241, 248)",
+          "ratio": 8.276035317855358
+        },
+        "sidebar": {
+          "height": 667.5,
+          "top": 129.796875,
+          "bottom": 797.296875,
+          "advancedOpen": false,
+          "summary": "日期範圍與狀態",
+          "countryVisible": true,
+          "cityVisible": true,
+          "reminderInSidebar": true
+        }
+      }
+    },
+    {
+      "name": "390×844 真實100%視窗與無橫溢",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "visualScale": 1,
+        "cssZoom": "1",
+        "bodyFont": "16px",
+        "overflow": false,
+        "first": {
+          "x": 16,
+          "y": 342.78125,
+          "width": 358,
+          "height": 209.171875,
+          "bottom": 551.953125,
+          "right": 374
+        },
+        "fullCards": 2,
+        "drawer": {
+          "open": false
+        },
+        "range": {
+          "x": 74,
+          "y": 407.78125,
+          "width": 300,
+          "height": 30.390625,
+          "bottom": 438.171875,
+          "right": 374
+        },
+        "location": {
+          "x": 82,
+          "y": 448.171875,
+          "width": 284,
+          "height": 22.390625,
+          "bottom": 470.5625,
+          "right": 366
+        },
+        "venue": {
+          "x": 82,
+          "y": 470.5625,
+          "width": 284,
+          "height": 22.390625,
+          "bottom": 492.953125,
+          "right": 366
+        },
+        "rangeContrast": {
+          "color": "rgb(140, 53, 11)",
+          "background": "rgb(255, 240, 227)",
+          "ratio": 7.160165670720308
+        },
+        "locationContrast": {
+          "color": "rgb(25, 73, 110)",
+          "background": "rgb(232, 241, 248)",
+          "ratio": 8.276035317855358
+        },
+        "sidebar": {
+          "height": 45,
+          "top": 147.390625,
+          "bottom": 192.390625,
+          "advancedOpen": false,
+          "summary": "日期範圍與狀態",
+          "countryVisible": false,
+          "cityVisible": false,
+          "reminderInSidebar": true
+        }
+      }
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 720,
+      "dpr": 1,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "16px",
+      "overflow": false,
+      "first": {
+        "x": 278,
+        "y": 259.890625,
+        "width": 963,
+        "height": 168.78125,
+        "bottom": 428.671875,
+        "right": 1241
+      },
+      "fullCards": 2,
+      "drawer": {
+        "open": true
+      },
+      "range": {
+        "x": 358,
+        "y": 322.890625,
+        "width": 437.5,
+        "height": 52.78125,
+        "bottom": 375.671875,
+        "right": 795.5
+      },
+      "location": {
+        "x": 811.5,
+        "y": 326.890625,
+        "width": 421.5,
+        "height": 22.390625,
+        "bottom": 349.28125,
+        "right": 1233
+      },
+      "venue": {
+        "x": 811.5,
+        "y": 349.28125,
+        "width": 421.5,
+        "height": 22.390625,
+        "bottom": 371.671875,
+        "right": 1233
+      },
+      "rangeContrast": {
+        "color": "rgb(140, 53, 11)",
+        "background": "rgb(255, 240, 227)",
+        "ratio": 7.160165670720308
+      },
+      "locationContrast": {
+        "color": "rgb(25, 73, 110)",
+        "background": "rgb(232, 241, 248)",
+        "ratio": 8.276035317855358
+      },
+      "sidebar": {
+        "height": 667.5,
+        "top": 129.796875,
+        "bottom": 797.296875,
+        "advancedOpen": false,
+        "summary": "日期範圍與狀態",
+        "countryVisible": true,
+        "cityVisible": true,
+        "reminderInSidebar": true
+      }
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "16px",
+      "overflow": false,
+      "first": {
+        "x": 278,
+        "y": 259.890625,
+        "width": 1049,
+        "height": 168.78125,
+        "bottom": 428.671875,
+        "right": 1327
+      },
+      "fullCards": 3,
+      "drawer": {
+        "open": true
+      },
+      "range": {
+        "x": 358,
+        "y": 322.890625,
+        "width": 480.5,
+        "height": 52.78125,
+        "bottom": 375.671875,
+        "right": 838.5
+      },
+      "location": {
+        "x": 854.5,
+        "y": 326.890625,
+        "width": 464.5,
+        "height": 22.390625,
+        "bottom": 349.28125,
+        "right": 1319
+      },
+      "venue": {
+        "x": 854.5,
+        "y": 349.28125,
+        "width": 464.5,
+        "height": 22.390625,
+        "bottom": 371.671875,
+        "right": 1319
+      },
+      "rangeContrast": {
+        "color": "rgb(140, 53, 11)",
+        "background": "rgb(255, 240, 227)",
+        "ratio": 7.160165670720308
+      },
+      "locationContrast": {
+        "color": "rgb(25, 73, 110)",
+        "background": "rgb(232, 241, 248)",
+        "ratio": 8.276035317855358
+      },
+      "sidebar": {
+        "height": 667.5,
+        "top": 129.796875,
+        "bottom": 797.296875,
+        "advancedOpen": false,
+        "summary": "日期範圍與狀態",
+        "countryVisible": true,
+        "cityVisible": true,
+        "reminderInSidebar": true
+      }
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "dpr": 1,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "16px",
+      "overflow": false,
+      "first": {
+        "x": 268,
+        "y": 259.890625,
+        "width": 717,
+        "height": 168.78125,
+        "bottom": 428.671875,
+        "right": 985
+      },
+      "fullCards": 2,
+      "drawer": {
+        "open": true
+      },
+      "range": {
+        "x": 348,
+        "y": 322.890625,
+        "width": 314.5,
+        "height": 52.78125,
+        "bottom": 375.671875,
+        "right": 662.5
+      },
+      "location": {
+        "x": 678.5,
+        "y": 326.890625,
+        "width": 298.5,
+        "height": 22.390625,
+        "bottom": 349.28125,
+        "right": 977
+      },
+      "venue": {
+        "x": 678.5,
+        "y": 349.28125,
+        "width": 298.5,
+        "height": 22.390625,
+        "bottom": 371.671875,
+        "right": 977
+      },
+      "rangeContrast": {
+        "color": "rgb(140, 53, 11)",
+        "background": "rgb(255, 240, 227)",
+        "ratio": 7.160165670720308
+      },
+      "locationContrast": {
+        "color": "rgb(25, 73, 110)",
+        "background": "rgb(232, 241, 248)",
+        "ratio": 8.276035317855358
+      },
+      "sidebar": {
+        "height": 667.5,
+        "top": 129.796875,
+        "bottom": 797.296875,
+        "advancedOpen": false,
+        "summary": "日期範圍與狀態",
+        "countryVisible": true,
+        "cityVisible": true,
+        "reminderInSidebar": true
+      }
+    },
+    {
+      "width": 924,
+      "height": 526,
+      "dpr": 1,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "16px",
+      "overflow": false,
+      "first": {
+        "x": 268,
+        "y": 259.890625,
+        "width": 617,
+        "height": 168.78125,
+        "bottom": 428.671875,
+        "right": 885
+      },
+      "fullCards": 1,
+      "drawer": {
+        "open": true
+      },
+      "range": {
+        "x": 348,
+        "y": 322.890625,
+        "width": 264.5,
+        "height": 52.78125,
+        "bottom": 375.671875,
+        "right": 612.5
+      },
+      "location": {
+        "x": 628.5,
+        "y": 326.890625,
+        "width": 248.5,
+        "height": 22.390625,
+        "bottom": 349.28125,
+        "right": 877
+      },
+      "venue": {
+        "x": 628.5,
+        "y": 349.28125,
+        "width": 248.5,
+        "height": 22.390625,
+        "bottom": 371.671875,
+        "right": 877
+      },
+      "rangeContrast": {
+        "color": "rgb(140, 53, 11)",
+        "background": "rgb(255, 240, 227)",
+        "ratio": 7.160165670720308
+      },
+      "locationContrast": {
+        "color": "rgb(25, 73, 110)",
+        "background": "rgb(232, 241, 248)",
+        "ratio": 8.276035317855358
+      },
+      "sidebar": {
+        "height": 667.5,
+        "top": 129.796875,
+        "bottom": 797.296875,
+        "advancedOpen": false,
+        "summary": "日期範圍與狀態",
+        "countryVisible": true,
+        "cityVisible": true,
+        "reminderInSidebar": true
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "bodyFont": "16px",
+      "overflow": false,
+      "first": {
+        "x": 16,
+        "y": 342.78125,
+        "width": 358,
+        "height": 209.171875,
+        "bottom": 551.953125,
+        "right": 374
+      },
+      "fullCards": 2,
+      "drawer": {
+        "open": false
+      },
+      "range": {
+        "x": 74,
+        "y": 407.78125,
+        "width": 300,
+        "height": 30.390625,
+        "bottom": 438.171875,
+        "right": 374
+      },
+      "location": {
+        "x": 82,
+        "y": 448.171875,
+        "width": 284,
+        "height": 22.390625,
+        "bottom": 470.5625,
+        "right": 366
+      },
+      "venue": {
+        "x": 82,
+        "y": 470.5625,
+        "width": 284,
+        "height": 22.390625,
+        "bottom": 492.953125,
+        "right": 366
+      },
+      "rangeContrast": {
+        "color": "rgb(140, 53, 11)",
+        "background": "rgb(255, 240, 227)",
+        "ratio": 7.160165670720308
+      },
+      "locationContrast": {
+        "color": "rgb(25, 73, 110)",
+        "background": "rgb(232, 241, 248)",
+        "ratio": 8.276035317855358
+      },
+      "sidebar": {
+        "height": 45,
+        "top": 147.390625,
+        "bottom": 192.390625,
+        "advancedOpen": false,
+        "summary": "日期範圍與狀態",
+        "countryVisible": false,
+        "cityVisible": false,
+        "reminderInSidebar": true
+      }
+    }
+  ],
+  "errors": [],
+  "resource_failures": []
+}

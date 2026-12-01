@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="從官方來源整理臺灣與海外的輔具、長照、遠距醫療與智慧醫療展覽。依主題、地點與日期查找，逐筆標示來源與最後查核時間。">
   <title>照護展覽誌｜醫療照護展覽目錄</title>
-  <link rel="stylesheet" href="./assets/style.css?v=compact-list-1">
-  <script type="module" src="./assets/app.js?v=compact-list-1"></script>
+  <link rel="stylesheet" href="./assets/style.css?v=sidebar-simple-1">
+  <script type="module" src="./assets/app.js?v=sidebar-simple-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#directory">跳至展覽目錄</a>
@@ -26,27 +26,31 @@
         <details id="filter-disclosure" open>
         <summary class="filter-toggle">篩選展覽 <span>關鍵字、主題與地點</span></summary>
         <form id="filters" novalidate>
-          <div class="filter-heading"><h2 id="filter-title">查找展覽</h2><button id="clear-filters" class="text-button" type="reset">清除篩選</button></div>
+          <div class="filter-heading"><h2 id="filter-title">篩選</h2><button id="clear-filters" class="text-button" type="reset">清除篩選</button></div>
           <fieldset id="filter-fields" disabled>
             <legend class="sr-only">展覽篩選條件</legend>
-            <div class="field"><label for="q">關鍵字</label><input id="q" name="q" type="search" placeholder="展名、城市或主辦單位" autocomplete="off"></div>
+            <div class="field"><label for="q" class="sr-only">關鍵字</label><input id="q" name="q" type="search" placeholder="搜尋展名、地點…" autocomplete="off"></div>
             <fieldset class="topic-fields"><legend>展覽主題 <span class="label-note">可複選</span></legend>
               <label class="topic-option"><input name="topic" type="checkbox" value="輔具"><span>輔具</span></label>
               <label class="topic-option"><input name="topic" type="checkbox" value="長照"><span>長照</span></label>
               <label class="topic-option"><input name="topic" type="checkbox" value="遠距醫療"><span>遠距醫療</span></label>
               <label class="topic-option"><input name="topic" type="checkbox" value="智慧醫療"><span>智慧醫療</span></label>
             </fieldset>
-            <div class="field"><label for="region">展覽地區</label><select id="region" name="region"><option value="">所有地區</option><option value="taiwan">臺灣</option><option value="overseas">海外</option></select></div>
+            <input id="region" name="region" type="hidden" value="">
+            <fieldset class="region-fields"><legend>展覽地區</legend>
+              <label class="region-option"><input name="region-choice" type="radio" value="" checked><span>全部</span></label>
+              <label class="region-option"><input name="region-choice" type="radio" value="taiwan"><span>臺灣</span></label>
+              <label class="region-option"><input name="region-choice" type="radio" value="overseas"><span>海外</span></label>
+            </fieldset>
+            <div class="field"><label for="month" class="sr-only">展覽月份</label><select id="month" name="month"><option value="">不限月份</option></select></div>
+            <details class="advanced-filters"><summary id="advanced-summary">更多篩選</summary>
             <div class="field-pair"><div class="field"><label for="country">國家</label><select id="country" name="country"><option value="">所有國家</option></select></div><div class="field"><label for="city">城市</label><select id="city" name="city"><option value="">所有城市</option></select></div></div>
-            <div class="field"><label for="month">展覽月份</label><select id="month" name="month"><option value="">所有月份</option></select></div>
-            <details class="advanced-filters"><summary>日期範圍與狀態</summary>
             <fieldset class="date-fields"><legend>日期範圍</legend><div class="field"><label for="from">開始日期</label><input id="from" name="from" type="date" aria-describedby="date-help filter-error"></div><div class="field"><label for="to">結束日期</label><input id="to" name="to" type="date" aria-describedby="date-help filter-error"></div><p id="date-help" class="help">展期與所選日期有重疊即列入，跨月展覽也不漏掉。</p></fieldset>
             <div class="field"><label for="status">展期狀態</label><select id="status" name="status"><option value="not-ended" selected>未結束（含日期待確認）</option><option value="upcoming">尚未開始</option><option value="ongoing">展出中</option><option value="ended">已結束</option><option value="unknown">日期待確認</option><option value="all">全部狀態</option></select></div>
             </details>
           </fieldset>
           <p id="filter-error" class="filter-error" role="alert" hidden></p>
         </form>
-        <div class="filter-footnote"><p class="eyebrow">閱讀提醒</p><p>資料來自官方網站。展期、場地或報名方式可能變動，請以主辦單位最新公告為準。</p></div>
         </details>
       </aside>
       <section id="directory" class="directory" aria-labelledby="directory-title" tabindex="-1">
@@ -60,6 +64,6 @@
       </section>
     </div>
   </main>
-  <footer class="site-footer page-width"><p>照護展覽誌 <span lang="en">CARE EXHIBITION DIRECTORY</span></p><p>官方來源整理 · 展期以展覽所在地日期計算</p></footer>
+  <footer class="site-footer page-width"><div><p>照護展覽誌 <span lang="en">CARE EXHIBITION DIRECTORY</span></p><p>官方來源整理 · 展期以展覽所在地日期計算</p></div><div class="reading-reminder"><p class="eyebrow">閱讀提醒</p><p>資料來自官方網站。展期、場地或報名方式可能變動，請以主辦單位最新公告為準。</p></div></footer>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import {safeURL, isDate, eventStatus, isStale, freshnessPolicy, dataHealth, filterEvents, getFacets, loadEvents} from './core.mjs?v=compact-list-1';
+import {safeURL, isDate, eventStatus, isStale, freshnessPolicy, dataHealth, filterEvents, getFacets, loadEvents} from './core.mjs?v=sidebar-simple-1';
 
 export function renderSources(doc, data, now = new Date()) {
   const health = dataHealth(data,now);
@@ -144,6 +144,10 @@ export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new 
     select.value = choices.some(choice=>choice.value === selected) ? selected : '';
   }
   const topicInputs = [...doc.querySelectorAll('input[name="topic"]')];
+  const regionInputs = [...doc.querySelectorAll('input[name="region-choice"]')];
+  function syncRegion() {
+    for (const input of regionInputs) input.checked = input.value === get('region').value;
+  }
   const filterNames = ['q','region','country','city','month','from','to','status','sort'];
   function menus() {
     if (!data) return;
@@ -152,9 +156,15 @@ export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new 
     const facets = getFacets(events);
     setMenu('country','所有國家',facets.countries.map(country=>({value:country.code,label:country.name})));
     setMenu('city','所有城市',getFacets(events,get('country').value).cities.map(city=>({value:city,label:city})));
-    setMenu('month','所有月份',getFacets(data.events).months.map(month=>({value:month,label:month.replace('-',' 年 ')+' 月'})));
+    setMenu('month','不限月份',getFacets(data.events).months.map(month=>({value:month,label:month.replace('-',' 年 ')+' 月'})));
   }
   function refresh() {
+    syncRegion();
+    const advancedSummary = get('advanced-summary');
+    if (advancedSummary) {
+      const applied = ['country','city','from','to'].some(id=>get(id).value !== '') || get('status').value !== 'not-ended';
+      advancedSummary.textContent = applied ? '更多篩選（已套用）' : '更多篩選';
+    }
     if (!data) return;
     const current = now();
     const {maxAgeHours} = freshnessPolicy(data);
@@ -230,6 +240,10 @@ export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new 
     refresh();
   }
   function change(event) {
+    if (regionInputs.includes(event.target) && event.target.checked) {
+      get('region').value = event.target.value;
+      menus();
+    }
     if (event.target === get('region') || event.target === get('country')) menus();
     refresh();
   }
@@ -240,6 +254,7 @@ export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new 
   get('sort').addEventListener('change',refresh);
   get('empty-clear').addEventListener('click',()=>{clearFilters();get('q').focus();});
   get('retry').addEventListener('click',load);
+  refresh();
   return {load,refresh,clearFilters,ready:load()};
 }
 
