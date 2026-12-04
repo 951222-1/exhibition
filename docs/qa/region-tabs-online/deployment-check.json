@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "run_id": "47380264499",
+  "trigger_sha": "45564645a22e480629cedca0854864a99b6594f0",
+  "deployment_sha": "4aeac342ac072107fac12c659c17414c4d8e0f49",
+  "release": "region-tabs-1",
+  "events": 10,
+  "taiwan": 4,
+  "overseas": 6,
+  "successful_sources": 10,
+  "source_count": 10,
+  "kaohsiung": {
+    "id": "kaohsiung-smartcity-2027",
+    "source_id": "kaohsiung-smartcity",
+    "title": "高雄智慧城市展 2027（含醫療展區）",
+    "title_original": "2027 高雄智慧城市展",
+    "start_date": "2027-03-18",
+    "end_date": "2027-03-20",
+    "timezone": "Asia/Taipei",
+    "country": "臺灣",
+    "country_code": "TW",
+    "city": "高雄",
+    "venue": "高雄展覽館",
+    "topics": [
+      "長照",
+      "遠距醫療",
+      "智慧醫療"
+    ],
+    "summary": "智慧城市綜合展（含醫療展區）；官方參展區域含智慧醫療（含數位健康），參展解決方案列有遠距醫療、高齡長照，不代表實際參展商已全部確定。",
+    "official_url": "https://smartcity.org.tw/vendor.php?k=ks",
+    "source_url": "https://smartcity.org.tw/vendor.php?k=ks",
+    "organizer": "高雄市政府、台灣智慧城市產業聯盟、台北市電腦公會",
+    "date_evidence": "展出日期：2027年3月18日(四) 至3月20日(六)，共3天",
+    "first_seen_at": "2026-12-04T15:40:15Z",
+    "last_verified_at": "2026-12-04T16:49:39Z",
+    "source_status": "ok"
+  },
+  "catalogs": [
+    {
+      "id": "messe-international",
+      "status": "partial"
+    },
+    {
+      "id": "chanchao-taiwan",
+      "status": "ok"
+    }
+  ],
+  "workflow_active": true,
+  "artifacts": [
+    {
+      "path": "index.html",
+      "url": "https://951222-1.github.io/exhibition/",
+      "same_ignoring_line_endings": true,
+      "sha256_normalized": "37844831cada5b6e5262ad5664ccc6bc2334aab34b5fc713f5e4795f7264b8ac"
+    },
+    {
+      "path": "assets/style.css",
+      "url": "https://951222-1.github.io/exhibition/assets/style.css?v=region-tabs-1",
+      "same_ignoring_line_endings": true,
+      "sha256_normalized": "889e791aaa244d903248d733f219232b1d9dc54cce7ac9b34615ed9b698fd438"
+    },
+    {
+      "path": "assets/app.js",
+      "url": "https://951222-1.github.io/exhibition/assets/app.js?v=region-tabs-1",
+      "same_ignoring_line_endings": true,
+      "sha256_normalized": "5aae6e8ceb922c7fb17339abbfe481984a471bed8500f2447234b365883b932c"
+    },
+    {
+      "path": "assets/core.mjs",
+      "url": "https://951222-1.github.io/exhibition/assets/core.mjs?v=region-tabs-1",
+      "same_ignoring_line_endings": true,
+      "sha256_normalized": "6bdb9bc953b845196cb78ccb7ae086fea519c4bf6e3dd7108da98abe9cd47545"
+    },
+    {
+      "path": "data/events.json",
+      "url": "https://951222-1.github.io/exhibition/data/events.json?verification=47380264499",
+      "same_ignoring_line_endings": true,
+      "sha256_normalized": "3c553b3e683caec22430674b647d2adb62292e7a8b388656ce10a4e483d81fb5"
+    }
+  ]
+}

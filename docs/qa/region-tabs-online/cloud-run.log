@@ -1,0 +1,827 @@
+擷取、測試與建立網站	Set up job	﻿2026-12-04T16:49:34.6268001Z Current runner version: '2.338.2'
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6289530Z ##[group]Runner Image Provisioner
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6290383Z Hosted Compute Agent
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6290883Z Version: 20261111.635
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6291394Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6292080Z Build Date: 2026-11-11T01:49:01Z
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6292643Z Worker ID: {1c610feb-fc31-44c8-aad1-e5cad18e857f}
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6293249Z Region: westus2
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6293724Z Cloud: Azure
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6294176Z ##[endgroup]
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6295593Z ##[group]Operating System
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6296136Z Ubuntu
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6296658Z 26.04.1
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6297103Z LTS
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6297563Z ##[endgroup]
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6298066Z ##[group]Runner Image
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6298579Z Image: ubuntu-26.04
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6299453Z Version: 20261129.15.1
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6300371Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6301845Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6302623Z ##[endgroup]
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6303585Z ##[group]GITHUB_TOKEN Permissions
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6305302Z Contents: write
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6305796Z Metadata: read
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6306344Z ##[endgroup]
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6308065Z Secret source: Actions
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6308920Z Cache mode: write
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6309700Z Prepare workflow directory
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6565917Z Prepare all required actions
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:34.6604159Z Getting action download info
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:35.0151180Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:35.0918025Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:35.1752239Z Download action repository 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:35.2358430Z Download action repository 'actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9' (SHA:fc324d3547104276b827a68afc52ff2a11cc49c9)
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:35.4815417Z Getting action download info
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:35.6071591Z Download action repository 'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f' (SHA:bbbca2ddaa5d8feaa63e36b76fdaad77386f024f)
+擷取、測試與建立網站	Set up job	2026-12-04T16:49:35.6996762Z Complete job name: 擷取、測試與建立網站
+擷取、測試與建立網站	取得專案	﻿2026-12-04T16:49:35.7688105Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:35.7689045Z with:
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:35.7689613Z   repository: 951222-1/exhibition
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:35.7692730Z   token: ***
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:35.7693093Z   ssh-strict: true
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:35.7693454Z   ssh-user: git
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:35.7693820Z   persist-credentials: true
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:35.7694221Z   clean: true
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:35.7694644Z   sparse-checkout-cone-mode: true
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:35.7695072Z   fetch-depth: 1
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:35.7695425Z   fetch-tags: false
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:35.7695789Z   show-progress: true
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:35.7696152Z   lfs: false
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:35.7696484Z   submodules: false
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:35.7696844Z   set-safe-directory: true
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:35.7697247Z   allow-unsafe-pr-checkout: false
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:35.7697828Z ##[endgroup]
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0473775Z Syncing repository: 951222-1/exhibition
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0475394Z ##[group]Getting Git version info
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0476118Z Working directory is '/home/runner/work/exhibition/exhibition'
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0476987Z [command]/usr/bin/git version
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0494815Z git version 2.56.1
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0510213Z ##[endgroup]
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0518827Z Temporarily overriding HOME='/home/runner/work/_temp/2432a9bd-3cef-4c92-adc0-bb9c8fa3f3e1' before making global git config changes
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0520844Z Adding repository directory to the temporary git global config as a safe directory
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0522890Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/exhibition/exhibition
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0634404Z Deleting the contents of '/home/runner/work/exhibition/exhibition'
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0645914Z ##[group]Determining repository object format
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0647270Z ##[endgroup]
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0648314Z ##[group]Initializing the repository
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0651280Z [command]/usr/bin/git init /home/runner/work/exhibition/exhibition
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0762646Z hint: Using 'master' as the name for the initial branch. This default branch name
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0763892Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0765094Z hint: to use in all of your new repositories, which will suppress this warning,
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0765779Z hint: call:
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0851522Z hint:
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0852304Z hint: 	git config --global init.defaultBranch <name>
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0853121Z hint:
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0853897Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0855046Z hint: 'development'. The just-created branch can be renamed via this command:
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0855959Z hint:
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0856458Z hint: 	git branch -m <name>
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0857038Z hint:
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0857797Z hint: Disable this message with "git config set advice.defaultBranchName false"
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0861138Z Initialized empty Git repository in /home/runner/work/exhibition/exhibition/.git/
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0864106Z [command]/usr/bin/git remote add origin https://github.com/951222-1/exhibition
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0866615Z ##[endgroup]
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0867671Z ##[group]Disabling automatic garbage collection
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0868627Z [command]/usr/bin/git config --local gc.auto 0
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0870971Z ##[endgroup]
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0871756Z ##[group]Setting up auth
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0872250Z Removing SSH command configuration
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0881216Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.0916537Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.1342421Z Removing HTTP extra header
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.1343680Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.1376163Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.1603239Z Removing includeIf entries pointing to credentials config files
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.1613350Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.1640808Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.1869821Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-f29ae96c-8eb7-409a-9f65-8a0ee66b876a.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.1901116Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/exhibition/exhibition/.git.path /home/runner/work/_temp/git-credentials-f29ae96c-8eb7-409a-9f65-8a0ee66b876a.config
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.1927306Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/exhibition/exhibition/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-f29ae96c-8eb7-409a-9f65-8a0ee66b876a.config
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.1974529Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-f29ae96c-8eb7-409a-9f65-8a0ee66b876a.config
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.2001452Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-f29ae96c-8eb7-409a-9f65-8a0ee66b876a.config
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.2026671Z ##[endgroup]
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.2027324Z ##[group]Fetching the repository
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.2032095Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +45564645a22e480629cedca0854864a99b6594f0:refs/remotes/origin/main
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.7620300Z From https://github.com/951222-1/exhibition
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.7621662Z  * [new ref]         45564645a22e480629cedca0854864a99b6594f0 -> origin/main
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.7628911Z [command]/usr/bin/git branch --list --remote origin/main
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.7653470Z   origin/main
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.7660219Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.7680080Z 45564645a22e480629cedca0854864a99b6594f0
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.7683927Z ##[endgroup]
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.7684979Z ##[group]Determining the checkout info
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.7685848Z ##[endgroup]
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.7687758Z [command]/usr/bin/git sparse-checkout disable
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.7739819Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.7766961Z ##[group]Checking out the ref
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.7769865Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.8064475Z Switched to a new branch 'main'
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.8068948Z branch 'main' set up to track 'origin/main'.
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.8074943Z ##[endgroup]
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.8145732Z [command]/usr/bin/git log -1 --format=%H
+擷取、測試與建立網站	取得專案	2026-12-04T16:49:36.8169003Z 45564645a22e480629cedca0854864a99b6594f0
+擷取、測試與建立網站	設定 Python	﻿2026-12-04T16:49:36.8913110Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+擷取、測試與建立網站	設定 Python	2026-12-04T16:49:36.8913817Z with:
+擷取、測試與建立網站	設定 Python	2026-12-04T16:49:36.8914186Z   python-version: 3.13
+擷取、測試與建立網站	設定 Python	2026-12-04T16:49:36.8914609Z   check-latest: false
+擷取、測試與建立網站	設定 Python	2026-12-04T16:49:36.8917917Z   token: ***
+擷取、測試與建立網站	設定 Python	2026-12-04T16:49:36.8918463Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+擷取、測試與建立網站	設定 Python	2026-12-04T16:49:36.8919100Z   update-environment: true
+擷取、測試與建立網站	設定 Python	2026-12-04T16:49:36.8919707Z   allow-prereleases: false
+擷取、測試與建立網站	設定 Python	2026-12-04T16:49:36.8920143Z   freethreaded: false
+擷取、測試與建立網站	設定 Python	2026-12-04T16:49:36.8920543Z ##[endgroup]
+擷取、測試與建立網站	設定 Python	2026-12-04T16:49:36.9909775Z ##[group]Installed versions
+擷取、測試與建立網站	設定 Python	2026-12-04T16:49:36.9989786Z Successfully set up CPython (3.13.18)
+擷取、測試與建立網站	設定 Python	2026-12-04T16:49:36.9991050Z ##[endgroup]
+擷取、測試與建立網站	設定 Node.js	﻿2026-12-04T16:49:37.0217296Z ##[group]Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+擷取、測試與建立網站	設定 Node.js	2026-12-04T16:49:37.0217998Z with:
+擷取、測試與建立網站	設定 Node.js	2026-12-04T16:49:37.0218352Z   node-version: 22
+擷取、測試與建立網站	設定 Node.js	2026-12-04T16:49:37.0218861Z   check-latest: false
+擷取、測試與建立網站	設定 Node.js	2026-12-04T16:49:37.0224718Z   token: ***
+擷取、測試與建立網站	設定 Node.js	2026-12-04T16:49:37.0225369Z   package-manager-cache: true
+擷取、測試與建立網站	設定 Node.js	2026-12-04T16:49:37.0225813Z env:
+擷取、測試與建立網站	設定 Node.js	2026-12-04T16:49:37.0226258Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	設定 Node.js	2026-12-04T16:49:37.0226973Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+擷取、測試與建立網站	設定 Node.js	2026-12-04T16:49:37.0227698Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	設定 Node.js	2026-12-04T16:49:37.0228523Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	設定 Node.js	2026-12-04T16:49:37.0229725Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	設定 Node.js	2026-12-04T16:49:37.0230924Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+擷取、測試與建立網站	設定 Node.js	2026-12-04T16:49:37.0231908Z ##[endgroup]
+擷取、測試與建立網站	設定 Node.js	2026-12-04T16:49:37.1327381Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+擷取、測試與建立網站	設定 Node.js	2026-12-04T16:49:37.3301781Z ##[group]Environment details
+擷取、測試與建立網站	設定 Node.js	2026-12-04T16:49:37.7176398Z node: v22.23.5
+擷取、測試與建立網站	設定 Node.js	2026-12-04T16:49:37.7177476Z npm: 10.9.9
+擷取、測試與建立網站	設定 Node.js	2026-12-04T16:49:37.7178293Z yarn: 1.22.22
+擷取、測試與建立網站	設定 Node.js	2026-12-04T16:49:37.7180310Z ##[endgroup]
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	﻿2026-12-04T16:49:37.7340518Z ##[group]Run python -m unittest discover -s tests -p 'test_*.py' -v
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:37.7342345Z ^[[36;1mpython -m unittest discover -s tests -p 'test_*.py' -v^[[0m
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:37.7343703Z ^[[36;1mnpm test^[[0m
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:37.7344593Z ^[[36;1mnode --check assets/app.js^[[0m
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:37.7389086Z shell: /usr/bin/bash -e {0}
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:37.7390197Z env:
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:37.7391155Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:37.7392778Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:37.7394399Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:37.7395815Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:37.7397306Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:37.7398757Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:37.7400114Z ##[endgroup]
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7269432Z test_build_copies_only_public_assets_and_supports_subpath_hosting (test_build.BuildTests.test_build_copies_only_public_assets_and_supports_subpath_hosting) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7312522Z test_bad_row_does_not_discard_verified_neighbor_or_claim_complete_success (test_catalog_failures.CatalogFailureTests.test_bad_row_does_not_discard_verified_neighbor_or_claim_complete_success) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7375161Z test_detail_needs_one_distinct_primary_website_not_outside_or_recommendation_links (test_catalog_failures.CatalogFailureTests.test_detail_needs_one_distinct_primary_website_not_outside_or_recommendation_links) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7459375Z test_listing_website_conflict_fails_closed_through_real_parser_and_discovery (test_catalog_failures.CatalogFailureTests.test_listing_website_conflict_fails_closed_through_real_parser_and_discovery) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7521957Z test_matching_canonical_website_existing_atlife_and_new_thai_fair_still_succeed (test_catalog_failures.CatalogFailureTests.test_matching_canonical_website_existing_atlife_and_new_thai_fair_still_succeed) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7562504Z test_messe_blank_identity_is_not_silently_skipped_as_unrelated (test_catalog_failures.CatalogFailureTests.test_messe_blank_identity_is_not_silently_skipped_as_unrelated) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7627853Z test_messe_empty_classification_fails_closed_through_real_parser_and_discovery (test_catalog_failures.CatalogFailureTests.test_messe_empty_classification_fails_closed_through_real_parser_and_discovery) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7675926Z test_unknown_inner_layout_or_required_fields_do_not_become_successful_empty_scans (test_catalog_failures.CatalogFailureTests.test_unknown_inner_layout_or_required_fields_do_not_become_successful_empty_scans) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7700613Z test_valid_unrelated_rows_and_country_navigation_still_succeed_without_candidates (test_catalog_failures.CatalogFailureTests.test_valid_unrelated_rows_and_country_navigation_still_succeed_without_candidates) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7717307Z test_chanchao_detail_only_uses_primary_fields_not_recommendations (test_catalogs.CatalogTests.test_chanchao_detail_only_uses_primary_fields_not_recommendations) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7726482Z test_chanchao_taiwan_row_and_real_pagination (test_catalogs.CatalogTests.test_chanchao_taiwan_row_and_real_pagination) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7733523Z test_international_only_routes_configured_real_country_anchors (test_catalogs.CatalogTests.test_international_only_routes_configured_real_country_anchors) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7740778Z test_messe_country_row_is_bounded_and_complete (test_catalogs.CatalogTests.test_messe_country_row_is_bounded_and_complete) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7757385Z test_messe_detail_cross_checks_original_and_future_editions (test_catalogs.CatalogTests.test_messe_detail_cross_checks_original_and_future_editions) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7787028Z test_synthetic_chanchao_missing_city_overseas_and_cross_year_rejected (test_catalogs.CatalogTests.test_synthetic_chanchao_missing_city_overseas_and_cross_year_rejected) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7796825Z test_synthetic_country_pagination_preserves_filters_and_origin (test_catalogs.CatalogTests.test_synthetic_country_pagination_preserves_filters_and_origin) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7867464Z test_synthetic_detail_conflicts_fail_closed (test_catalogs.CatalogTests.test_synthetic_detail_conflicts_fail_closed) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7874950Z test_synthetic_digital_printing_is_not_smart_medical (test_catalogs.CatalogTests.test_synthetic_digital_printing_is_not_smart_medical) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7903406Z test_synthetic_duplicate_website_and_topic_overreach_rejected (test_catalogs.CatalogTests.test_synthetic_duplicate_website_and_topic_overreach_rejected) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7916690Z test_synthetic_messe_rejects_missing_or_wrong_active_country (test_catalogs.CatalogTests.test_synthetic_messe_rejects_missing_or_wrong_active_country) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7961858Z test_synthetic_organizer_approval_requires_explicit_config (test_catalogs.CatalogTests.test_synthetic_organizer_approval_requires_explicit_config) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.7994871Z test_synthetic_rows_do_not_borrow_other_rows_fields (test_catalogs.CatalogTests.test_synthetic_rows_do_not_borrow_other_rows_fields) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8003155Z test_synthetic_supporting_organizer_cannot_become_main_organizer (test_catalogs.CatalogTests.test_synthetic_supporting_organizer_cannot_become_main_organizer) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8008453Z test_unknown_catalog_layout_is_not_a_successful_empty_scan (test_catalogs.CatalogTests.test_unknown_catalog_layout_is_not_a_successful_empty_scan) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8013304Z test_catalog_failure_retains_verified_event_without_claiming_success (test_discovery.DiscoveryRunTests.test_catalog_failure_retains_verified_event_without_claiming_success) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8017924Z test_conflicting_dates_for_same_series_and_year_are_not_published (test_discovery.DiscoveryRunTests.test_conflicting_dates_for_same_series_and_year_are_not_published) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8022758Z test_detail_attempt_limit_keeps_excess_items_pending_without_fetch (test_discovery.DiscoveryRunTests.test_detail_attempt_limit_keeps_excess_items_pending_without_fetch) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8027490Z test_duplicate_listing_and_existing_base_series_are_not_added_again (test_discovery.DiscoveryRunTests.test_duplicate_listing_and_existing_base_series_are_not_added_again) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8032198Z test_follows_real_pagination_once_and_marks_page_limit_incomplete (test_discovery.DiscoveryRunTests.test_follows_real_pagination_once_and_marks_page_limit_incomplete) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8036711Z test_historical_new_rows_do_not_starve_upcoming_discovery_budget (test_discovery.DiscoveryRunTests.test_historical_new_rows_do_not_starve_upcoming_discovery_budget) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8041203Z test_invalid_new_event_is_pending_without_poisoning_other_data (test_discovery.DiscoveryRunTests.test_invalid_new_event_is_pending_without_poisoning_other_data) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8045750Z test_public_evidence_stores_short_facts_not_full_marketing_paragraphs (test_discovery.DiscoveryRunTests.test_public_evidence_stores_short_facts_not_full_marketing_paragraphs) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8050113Z test_second_week_keeps_first_seen_and_updates_in_place (test_discovery.DiscoveryRunTests.test_second_week_keeps_first_seen_and_updates_in_place) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8054218Z test_unapproved_organizer_is_a_candidate_without_requesting_its_website (test_discovery.DiscoveryRunTests.test_unapproved_organizer_is_a_candidate_without_requesting_its_website) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8058742Z test_verified_new_exhibition_is_published_and_retained_as_a_tracked_source (test_discovery.DiscoveryRunTests.test_verified_new_exhibition_is_published_and_retained_as_a_tracked_source) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8062728Z test_zero_runtime_budget_makes_no_network_request (test_discovery.DiscoveryRunTests.test_zero_runtime_budget_makes_no_network_request) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8066647Z test_canonical_url_drops_tracking_but_preserves_event_query (test_discovery.DiscoveryURLTests.test_canonical_url_drops_tracking_but_preserves_event_query) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8071248Z test_link_extraction_is_bounded_deduplicated_and_never_invents_links (test_discovery.DiscoveryURLTests.test_link_extraction_is_bounded_deduplicated_and_never_invents_links) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8082090Z test_network_guard_blocks_untrusted_hosts_private_dns_and_redirects (test_discovery.DiscoveryURLTests.test_network_guard_blocks_untrusted_hosts_private_dns_and_redirects) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8088525Z test_discovery_cli_writes_merged_payload_and_uses_configured_catalogs (test_discovery_cli.DiscoveryCLITests.test_discovery_cli_writes_merged_payload_and_uses_configured_catalogs) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8108084Z test_plain_refresh_cannot_silently_delete_discovered_events (test_discovery_cli.DiscoveryCLITests.test_plain_refresh_cannot_silently_delete_discovered_events) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8116761Z test_content_signal_keys_reset_between_groups (test_discovery_http.DiscoveryHTTPTests.test_content_signal_keys_reset_between_groups) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8121329Z test_content_signal_requires_access_rule_in_same_group (test_discovery_http.DiscoveryHTTPTests.test_content_signal_requires_access_rule_in_same_group) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8125826Z test_crossline_distinct_content_signal_keys_preserve_rep_decisions (test_discovery_http.DiscoveryHTTPTests.test_crossline_distinct_content_signal_keys_preserve_rep_decisions) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8141028Z test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8146345Z test_fake_200_robots_and_untrusted_redirects_are_rejected (test_discovery_http.DiscoveryHTTPTests.test_fake_200_robots_and_untrusted_redirects_are_rejected) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8151619Z test_html_fragments_and_non_rules_robots_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_html_fragments_and_non_rules_robots_never_request_detail) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8155714Z test_new_host_needs_explicit_catalog_grant_and_its_own_robots (test_discovery_http.DiscoveryHTTPTests.test_new_host_needs_explicit_catalog_grant_and_its_own_robots) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8161326Z test_plain_robots_comments_directives_and_status_policy_are_preserved (test_discovery_http.DiscoveryHTTPTests.test_plain_robots_comments_directives_and_status_policy_are_preserved) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8165999Z test_request_limit_stops_before_another_request (test_discovery_http.DiscoveryHTTPTests.test_request_limit_stops_before_another_request) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8170138Z test_reviewed_alphanumeric_crawler_preserves_denial (test_discovery_http.DiscoveryHTTPTests.test_reviewed_alphanumeric_crawler_preserves_denial) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8175397Z test_reviewed_content_signals_preserve_rep_decisions (test_discovery_http.DiscoveryHTTPTests.test_reviewed_content_signals_preserve_rep_decisions) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8179400Z test_reviewed_spaced_crawler_preserves_all_groups (test_discovery_http.DiscoveryHTTPTests.test_reviewed_spaced_crawler_preserves_all_groups) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8183504Z test_robots_denial_never_requests_detail_and_redirect_checks_target_policy (test_discovery_http.DiscoveryHTTPTests.test_robots_denial_never_requests_detail_and_redirect_checks_target_policy) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8288589Z test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8293942Z test_unknown_or_malformed_content_signals_fail_closed (test_discovery_http.DiscoveryHTTPTests.test_unknown_or_malformed_content_signals_fail_closed) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8297466Z test_unreviewed_spaced_crawler_names_fail_closed (test_discovery_http.DiscoveryHTTPTests.test_unreviewed_spaced_crawler_names_fail_closed) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8306069Z test_checked_ipv6_and_all_ipv4_answers_are_pinned_without_dns_refresh (test_discovery_http_binding.CurlBindingTests.test_checked_ipv6_and_all_ipv4_answers_are_pinned_without_dns_refresh) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8334323Z test_default_request_budget_remains_60_including_robots_and_redirects (test_discovery_http_binding.CurlBindingTests.test_default_request_budget_remains_60_including_robots_and_redirects) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8340052Z test_injected_transport_cannot_receive_nonpublic_or_scoped_ip_batches (test_discovery_http_binding.CurlBindingTests.test_injected_transport_cannot_receive_nonpublic_or_scoped_ip_batches) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8347696Z test_private_dns_after_public_page_redirect_never_starts_target_http (test_discovery_http_binding.CurlBindingTests.test_private_dns_after_public_page_redirect_never_starts_target_http) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8354813Z test_private_or_mixed_dns_batches_never_reach_curl (test_discovery_http_binding.CurlBindingTests.test_private_or_mixed_dns_batches_never_reach_curl) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8369764Z test_proxy_and_curlrc_cannot_bypass_binding_or_tls_verification (test_discovery_http_binding.CurlBindingTests.test_proxy_and_curlrc_cannot_bypass_binding_or_tls_verification) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8376853Z test_raw_curl_fails_closed_for_missing_malformed_or_nonpublic_ips (test_discovery_http_binding.CurlBindingTests.test_raw_curl_fails_closed_for_missing_malformed_or_nonpublic_ips) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8382471Z test_raw_curl_omitted_address_batch_is_rejected_before_subprocess (test_discovery_http_binding.CurlBindingTests.test_raw_curl_omitted_address_batch_is_rejected_before_subprocess) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8387972Z test_raw_curl_rejects_urls_whose_destination_could_escape_port_443_pin (test_discovery_http_binding.CurlBindingTests.test_raw_curl_rejects_urls_whose_destination_could_escape_port_443_pin) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8392653Z test_raw_curl_validation_time_is_charged_to_remaining_deadline (test_discovery_http_binding.CurlBindingTests.test_raw_curl_validation_time_is_charged_to_remaining_deadline) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8397261Z test_rebinding_cannot_change_checked_ipv4_for_robots_or_page (test_discovery_http_binding.CurlBindingTests.test_rebinding_cannot_change_checked_ipv4_for_robots_or_page) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8419583Z test_robots_redirect_and_page_redirect_each_bind_their_own_dns_batch (test_discovery_http_binding.CurlBindingTests.test_robots_redirect_and_page_redirect_each_bind_their_own_dns_batch) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8428101Z test_site_local_reserved_and_translation_ipv6_are_not_public_destinations (test_discovery_http_binding.CurlBindingTests.test_site_local_reserved_and_translation_ipv6_are_not_public_destinations) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8433700Z test_transport_typeerror_never_retries_or_falls_back_to_unbound_curl (test_discovery_http_binding.CurlBindingTests.test_transport_typeerror_never_retries_or_falls_back_to_unbound_curl) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8478939Z test_distinct_atlife_brand_is_verified_not_silently_dropped (test_discovery_regressions.DiscoveryReviewTests.test_distinct_atlife_brand_is_verified_not_silently_dropped) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8555089Z test_historical_edition_follows_source_health_without_reverification (test_discovery_regressions.DiscoveryReviewTests.test_historical_edition_follows_source_health_without_reverification) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.8958051Z test_runtime_deadline_bounds_dns_wait_without_sending_http (test_discovery_regressions.DiscoveryReviewTests.test_runtime_deadline_bounds_dns_wait_without_sending_http) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.9025819Z test_runtime_deadline_bounds_every_raw_http_and_keeps_partial_report (test_discovery_regressions.DiscoveryReviewTests.test_runtime_deadline_bounds_every_raw_http_and_keeps_partial_report) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.9033136Z test_runtime_deadline_caps_curl_and_subprocess_wait (test_discovery_regressions.DiscoveryReviewTests.test_runtime_deadline_caps_curl_and_subprocess_wait) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.9056346Z test_runtime_deadline_redirect_timeout_keeps_honest_candidate_reason (test_discovery_regressions.DiscoveryReviewTests.test_runtime_deadline_redirect_timeout_keeps_honest_candidate_reason) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.9069687Z test_runtime_deadline_rejects_detail_finishing_after_budget (test_discovery_regressions.DiscoveryReviewTests.test_runtime_deadline_rejects_detail_finishing_after_budget) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.9074684Z test_approved_source_is_configured_with_verified_scope_and_curl (test_kaohsiung_source.KaohsiungSourceTests.test_approved_source_is_configured_with_verified_scope_and_curl) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.9104656Z test_audited_positive_lists_allow_whitespace_parentheses_and_order_changes (test_kaohsiung_source.KaohsiungSourceTests.test_audited_positive_lists_allow_whitespace_parentheses_and_order_changes) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.9312797Z test_body_identity_data_and_registration_are_direct_ordered_siblings (test_kaohsiung_source.KaohsiungSourceTests.test_body_identity_data_and_registration_are_direct_ordered_siblings) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.9465467Z test_classification_cannot_be_borrowed_from_footer_or_hidden_metadata (test_kaohsiung_source.KaohsiungSourceTests.test_classification_cannot_be_borrowed_from_footer_or_hidden_metadata) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:38.9656620Z test_classification_must_remain_in_its_own_nested_table_and_list (test_kaohsiung_source.KaohsiungSourceTests.test_classification_must_remain_in_its_own_nested_table_and_list) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.0244635Z test_classification_requires_entire_positive_cells_and_solution_list (test_kaohsiung_source.KaohsiungSourceTests.test_classification_requires_entire_positive_cells_and_solution_list) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.0324399Z test_cli_uses_real_curl_boundary_404_robots_and_atomic_schema_write (test_kaohsiung_source.KaohsiungSourceTests.test_cli_uses_real_curl_boundary_404_robots_and_atomic_schema_write) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.0501507Z test_competing_current_city_headings_cannot_share_exhibition_fields (test_kaohsiung_source.KaohsiungSourceTests.test_competing_current_city_headings_cannot_share_exhibition_fields) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.0651277Z test_competing_exhibition_date_or_venue_blocks_fail_closed (test_kaohsiung_source.KaohsiungSourceTests.test_competing_exhibition_date_or_venue_blocks_fail_closed) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.0707389Z test_cross_month_and_explicit_cross_year_ranges_keep_both_endpoints (test_kaohsiung_source.KaohsiungSourceTests.test_cross_month_and_explicit_cross_year_ranges_keep_both_endpoints) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.0714513Z test_curl_disables_local_config_and_proxy_without_weakening_tls (test_kaohsiung_source.KaohsiungSourceTests.test_curl_disables_local_config_and_proxy_without_weakening_tls) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.0738742Z test_current_body_ignores_stale_navigation_and_taipei_registration_office (test_kaohsiung_source.KaohsiungSourceTests.test_current_body_ignores_stale_navigation_and_taipei_registration_office) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.0895569Z test_declared_duration_must_match_the_complete_inclusive_range (test_kaohsiung_source.KaohsiungSourceTests.test_declared_duration_must_match_the_complete_inclusive_range) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.1517653Z test_every_character_of_the_date_window_must_be_consumed (test_kaohsiung_source.KaohsiungSourceTests.test_every_character_of_the_date_window_must_be_consumed) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.1547025Z test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.1771828Z test_identity_requires_current_body_edition_not_old_head_or_navigation (test_kaohsiung_source.KaohsiungSourceTests.test_identity_requires_current_body_edition_not_old_head_or_navigation) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.1972398Z test_missing_medical_area_or_direct_solution_evidence_is_rejected (test_kaohsiung_source.KaohsiungSourceTests.test_missing_medical_area_or_direct_solution_evidence_is_rejected) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.2348150Z test_missing_or_duplicate_section_and_fields_are_rejected (test_kaohsiung_source.KaohsiungSourceTests.test_missing_or_duplicate_section_and_fields_are_rejected) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.2392707Z test_old_navigation_identity_cannot_mask_a_different_current_body (test_kaohsiung_source.KaohsiungSourceTests.test_old_navigation_identity_cannot_mask_a_different_current_body) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.2550689Z test_only_the_exhibition_venue_field_can_prove_the_location (test_kaohsiung_source.KaohsiungSourceTests.test_only_the_exhibition_venue_field_can_prove_the_location) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.2573083Z test_original_title_is_official_name_not_display_classification (test_kaohsiung_source.KaohsiungSourceTests.test_original_title_is_official_name_not_display_classification) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.2599544Z test_plain_robots_comments_directives_and_status_policy_are_preserved (test_kaohsiung_source.KaohsiungSourceTests.test_plain_robots_comments_directives_and_status_policy_are_preserved) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.2620725Z test_real_short_html_flows_through_refresh_with_exact_dates (test_kaohsiung_source.KaohsiungSourceTests.test_real_short_html_flows_through_refresh_with_exact_dates) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.2644125Z test_registration_deadline_briefing_and_old_metadata_dates_are_ignored (test_kaohsiung_source.KaohsiungSourceTests.test_registration_deadline_briefing_and_old_metadata_dates_are_ignored) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.2654918Z test_robots_http_error_response_is_closed_before_policy_decision (test_kaohsiung_source.KaohsiungSourceTests.test_robots_http_error_response_is_closed_before_policy_decision) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.2929934Z test_stale_navigation_cannot_replace_current_body_heading_or_basic_section (test_kaohsiung_source.KaohsiungSourceTests.test_stale_navigation_cannot_replace_current_body_heading_or_basic_section) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.2973491Z test_unknown_numbered_fields_cannot_hide_new_unreviewed_exhibition_data (test_kaohsiung_source.KaohsiungSourceTests.test_unknown_numbered_fields_cannot_hide_new_unreviewed_exhibition_data) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3455082Z test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3505383Z test_every_configured_source_parses_its_real_official_date_window (test_official_sources.OfficialAdaptersTests.test_every_configured_source_parses_its_real_official_date_window) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3507564Z test_only_monday_0017_utc_is_scheduled (test_schedule.WeeklyScheduleTests.test_only_monday_0017_utc_is_scheduled) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3511477Z test_invalid_payload_never_replaces_existing_file (test_updater.AtomicWriteTests.test_invalid_payload_never_replaces_existing_file) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3513541Z test_rejects_incomplete_and_impossible_or_reversed_dates (test_updater.DateParsingTests.test_rejects_incomplete_and_impossible_or_reversed_dates) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3515368Z test_shared_month_and_year_range_is_exact (test_updater.DateParsingTests.test_shared_month_and_year_range_is_exact) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3523272Z test_ambiguous_dates_or_venues_are_never_guessed (test_updater.EventExtractionTests.test_ambiguous_dates_or_venues_are_never_guessed) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3602305Z test_incomplete_chunked_response_isolated_through_cli_and_written (test_updater.EventExtractionTests.test_incomplete_chunked_response_isolated_through_cli_and_written) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3611339Z test_only_explicit_official_dates_and_known_venue_become_event (test_updater.EventExtractionTests.test_only_explicit_official_dates_and_known_venue_become_event) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3613533Z test_schema_validation_rejects_duplicate_ids_and_unsafe_urls (test_updater.EventExtractionTests.test_schema_validation_rejects_duplicate_ids_and_unsafe_urls) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3615607Z test_unverified_organizer_is_omitted_instead_of_invented (test_updater.EventExtractionTests.test_unverified_organizer_is_omitted_instead_of_invented) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3629326Z test_validate_cli_checks_file_without_fetching_network (test_updater.EventExtractionTests.test_validate_cli_checks_file_without_fetching_network) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3631755Z test_wrong_page_identity_and_missing_venue_fail_closed (test_updater.EventExtractionTests.test_wrong_page_identity_and_missing_venue_fail_closed) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3633962Z test_curl_timeout_is_a_recoverable_source_failure (test_updater.FetchPolicyTests.test_curl_timeout_is_a_recoverable_source_failure) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3635825Z test_curl_transport_uses_default_certificate_validation (test_updater.FetchPolicyTests.test_curl_transport_uses_default_certificate_validation) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3637811Z test_html_error_page_is_not_mistaken_for_permissive_robots (test_updater.FetchPolicyTests.test_html_error_page_is_not_mistaken_for_permissive_robots) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3659933Z test_robots_disallow_never_fetches_event_page (test_updater.FetchPolicyTests.test_robots_disallow_never_fetches_event_page) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3662214Z test_complete_daily_entries_and_explicit_ranges_use_only_the_scoped_calendar (test_updater.HealthcareCalendarTests.test_complete_daily_entries_and_explicit_ranges_use_only_the_scoped_calendar) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3664178Z test_missing_or_duplicate_calendar_scope_fails_closed (test_updater.HealthcareCalendarTests.test_missing_or_duplicate_calendar_scope_fails_closed) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3666151Z test_noncontiguous_full_daily_dates_preserve_old_event_instead_of_truncating (test_updater.HealthcareCalendarTests.test_noncontiguous_full_daily_dates_preserve_old_event_instead_of_truncating) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3668174Z test_unsupported_or_unconsumed_calendar_content_fails_closed (test_updater.HealthcareCalendarTests.test_unsupported_or_unconsumed_calendar_content_fails_closed) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3670060Z test_network_failure_keeps_valid_data_and_success_timestamp (test_updater.RefreshTests.test_network_failure_keeps_valid_data_and_success_timestamp) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3671753Z test_refresh_declares_weekly_interval_and_grace_separately (test_updater.RefreshTests.test_refresh_declares_weekly_interval_and_grace_separately) ... ok
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3672545Z
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3673029Z ----------------------------------------------------------------------
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3673634Z Ran 128 tests in 0.643s
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3673973Z
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.3674211Z OK
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.4641094Z
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.4641554Z > test
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.4642185Z > node --test tests/frontend.test.mjs
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.4642510Z
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5024657Z TAP version 13
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5891560Z # Subtest: directory starts with the only native region group outside the collapsible sidebar and associated with filters
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5897149Z ok 1 - directory starts with the only native region group outside the collapsible sidebar and associated with filters
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5932063Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5947436Z   duration_ms: 7.010042
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5947900Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5948223Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5948764Z # Subtest: safeURL only permits absolute HTTP and HTTPS URLs
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5949580Z ok 2 - safeURL only permits absolute HTTP and HTTPS URLs
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5950071Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5950386Z   duration_ms: 0.250027
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5950733Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5951042Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5951532Z # Subtest: eventStatus uses event timezone and inclusive local end dates; unknown dates stay unknown
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5952237Z ok 3 - eventStatus uses event timezone and inclusive local end dates; unknown dates stay unknown
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5952653Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5952889Z   duration_ms: 30.353236
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5953151Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5953365Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5953825Z # Subtest: filter validation reports invalid and reversed date ranges without erasing input
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5954464Z ok 4 - filter validation reports invalid and reversed date ranges without erasing input
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5955141Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5955359Z   duration_ms: 0.246221
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5955596Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5955927Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5956432Z # Subtest: filters combine search, OR multi-topics, region, country, city, status and inclusive date overlap
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5957164Z ok 5 - filters combine search, OR multi-topics, region, country, city, status and inclusive date overlap
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5957593Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5957804Z   duration_ms: 13.952301
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5958043Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5958259Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5958671Z # Subtest: facets derive country/city and every overlapping month from actual events
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5959419Z ok 6 - facets derive country/city and every overlapping month from actual events
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5960014Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5960343Z   duration_ms: 0.666095
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5960734Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5961062Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5961772Z # Subtest: freshness never mistakes generated or attempt timestamps for a successful update
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5962816Z ok 7 - freshness never mistakes generated or attempt timestamps for a successful update
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5963465Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5963788Z   duration_ms: 0.235986
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5964026Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5964245Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5964728Z # Subtest: weekly payload stays fresh for 72 hours and becomes stale only beyond its interval plus grace
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5965405Z ok 8 - weekly payload stays fresh for 72 hours and becomes stale only beyond its interval plus grace
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5965814Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5966030Z   duration_ms: 0.220122
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5966277Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5966486Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5966968Z # Subtest: incomplete or unsafe freshness policy falls back to legacy 48 hours without mutating payloads
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5967668Z ok 9 - incomplete or unsafe freshness policy falls back to legacy 48 hours without mutating payloads
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5968081Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5968295Z   duration_ms: 1.278017
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5968543Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5968752Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5969450Z # Subtest: loadEvents fetches a relative no-store resource and rejects broken responses with Chinese messages
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5970191Z ok 10 - loadEvents fetches a relative no-store resource and rejects broken responses with Chinese messages
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5970613Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5970831Z   duration_ms: 1.161923
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5971071Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5971282Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5971761Z # Subtest: page is an accessible relative-path directory with all labelled controls and fallback states
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5972444Z ok 11 - page is an accessible relative-path directory with all labelled controls and fallback states
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5972863Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5973069Z   duration_ms: 3.844658
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5973312Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5973520Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5973964Z # Subtest: region toolbar entry assets and transitive core import share the release cache token
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5974604Z ok 12 - region toolbar entry assets and transitive core import share the release cache token
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5974985Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5975196Z   duration_ms: 1.799073
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5975422Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5975628Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5976124Z # Subtest: filter markup groups advanced criteria in a closed disclosure without removing basic controls
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5976803Z ok 13 - filter markup groups advanced criteria in a closed disclosure without removing basic controls
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5977221Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5977438Z   duration_ms: 1.968669
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5977664Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.5977872Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.6019749Z # Subtest: basic filters remove redundant visible labels and keep the reading reminder in the footer
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.6021197Z ok 14 - basic filters remove redundant visible labels and keep the reading reminder in the footer
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.6022100Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.6022436Z   duration_ms: 6.114211
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.6022783Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.6023086Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.6038826Z # Subtest: styles use editorial Explore layout, chosen Chinese fonts, touch targets and keyboard focus
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.6040523Z ok 15 - styles use editorial Explore layout, chosen Chinese fonts, touch targets and keyboard focus
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.6041612Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.6042098Z   duration_ms: 1.868498
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.6042471Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.6042781Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.6994655Z # Subtest: compact styles reduce whitespace rather than shrinking text and distinguish both primary facts
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7025654Z ok 16 - compact styles reduce whitespace rather than shrinking text and distinguish both primary facts
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7028335Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7028687Z   duration_ms: 1.878618
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7029062Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7029526Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7030427Z # Subtest: event rendering keeps source text inert, original title and local dates, and warns on stale verification
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7031765Z ok 17 - event rendering keeps source text inert, original title and local dates, and warns on stale verification
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7032534Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7032865Z   duration_ms: 0.866076
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7033298Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7040128Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7041043Z # Subtest: primary facts show labelled full dates and location outside every disclosure
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7042300Z ok 18 - primary facts show labelled full dates and location outside every disclosure
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7043176Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7043688Z   duration_ms: 0.631413
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7044246Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7044738Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7045717Z # Subtest: secondary information is in a closed native disclosure while links and warnings stay visible
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7047064Z ok 19 - secondary information is in a closed native disclosure while links and warnings stay visible
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7047936Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7048427Z   duration_ms: 0.667347
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7048965Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7049617Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7050606Z # Subtest: unknown primary facts remain explicit outside details without fabricated dates or unsafe links
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7051957Z ok 20 - unknown primary facts remain explicit outside details without fabricated dates or unsafe links
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7052814Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7053337Z   duration_ms: 1.356316
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7053873Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7054371Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7055302Z # Subtest: event warnings use the safe legacy threshold when a caller supplies an invalid age limit
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7056639Z ok 21 - event warnings use the safe legacy threshold when a caller supplies an invalid age limit
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7057521Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7058022Z   duration_ms: 1.171277
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7058559Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7059048Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7060314Z # Subtest: source panel reports real counts, partial/full success separately and Chinese failure notices
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7061245Z ok 22 - source panel reports real counts, partial/full success separately and Chinese failure notices
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7061802Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7062274Z   duration_ms: 0.711483
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7062643Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7063000Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7063788Z # Subtest: official catalog exploration reports verified versus pending items and warns on incomplete scans
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7064687Z ok 23 - official catalog exploration reports verified versus pending items and warns on incomplete scans
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7065504Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7065846Z   duration_ms: 2.365337
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7066209Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7066564Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7067205Z # Subtest: source details explain payload cadence and grace without relabelling legacy data as weekly
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7068333Z ok 24 - source details explain payload cadence and grace without relabelling legacy data as weekly
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7068985Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7069537Z   duration_ms: 3.304804
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7070052Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7070384Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7071120Z # Subtest: directory applies weekly freshness consistently to banner, events and individual sources
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7072170Z ok 25 - directory applies weekly freshness consistently to banner, events and individual sources
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7072777Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7073081Z   duration_ms: 3.384805
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7073431Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7073730Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7074531Z # Subtest: record-level freshness uses each success timestamp even when the overall payload was just updated
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7075701Z ok 26 - record-level freshness uses each success timestamp even when the overall payload was just updated
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7076311Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7076528Z   duration_ms: 6.371138
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7076753Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7076957Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7077449Z # Subtest: closed advanced filters indicate only extra criteria and clear the hint after reset or facet removal
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7078161Z ok 27 - closed advanced filters indicate only extra criteria and clear the hint after reset or facet removal
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7078581Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7078827Z   duration_ms: 42.684953
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7079067Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7079591Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7080305Z # Subtest: filter hints and region choices are initialized even without data and pending loads retain the API guard
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7081119Z ok 28 - filter hints and region choices are initialized even without data and pending loads retain the API guard
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7081586Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7081799Z   duration_ms: 1.487544
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7082039Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7082241Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7082736Z # Subtest: native region choices and canonical programmatic changes stay synchronized through facets and reset
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7083488Z ok 29 - native region choices and canonical programmatic changes stay synchronized through facets and reset
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7083915Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7084125Z   duration_ms: 7.560412
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7084355Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7084558Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7085084Z # Subtest: external radio events apply immediately with the mobile sidebar closed and canonical events still synchronize
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7085872Z ok 30 - external radio events apply immediately with the mobile sidebar closed and canonical events still synchronize
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7086324Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7086535Z   duration_ms: 17.104255
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7086770Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7086973Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7087464Z # Subtest: external region radios disable during every load and failure and enable only after a successful retry
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7088188Z ok 31 - external region radios disable during every load and failure and enable only after a successful retry
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7088606Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7088818Z   duration_ms: 3.307178
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7089043Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7089427Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7089875Z # Subtest: region segments keep native focus and 44px targets while topics remain a two-by-two grid
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7090525Z ok 32 - region segments keep native focus and 44px targets while topics remain a two-by-two grid
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7090919Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7091128Z   duration_ms: 7.620593
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7091352Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7091712Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7218374Z # Subtest: region switch shares a compact desktop toolbar and a 16px full-width mobile row
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7219631Z ok 33 - region switch shares a compact desktop toolbar and a 16px full-width mobile row
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7235006Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7235403Z   duration_ms: 2.022646
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7235764Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7236098Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7236866Z # Subtest: mobile filter disclosure follows breakpoint changes without resetting any filter values
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7237996Z ok 34 - mobile filter disclosure follows breakpoint changes without resetting any filter values
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7238688Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7239028Z   duration_ms: 2.34707
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7239582Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7239918Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7240678Z # Subtest: optional filter disclosure tolerates missing views, matchMedia and disclosure nodes
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7241772Z ok 35 - optional filter disclosure tolerates missing views, matchMedia and disclosure nodes
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7242678Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7243162Z   duration_ms: 3.444174
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7243574Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7243929Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7244756Z # Subtest: directory transitions from loading to actual results and offers a working retry after failure
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7245966Z ok 36 - directory transitions from loading to actual results and offers a working retry after failure
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7246671Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7247013Z   duration_ms: 1.090735
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7247388Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7247709Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7248535Z # Subtest: filter controls update results, preserve invalid dates, show empty results and reset every criterion
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7250008Z ok 37 - filter controls update results, preserve invalid dates, show empty results and reset every criterion
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7250778Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7251180Z   duration_ms: 5.620316
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7251662Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7251998Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7252857Z # Subtest: empty official dataset is distinguished from no matching results and never implies a successful update
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7254165Z ok 38 - empty official dataset is distinguished from no matching results and never implies a successful update
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7254939Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7255282Z   duration_ms: 0.383509
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7255706Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7256040Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7263444Z # Subtest: browser module entry actually boots against document and fetch without a backend dependency
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7266286Z ok 39 - browser module entry actually boots against document and fetch without a backend dependency
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7267039Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7267398Z   duration_ms: 4.163299
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7267789Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7268124Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7268909Z # Subtest: malformed localized fields are rejected before the UI can leak English runtime errors
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7270211Z ok 40 - malformed localized fields are rejected before the UI can leak English runtime errors
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7270887Z   ---
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7271238Z   duration_ms: 0.412843
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7271608Z   type: 'test'
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7271936Z   ...
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7430201Z 1..40
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7430608Z # tests 40
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7430934Z # suites 0
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7431249Z # pass 40
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7431554Z # fail 0
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7431862Z # cancelled 0
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7432203Z # skipped 0
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7432511Z # todo 0
+擷取、測試與建立網站	執行資料擷取與篩選單元測試	2026-12-04T16:49:39.7432849Z # duration_ms 249.78653
+擷取、測試與建立網站	查核既有來源並探索官方名錄	﻿2026-12-04T16:49:39.7811040Z ##[group]Run python scripts/update_events.py --discover
+擷取、測試與建立網站	查核既有來源並探索官方名錄	2026-12-04T16:49:39.7811465Z ^[[36;1mpython scripts/update_events.py --discover^[[0m
+擷取、測試與建立網站	查核既有來源並探索官方名錄	2026-12-04T16:49:39.7843690Z shell: /usr/bin/bash -e {0}
+擷取、測試與建立網站	查核既有來源並探索官方名錄	2026-12-04T16:49:39.7843960Z env:
+擷取、測試與建立網站	查核既有來源並探索官方名錄	2026-12-04T16:49:39.7844236Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	查核既有來源並探索官方名錄	2026-12-04T16:49:39.7844653Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+擷取、測試與建立網站	查核既有來源並探索官方名錄	2026-12-04T16:49:39.7845066Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	查核既有來源並探索官方名錄	2026-12-04T16:49:39.7845576Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	查核既有來源並探索官方名錄	2026-12-04T16:49:39.7845936Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	查核既有來源並探索官方名錄	2026-12-04T16:49:39.7846301Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+擷取、測試與建立網站	查核既有來源並探索官方名錄	2026-12-04T16:49:39.7846611Z ##[endgroup]
+擷取、測試與建立網站	查核既有來源並探索官方名錄	2026-12-04T16:50:09.3761784Z {
+擷取、測試與建立網站	查核既有來源並探索官方名錄	2026-12-04T16:50:09.3762437Z   "source_count": 10,
+擷取、測試與建立網站	查核既有來源並探索官方名錄	2026-12-04T16:50:09.3763025Z   "success_count": 10,
+擷取、測試與建立網站	查核既有來源並探索官方名錄	2026-12-04T16:50:09.3763363Z   "event_count": 10,
+擷取、測試與建立網站	查核既有來源並探索官方名錄	2026-12-04T16:50:09.3763915Z   "generated_at": "2026-12-04T16:49:39Z",
+擷取、測試與建立網站	查核既有來源並探索官方名錄	2026-12-04T16:50:09.3764222Z   "errors": []
+擷取、測試與建立網站	查核既有來源並探索官方名錄	2026-12-04T16:50:09.3764486Z }
+擷取、測試與建立網站	驗證發布資料	﻿2026-12-04T16:50:09.4324905Z ##[group]Run python scripts/update_events.py --validate
+擷取、測試與建立網站	驗證發布資料	2026-12-04T16:50:09.4325272Z ^[[36;1mpython scripts/update_events.py --validate^[[0m
+擷取、測試與建立網站	驗證發布資料	2026-12-04T16:50:09.4356226Z shell: /usr/bin/bash -e {0}
+擷取、測試與建立網站	驗證發布資料	2026-12-04T16:50:09.4356483Z env:
+擷取、測試與建立網站	驗證發布資料	2026-12-04T16:50:09.4357564Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	驗證發布資料	2026-12-04T16:50:09.4357922Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+擷取、測試與建立網站	驗證發布資料	2026-12-04T16:50:09.4358291Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	驗證發布資料	2026-12-04T16:50:09.4359515Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	驗證發布資料	2026-12-04T16:50:09.4359812Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	驗證發布資料	2026-12-04T16:50:09.4360108Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+擷取、測試與建立網站	驗證發布資料	2026-12-04T16:50:09.4360363Z ##[endgroup]
+擷取、測試與建立網站	驗證發布資料	2026-12-04T16:50:09.5023373Z {
+擷取、測試與建立網站	驗證發布資料	2026-12-04T16:50:09.5023647Z   "source_count": 10,
+擷取、測試與建立網站	驗證發布資料	2026-12-04T16:50:09.5023871Z   "success_count": 10,
+擷取、測試與建立網站	驗證發布資料	2026-12-04T16:50:09.5024067Z   "event_count": 10,
+擷取、測試與建立網站	驗證發布資料	2026-12-04T16:50:09.5024381Z   "generated_at": "2026-12-04T16:49:39Z",
+擷取、測試與建立網站	驗證發布資料	2026-12-04T16:50:09.5024618Z   "errors": []
+擷取、測試與建立網站	驗證發布資料	2026-12-04T16:50:09.5024790Z }
+擷取、測試與建立網站	保存本次查核結果	﻿2026-12-04T16:50:09.5132067Z ##[group]Run git config user.name 'github-actions[bot]'
+擷取、測試與建立網站	保存本次查核結果	2026-12-04T16:50:09.5132436Z ^[[36;1mgit config user.name 'github-actions[bot]'^[[0m
+擷取、測試與建立網站	保存本次查核結果	2026-12-04T16:50:09.5132802Z ^[[36;1mgit config user.email '41898282+github-actions[bot]@users.noreply.github.com'^[[0m
+擷取、測試與建立網站	保存本次查核結果	2026-12-04T16:50:09.5133179Z ^[[36;1mgit add data/events.json^[[0m
+擷取、測試與建立網站	保存本次查核結果	2026-12-04T16:50:09.5133420Z ^[[36;1mif ! git diff --cached --quiet; then^[[0m
+擷取、測試與建立網站	保存本次查核結果	2026-12-04T16:50:09.5133706Z ^[[36;1m  git commit -m 'chore(data): 更新官方展覽資料 [skip ci]'^[[0m
+擷取、測試與建立網站	保存本次查核結果	2026-12-04T16:50:09.5133976Z ^[[36;1m  git push origin HEAD:main^[[0m
+擷取、測試與建立網站	保存本次查核結果	2026-12-04T16:50:09.5134183Z ^[[36;1mfi^[[0m
+擷取、測試與建立網站	保存本次查核結果	2026-12-04T16:50:09.5163881Z shell: /usr/bin/bash -e {0}
+擷取、測試與建立網站	保存本次查核結果	2026-12-04T16:50:09.5164096Z env:
+擷取、測試與建立網站	保存本次查核結果	2026-12-04T16:50:09.5164318Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	保存本次查核結果	2026-12-04T16:50:09.5164669Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+擷取、測試與建立網站	保存本次查核結果	2026-12-04T16:50:09.5165000Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	保存本次查核結果	2026-12-04T16:50:09.5165305Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	保存本次查核結果	2026-12-04T16:50:09.5165640Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	保存本次查核結果	2026-12-04T16:50:09.5165942Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+擷取、測試與建立網站	保存本次查核結果	2026-12-04T16:50:09.5166213Z ##[endgroup]
+擷取、測試與建立網站	保存本次查核結果	2026-12-04T16:50:09.5536707Z [main 4aeac34] chore(data): 更新官方展覽資料 [skip ci]
+擷取、測試與建立網站	保存本次查核結果	2026-12-04T16:50:09.5537163Z  1 file changed, 42 insertions(+), 42 deletions(-)
+擷取、測試與建立網站	保存本次查核結果	2026-12-04T16:50:11.0190880Z To https://github.com/951222-1/exhibition
+擷取、測試與建立網站	保存本次查核結果	2026-12-04T16:50:11.0191310Z    4556464..4aeac34  HEAD -> main
+擷取、測試與建立網站	檢查來源健康狀態	﻿2026-12-04T16:50:11.0263949Z ##[group]Run if python scripts/update_events.py --health; then
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0264342Z ^[[36;1mif python scripts/update_events.py --health; then^[[0m
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0264636Z ^[[36;1m  printf 'all_failed=false\n' >> "$GITHUB_OUTPUT"^[[0m
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0264870Z ^[[36;1melse^[[0m
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0265070Z ^[[36;1m  printf 'all_failed=true\n' >> "$GITHUB_OUTPUT"^[[0m
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0265375Z ^[[36;1m  printf '::warning::全部官方來源本次查核失敗；先發布保留資料與異常狀態，再將本次執行標為失敗。\n'^[[0m
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0265659Z ^[[36;1mfi^[[0m
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0295240Z shell: /usr/bin/bash -e {0}
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0295451Z env:
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0295912Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0296282Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0296619Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0296928Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0297240Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0297573Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0297838Z ##[endgroup]
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0952583Z {
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0952937Z   "source_count": 10,
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0953176Z   "success_count": 10,
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0953384Z   "event_count": 10,
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0953615Z   "generated_at": "2026-12-04T16:49:39Z",
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0953858Z   "errors": []
+擷取、測試與建立網站	檢查來源健康狀態	2026-12-04T16:50:11.0954037Z }
+擷取、測試與建立網站	建立最小公開目錄	﻿2026-12-04T16:50:11.1075242Z ##[group]Run python scripts/build_site.py
+擷取、測試與建立網站	建立最小公開目錄	2026-12-04T16:50:11.1075536Z ^[[36;1mpython scripts/build_site.py^[[0m
+擷取、測試與建立網站	建立最小公開目錄	2026-12-04T16:50:11.1075806Z ^[[36;1mgit rev-parse HEAD > _site/version.txt^[[0m
+擷取、測試與建立網站	建立最小公開目錄	2026-12-04T16:50:11.1105065Z shell: /usr/bin/bash -e {0}
+擷取、測試與建立網站	建立最小公開目錄	2026-12-04T16:50:11.1105281Z env:
+擷取、測試與建立網站	建立最小公開目錄	2026-12-04T16:50:11.1105503Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	建立最小公開目錄	2026-12-04T16:50:11.1105845Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+擷取、測試與建立網站	建立最小公開目錄	2026-12-04T16:50:11.1106176Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	建立最小公開目錄	2026-12-04T16:50:11.1106479Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	建立最小公開目錄	2026-12-04T16:50:11.1106773Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	建立最小公開目錄	2026-12-04T16:50:11.1107066Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+擷取、測試與建立網站	建立最小公開目錄	2026-12-04T16:50:11.1107323Z ##[endgroup]
+擷取、測試與建立網站	建立最小公開目錄	2026-12-04T16:50:11.1353389Z /home/runner/work/exhibition/exhibition/_site
+擷取、測試與建立網站	上傳網站成品	﻿2026-12-04T16:50:11.1488827Z ##[group]Run actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1489398Z with:
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1489568Z   path: _site
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1489757Z   name: github-pages
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1489942Z   retention-days: 1
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1490129Z   include-hidden-files: false
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1490322Z env:
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1490528Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1490865Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1491200Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1491515Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1491824Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1492120Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1492373Z ##[endgroup]
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1541524Z ##[start-action display=Archive artifact;id=__actions_upload-pages-artifact.__run]
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1580141Z ##[group]Run echo ::group::Archive artifact
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1580459Z ^[[36;1mecho ::group::Archive artifact^[[0m
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1580694Z ^[[36;1mtar \^[[0m
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1580920Z ^[[36;1m  --dereference --hard-dereference \^[[0m
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1581177Z ^[[36;1m  --directory "$INPUT_PATH" \^[[0m
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1581428Z ^[[36;1m  -cvf "$RUNNER_TEMP/artifact.tar" \^[[0m
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1581662Z ^[[36;1m  --exclude=.git \^[[0m
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1581868Z ^[[36;1m  --exclude=.github \^[[0m
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1582066Z ^[[36;1m  --exclude=.[^/]* \^[[0m
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1582257Z ^[[36;1m  .^[[0m
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1582425Z ^[[36;1mecho ::endgroup::^[[0m
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1623963Z shell: /usr/bin/sh -e {0}
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1624186Z env:
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1624406Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1624773Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1625135Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1625447Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1625916Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1626225Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1626488Z   INPUT_PATH: _site
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1626664Z ##[endgroup]
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1682509Z ##[group]Archive artifact
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1696843Z ./
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1697117Z ./assets/
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1697390Z ./assets/core.mjs
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1697766Z ./assets/style.css
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1698051Z ./assets/app.js
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1698303Z ./version.txt
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1698550Z ./data/
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1698792Z ./data/events.json
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1699036Z ./index.html
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1701392Z ##[endgroup]
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1712326Z ##[end-action id=__actions_upload-pages-artifact.__run;outcome=success;conclusion=success;duration_ms=16]
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1716205Z ##[start-action display=Archive artifact;id=__actions_upload-pages-artifact.__run_2]
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1721274Z ##[end-action id=__actions_upload-pages-artifact.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1723476Z ##[start-action display=Archive artifact;id=__actions_upload-pages-artifact.__run_3]
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1726299Z ##[end-action id=__actions_upload-pages-artifact.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1727908Z ##[start-action display=Upload artifact;id=__actions_upload-pages-artifact.upload-artifact]
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1770006Z ##[group]Run actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1770348Z with:
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1770515Z   name: github-pages
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1770725Z   path: /home/runner/work/_temp/artifact.tar
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1770961Z   retention-days: 1
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1771146Z   if-no-files-found: error
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1771549Z   compression-level: 6
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1771730Z   overwrite: false
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1771912Z   include-hidden-files: false
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1772125Z   archive: true
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1772294Z env:
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1772506Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1772912Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1773252Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1773551Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1773858Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1774165Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.1774422Z ##[endgroup]
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.2907008Z With the provided path, there will be 1 file uploaded
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.2911126Z Artifact name is valid!
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.2911678Z Root directory input is valid!
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.6821145Z Uploading artifact: github-pages.zip
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:11.6850982Z Beginning upload of artifact content to blob storage
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:12.0736556Z Uploaded bytes 17099
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:12.1509073Z Finished uploading artifact content to blob storage!
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:12.1509968Z SHA256 digest of uploaded artifact is 466f180a42769210fa8dd59237794fe3711785e93d5ebb781b8772c5fdfbf1cc
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:12.1511590Z Finalizing artifact upload
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:12.7024370Z Artifact github-pages successfully finalized. Artifact ID 15862897759
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:12.7025371Z Artifact github-pages has been successfully uploaded! Final size is 17099 bytes. Artifact ID is 15862897759
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:12.7027764Z Artifact download URL: https://github.com/951222-1/exhibition/actions/runs/47380264499/artifacts/15862897759
+擷取、測試與建立網站	上傳網站成品	2026-12-04T16:50:12.7122204Z ##[end-action id=__actions_upload-pages-artifact.upload-artifact;outcome=success;conclusion=success;duration_ms=1539]
+擷取、測試與建立網站	Post 設定 Node.js	﻿2026-12-04T16:50:12.7210332Z Post job cleanup.
+擷取、測試與建立網站	Post 設定 Python	﻿2026-12-04T16:50:12.8311312Z Post job cleanup.
+擷取、測試與建立網站	Post 取得專案	﻿2026-12-04T16:50:12.9458809Z Post job cleanup.
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.0193698Z [command]/usr/bin/git version
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.0233755Z git version 2.56.1
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.0264135Z Temporarily overriding HOME='/home/runner/work/_temp/955e52d5-0c84-48f9-a9b1-3375b3805e76' before making global git config changes
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.0265506Z Adding repository directory to the temporary git global config as a safe directory
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.0268540Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/exhibition/exhibition
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.0302472Z Removing SSH command configuration
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.0308539Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.0343019Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.0640649Z Removing HTTP extra header
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.0648679Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.0675166Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.0950581Z Removing includeIf entries pointing to credentials config files
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.0960106Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.0990019Z includeif.gitdir:/home/runner/work/exhibition/exhibition/.git.path
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.0990835Z includeif.gitdir:/home/runner/work/exhibition/exhibition/.git/worktrees/*.path
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.0991824Z includeif.gitdir:/github/workspace/.git.path
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.0992659Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.0997878Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/exhibition/exhibition/.git.path
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.1019539Z /home/runner/work/_temp/git-credentials-f29ae96c-8eb7-409a-9f65-8a0ee66b876a.config
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.1027712Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/exhibition/exhibition/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-f29ae96c\-8eb7\-409a\-9f65\-8a0ee66b876a\.config
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.1060462Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/exhibition/exhibition/.git/worktrees/*.path
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.1087789Z /home/runner/work/_temp/git-credentials-f29ae96c-8eb7-409a-9f65-8a0ee66b876a.config
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.1095383Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/exhibition/exhibition/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-f29ae96c\-8eb7\-409a\-9f65\-8a0ee66b876a\.config
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.1123524Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.1143326Z /github/runner_temp/git-credentials-f29ae96c-8eb7-409a-9f65-8a0ee66b876a.config
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.1148645Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-f29ae96c\-8eb7\-409a\-9f65\-8a0ee66b876a\.config
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.1180911Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.1201823Z /github/runner_temp/git-credentials-f29ae96c-8eb7-409a-9f65-8a0ee66b876a.config
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.1207828Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-f29ae96c\-8eb7\-409a\-9f65\-8a0ee66b876a\.config
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.1237335Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+擷取、測試與建立網站	Post 取得專案	2026-12-04T16:50:13.1483873Z Removing credentials config '/home/runner/work/_temp/git-credentials-f29ae96c-8eb7-409a-9f65-8a0ee66b876a.config'
+擷取、測試與建立網站	Complete job	﻿2026-12-04T16:50:13.1624743Z Evaluate and set job outputs
+擷取、測試與建立網站	Complete job	2026-12-04T16:50:13.1628950Z Set output 'all_failed'
+擷取、測試與建立網站	Complete job	2026-12-04T16:50:13.1630634Z Cleaning up orphan processes
+發布 GitHub Pages	Set up job	﻿2026-12-04T16:50:21.9740114Z Current runner version: '2.338.2'
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9761648Z ##[group]Runner Image Provisioner
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9762351Z Hosted Compute Agent
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9762918Z Version: 20261111.635
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9763464Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9764119Z Build Date: 2026-11-11T01:49:01Z
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9764703Z Worker ID: {16e23f9d-aa1e-4cf1-a89b-0c45f29deb61}
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9765286Z Region: westus2
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9765778Z Cloud: Azure
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9766228Z ##[endgroup]
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9767387Z ##[group]Operating System
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9767907Z Ubuntu
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9768342Z 26.04.1
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9768804Z LTS
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9769380Z ##[endgroup]
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9769867Z ##[group]Runner Image
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9770420Z Image: ubuntu-26.04
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9770901Z Version: 20261129.15.1
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9771786Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9773244Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9774098Z ##[endgroup]
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9775301Z ##[group]GITHUB_TOKEN Permissions
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9777037Z Metadata: read
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9777562Z Pages: write
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9778102Z ##[endgroup]
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9780033Z Secret source: Actions
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9780949Z Cache mode: write
+發布 GitHub Pages	Set up job	2026-12-04T16:50:21.9781639Z Prepare workflow directory
+發布 GitHub Pages	Set up job	2026-12-04T16:50:22.0039329Z Prepare all required actions
+發布 GitHub Pages	Set up job	2026-12-04T16:50:22.0077933Z Getting action download info
+發布 GitHub Pages	Set up job	2026-12-04T16:50:22.3400826Z Download action repository 'actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346' (SHA:368f82528645a54fb793d4d04e342629a3f51346)
+發布 GitHub Pages	Set up job	2026-12-04T16:50:22.7010292Z Complete job name: 發布 GitHub Pages
+發布 GitHub Pages	發布網站	﻿2026-12-04T16:50:22.7730768Z ##[group]Run actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+發布 GitHub Pages	發布網站	2026-12-04T16:50:22.7731631Z with:
+發布 GitHub Pages	發布網站	2026-12-04T16:50:22.7734510Z   token: ***
+發布 GitHub Pages	發布網站	2026-12-04T16:50:22.7734879Z   timeout: 600000
+發布 GitHub Pages	發布網站	2026-12-04T16:50:22.7735245Z   error_count: 10
+發布 GitHub Pages	發布網站	2026-12-04T16:50:22.7735616Z   reporting_interval: 5000
+發布 GitHub Pages	發布網站	2026-12-04T16:50:22.7736050Z   artifact_name: github-pages
+發布 GitHub Pages	發布網站	2026-12-04T16:50:22.7736465Z   preview: false
+發布 GitHub Pages	發布網站	2026-12-04T16:50:22.7736945Z ##[endgroup]
+發布 GitHub Pages	發布網站	2026-12-04T16:50:23.1424581Z (node:2068) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+發布 GitHub Pages	發布網站	2026-12-04T16:50:23.1425766Z (Use `node --trace-deprecation ...` to show where the warning was created)
+發布 GitHub Pages	發布網站	2026-12-04T16:50:23.4296729Z Fetching artifact metadata for "github-pages" in this workflow run
+發布 GitHub Pages	發布網站	2026-12-04T16:50:23.7239448Z Found 1 artifact(s)
+發布 GitHub Pages	發布網站	2026-12-04T16:50:23.7300752Z Creating Pages deployment with payload:
+發布 GitHub Pages	發布網站	2026-12-04T16:50:23.7301567Z {
+發布 GitHub Pages	發布網站	2026-12-04T16:50:23.7302021Z 	"artifact_id": 15862897759,
+發布 GitHub Pages	發布網站	2026-12-04T16:50:23.7302764Z 	"pages_build_version": "45564645a22e480629cedca0854864a99b6594f0",
+發布 GitHub Pages	發布網站	2026-12-04T16:50:23.7335659Z 	"oidc_token": "***"
+發布 GitHub Pages	發布網站	2026-12-04T16:50:23.7336104Z }
+發布 GitHub Pages	發布網站	2026-12-04T16:50:25.2088655Z Created deployment for 45564645a22e480629cedca0854864a99b6594f0, ID: 45564645a22e480629cedca0854864a99b6594f0
+發布 GitHub Pages	發布網站	2026-12-04T16:50:30.3505742Z Getting Pages deployment status...
+發布 GitHub Pages	發布網站	2026-12-04T16:50:30.5525462Z Reported success!
+發布 GitHub Pages	Complete job	﻿2026-12-04T16:50:30.5865990Z Evaluate and set environment url
+發布 GitHub Pages	Complete job	2026-12-04T16:50:30.5869600Z Evaluated environment url: https://951222-1.github.io/exhibition/
+發布 GitHub Pages	Complete job	2026-12-04T16:50:30.5870467Z Cleaning up orphan processes
