@@ -22,6 +22,80 @@ USER_AGENT = f'{BOT}/1.0 (+https://github.com/951222-1/exhibition)'
 MAX_BYTES = 4 * 1024 * 1024
 
 
+def robots_rules(url, text):
+    """Validate known REP records before the permissive parser infers permission.
+
+    Empty/comment-only policies are valid. Unknown extensions fail closed: even
+    a valid group cannot prove whether an unrecognized record adds restrictions.
+    Reviewed Content-Signal metadata never grants REP access. This persistent
+    search/reference index rejects incompatible purposes even in other groups
+    rather than guessing which group's purpose metadata applies.
+    """
+    lines = text.removeprefix('\ufeff').splitlines()
+    in_group = False
+    group_has_access = False
+    group_signal_keys = set()
+    signal_needs_access = False
+    policy_error = 'robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則'
+    for line in lines:
+        record = line.partition('#')[0].strip()
+        if not record:
+            if not line.strip():
+                if signal_needs_access:
+                    raise ValueError(policy_error)
+                in_group = False
+                group_has_access = False
+                group_signal_keys.clear()
+            continue
+        match = re.fullmatch(r'([A-Za-z][A-Za-z-]*)\s*:\s*([^<>]*)', record)
+        if not match:
+            raise ValueError('robots.txt 不是純文字規則（可能為 HTML 錯誤頁），無法確認擷取規則')
+        name, value = match[1].lower(), match[2].strip()
+        valid = False
+        if name == 'user-agent':
+            if signal_needs_access:
+                raise ValueError(policy_error)
+            # Only reviewed legacy crawler names extend REP product tokens.
+            valid = (bool(re.fullmatch(r'\*|[A-Za-z_-]+', value))
+                     or value in {'Screaming Frog SEO Spider', 'MJ12bot'})
+            in_group = valid
+            group_has_access = False
+            group_signal_keys.clear()
+        elif name in {'allow', 'disallow'}:
+            valid = in_group and (not value or (value.startswith('/') and not re.search(r'\s', value)))
+            if valid:
+                group_has_access = True
+                signal_needs_access = False
+        elif name == 'content-signal':
+            # search=no and non-reference use cannot authorize a durable index.
+            signals = [item.strip() for item in value.split(',')]
+            signal_keys = {item.partition('=')[0] for item in signals}
+            valid = (in_group and all(re.fullmatch(r'(?:search=yes|ai-(?:train|input)=(?:yes|no)|use=reference)', item)
+                                      for item in signals)
+                     and len(signal_keys) == len(signals)
+                     and not group_signal_keys.intersection(signal_keys))
+            if valid:
+                group_signal_keys.update(signal_keys)
+                signal_needs_access = not group_has_access
+        elif name == 'crawl-delay':
+            valid = in_group and bool(re.fullmatch(r'\d+(?:\.\d+)?', value))
+        elif name == 'request-rate':
+            valid = in_group and bool(re.fullmatch(r'[1-9]\d*/[1-9]\d*', value))
+        elif name == 'sitemap':
+            parts = urlsplit(value)
+            valid = (parts.scheme in {'http', 'https'} and bool(parts.hostname)
+                     and not parts.username and not parts.password and not re.search(r'\s', value))
+        elif name == 'host':
+            valid = bool(re.fullmatch(r'[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?(?::\d+)?', value))
+        if not valid:
+            raise ValueError(policy_error)
+    if signal_needs_access:
+        raise ValueError(policy_error)
+    parser = RobotFileParser(url)
+    parser.parse(lines)
+    return parser
+
+
 def _public_ips(resolved_ips):
     if not isinstance(resolved_ips, (tuple, list)) or not resolved_ips:
         raise ValueError('HTTP 請求缺少已查核的公開 IP 位址')
@@ -137,13 +211,9 @@ class DiscoveryHTTP:
                     text = ''
                 elif response['status'] == 200:
                     text = response['body'].decode('utf-8', errors='replace')
-                    if re.search(r'<!doctype\b|<html\b|<body\b', text, re.I):
-                        raise ValueError('robots.txt 回傳 HTML 錯誤頁，停止探索')
                 else:
                     raise ValueError(f"robots.txt 無法查核（HTTP {response['status']}）")
-                parser = RobotFileParser(origin + '/robots.txt')
-                parser.parse(text.splitlines())
-                self.robots[origin] = parser
+                self.robots[origin] = robots_rules(origin + '/robots.txt', text)
             except (OSError, ValueError) as error:
                 self.robot_errors[origin] = str(error)
                 raise

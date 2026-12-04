@@ -1,0 +1,59 @@
+test_approved_source_is_configured_with_verified_scope_and_curl (test_kaohsiung_source.KaohsiungSourceTests.test_approved_source_is_configured_with_verified_scope_and_curl) ... ok
+test_competing_exhibition_date_or_venue_blocks_fail_closed (test_kaohsiung_source.KaohsiungSourceTests.test_competing_exhibition_date_or_venue_blocks_fail_closed) ...
+  test_competing_exhibition_date_or_venue_blocks_fail_closed (test_kaohsiung_source.KaohsiungSourceTests.test_competing_exhibition_date_or_venue_blocks_fail_closed) (extra='<p>展出日期：2027年4月1日(四) 至4月3日(六)，共3天</p>') ... FAIL
+  test_competing_exhibition_date_or_venue_blocks_fail_closed (test_kaohsiung_source.KaohsiungSourceTests.test_competing_exhibition_date_or_venue_blocks_fail_closed) (extra='<p>展出地點：臺北南港展覽館</p>') ... FAIL
+  test_competing_exhibition_date_or_venue_blocks_fail_closed (test_kaohsiung_source.KaohsiungSourceTests.test_competing_exhibition_date_or_venue_blocks_fail_closed) (extra='<p>展出日期：尚未公布</p>') ... FAIL
+test_declared_duration_must_match_the_complete_inclusive_range (test_kaohsiung_source.KaohsiungSourceTests.test_declared_duration_must_match_the_complete_inclusive_range) ... ok
+test_identity_requires_current_body_edition_not_old_head_or_navigation (test_kaohsiung_source.KaohsiungSourceTests.test_identity_requires_current_body_edition_not_old_head_or_navigation) ... ok
+test_missing_medical_area_or_direct_solution_evidence_is_rejected (test_kaohsiung_source.KaohsiungSourceTests.test_missing_medical_area_or_direct_solution_evidence_is_rejected) ... ok
+test_real_short_html_flows_through_refresh_with_exact_dates (test_kaohsiung_source.KaohsiungSourceTests.test_real_short_html_flows_through_refresh_with_exact_dates) ... ok
+
+======================================================================
+FAIL: test_competing_exhibition_date_or_venue_blocks_fail_closed (test_kaohsiung_source.KaohsiungSourceTests.test_competing_exhibition_date_or_venue_blocks_fail_closed) (extra='<p>展出日期：2027年4月1日(四) 至4月3日(六)，共3天</p>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 98, in test_competing_exhibition_date_or_venue_blocks_fail_closed
+    self.assert_rejected_preserving_previous(self.html() + extra)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 58, in assert_rejected_preserving_previous
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_competing_exhibition_date_or_venue_blocks_fail_closed (test_kaohsiung_source.KaohsiungSourceTests.test_competing_exhibition_date_or_venue_blocks_fail_closed) (extra='<p>展出地點：臺北南港展覽館</p>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 98, in test_competing_exhibition_date_or_venue_blocks_fail_closed
+    self.assert_rejected_preserving_previous(self.html() + extra)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 58, in assert_rejected_preserving_previous
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_competing_exhibition_date_or_venue_blocks_fail_closed (test_kaohsiung_source.KaohsiungSourceTests.test_competing_exhibition_date_or_venue_blocks_fail_closed) (extra='<p>展出日期：尚未公布</p>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 98, in test_competing_exhibition_date_or_venue_blocks_fail_closed
+    self.assert_rejected_preserving_previous(self.html() + extra)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 58, in assert_rejected_preserving_previous
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.028s
+
+FAILED (failures=3)

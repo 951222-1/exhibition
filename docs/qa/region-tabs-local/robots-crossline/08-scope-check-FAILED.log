@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\ph090\AppData\Local\hermes\cache\scratch\exhibition-robots-crossline-fix\verify_results.py", line 29, in <module>
+    assert changed == expected, changed
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: ['docs\\qa\\region-tabs-local\\review-robots-compat-round-1.json', 'scripts\\discovery_http.py', 'tests\\test_discovery_http.py']

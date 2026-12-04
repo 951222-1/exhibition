@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "review_delegation": "deleg_b4228a0f",
+  "scope": "正常robots政策格式的兩檔相容差異",
+  "logic_errors": ["同一User-agent群組跨多行Content-Signal的重複／矛盾keys未跨行追蹤，仍可請求內容頁。"],
+  "confirmed": "其他Disallow、用途不相容、未知欄位、Error/Status/HTML及跨群組不借用access均維持防護。",
+  "next_action": "僅補group內跨行key追蹤及邊界重設測試，修復後再次核對。",
+  "publication_blocked": true
+}

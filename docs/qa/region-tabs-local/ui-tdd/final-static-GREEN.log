@@ -1,0 +1,2 @@
+
+PASS: node --check app/core/frontend tests; git diff --check

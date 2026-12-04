@@ -1,0 +1,155 @@
+COMMAND: ['python', '-B', '-m', 'unittest', 'tests.test_kaohsiung_source.KaohsiungSourceTests.test_competing_current_city_headings_cannot_share_exhibition_fields', 'tests.test_kaohsiung_source.KaohsiungSourceTests.test_stale_navigation_cannot_replace_current_body_heading_or_basic_section', 'tests.test_kaohsiung_source.KaohsiungSourceTests.test_body_identity_data_and_registration_are_direct_ordered_siblings', 'tests.test_kaohsiung_source.KaohsiungSourceTests.test_current_body_ignores_stale_navigation_and_taipei_registration_office', '-v']
+test_competing_current_city_headings_cannot_share_exhibition_fields (tests.test_kaohsiung_source.KaohsiungSourceTests.test_competing_current_city_headings_cannot_share_exhibition_fields) ...
+  test_competing_current_city_headings_cannot_share_exhibition_fields (tests.test_kaohsiung_source.KaohsiungSourceTests.test_competing_current_city_headings_cannot_share_exhibition_fields) (city='臺北') ... FAIL
+  test_competing_current_city_headings_cannot_share_exhibition_fields (tests.test_kaohsiung_source.KaohsiungSourceTests.test_competing_current_city_headings_cannot_share_exhibition_fields) (city='台北') ... FAIL
+  test_competing_current_city_headings_cannot_share_exhibition_fields (tests.test_kaohsiung_source.KaohsiungSourceTests.test_competing_current_city_headings_cannot_share_exhibition_fields) (city='臺南') ... FAIL
+  test_competing_current_city_headings_cannot_share_exhibition_fields (tests.test_kaohsiung_source.KaohsiungSourceTests.test_competing_current_city_headings_cannot_share_exhibition_fields) (city='高雄以外城市') ... FAIL
+test_stale_navigation_cannot_replace_current_body_heading_or_basic_section (tests.test_kaohsiung_source.KaohsiungSourceTests.test_stale_navigation_cannot_replace_current_body_heading_or_basic_section) ... FAIL
+test_body_identity_data_and_registration_are_direct_ordered_siblings (tests.test_kaohsiung_source.KaohsiungSourceTests.test_body_identity_data_and_registration_are_direct_ordered_siblings) ...
+  test_body_identity_data_and_registration_are_direct_ordered_siblings (tests.test_kaohsiung_source.KaohsiungSourceTests.test_body_identity_data_and_registration_are_direct_ordered_siblings) (case=0) ... FAIL
+  test_body_identity_data_and_registration_are_direct_ordered_siblings (tests.test_kaohsiung_source.KaohsiungSourceTests.test_body_identity_data_and_registration_are_direct_ordered_siblings) (case=1) ... FAIL
+  test_body_identity_data_and_registration_are_direct_ordered_siblings (tests.test_kaohsiung_source.KaohsiungSourceTests.test_body_identity_data_and_registration_are_direct_ordered_siblings) (case=2) ... FAIL
+  test_body_identity_data_and_registration_are_direct_ordered_siblings (tests.test_kaohsiung_source.KaohsiungSourceTests.test_body_identity_data_and_registration_are_direct_ordered_siblings) (case=4) ... FAIL
+test_current_body_ignores_stale_navigation_and_taipei_registration_office (tests.test_kaohsiung_source.KaohsiungSourceTests.test_current_body_ignores_stale_navigation_and_taipei_registration_office) ... ok
+
+======================================================================
+FAIL: test_competing_current_city_headings_cannot_share_exhibition_fields (tests.test_kaohsiung_source.KaohsiungSourceTests.test_competing_current_city_headings_cannot_share_exhibition_fields) (city='臺北')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 355, in test_competing_current_city_headings_cannot_share_exhibition_fields
+    self.assert_rejected_preserving_previous(changed)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 59, in assert_rejected_preserving_previous
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_competing_current_city_headings_cannot_share_exhibition_fields (tests.test_kaohsiung_source.KaohsiungSourceTests.test_competing_current_city_headings_cannot_share_exhibition_fields) (city='台北')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 355, in test_competing_current_city_headings_cannot_share_exhibition_fields
+    self.assert_rejected_preserving_previous(changed)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 59, in assert_rejected_preserving_previous
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_competing_current_city_headings_cannot_share_exhibition_fields (tests.test_kaohsiung_source.KaohsiungSourceTests.test_competing_current_city_headings_cannot_share_exhibition_fields) (city='臺南')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 355, in test_competing_current_city_headings_cannot_share_exhibition_fields
+    self.assert_rejected_preserving_previous(changed)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 59, in assert_rejected_preserving_previous
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_competing_current_city_headings_cannot_share_exhibition_fields (tests.test_kaohsiung_source.KaohsiungSourceTests.test_competing_current_city_headings_cannot_share_exhibition_fields) (city='高雄以外城市')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 355, in test_competing_current_city_headings_cannot_share_exhibition_fields
+    self.assert_rejected_preserving_previous(changed)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 59, in assert_rejected_preserving_previous
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_stale_navigation_cannot_replace_current_body_heading_or_basic_section (tests.test_kaohsiung_source.KaohsiungSourceTests.test_stale_navigation_cannot_replace_current_body_heading_or_basic_section)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 361, in test_stale_navigation_cannot_replace_current_body_heading_or_basic_section
+    self.assert_rejected_preserving_previous(nav + current)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 59, in assert_rejected_preserving_previous
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_body_identity_data_and_registration_are_direct_ordered_siblings (tests.test_kaohsiung_source.KaohsiungSourceTests.test_body_identity_data_and_registration_are_direct_ordered_siblings) (case=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 384, in test_body_identity_data_and_registration_are_direct_ordered_siblings
+    self.assert_rejected_preserving_previous(changed)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 59, in assert_rejected_preserving_previous
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_body_identity_data_and_registration_are_direct_ordered_siblings (tests.test_kaohsiung_source.KaohsiungSourceTests.test_body_identity_data_and_registration_are_direct_ordered_siblings) (case=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 384, in test_body_identity_data_and_registration_are_direct_ordered_siblings
+    self.assert_rejected_preserving_previous(changed)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 59, in assert_rejected_preserving_previous
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_body_identity_data_and_registration_are_direct_ordered_siblings (tests.test_kaohsiung_source.KaohsiungSourceTests.test_body_identity_data_and_registration_are_direct_ordered_siblings) (case=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 384, in test_body_identity_data_and_registration_are_direct_ordered_siblings
+    self.assert_rejected_preserving_previous(changed)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 59, in assert_rejected_preserving_previous
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_body_identity_data_and_registration_are_direct_ordered_siblings (tests.test_kaohsiung_source.KaohsiungSourceTests.test_body_identity_data_and_registration_are_direct_ordered_siblings) (case=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 384, in test_body_identity_data_and_registration_are_direct_ordered_siblings
+    self.assert_rejected_preserving_previous(changed)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 59, in assert_rejected_preserving_previous
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.036s
+
+FAILED (failures=9)
+
+EXIT_CODE: 1

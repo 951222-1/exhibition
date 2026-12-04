@@ -1,0 +1,10 @@
+test_atlife (__main__.RealPolicyReplay.test_atlife) ... ok
+test_hats (__main__.RealPolicyReplay.test_hats) ... ok
+test_healthcare_expo (__main__.RealPolicyReplay.test_healthcare_expo) ... ok
+test_medica (__main__.RealPolicyReplay.test_medica) ... ok
+test_rehacare (__main__.RealPolicyReplay.test_rehacare) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.017s
+
+OK

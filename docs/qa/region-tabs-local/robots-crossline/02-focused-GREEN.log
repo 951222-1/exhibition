@@ -1,0 +1,21 @@
+test_content_signal_keys_reset_between_groups (test_discovery_http.DiscoveryHTTPTests.test_content_signal_keys_reset_between_groups) ... ok
+test_content_signal_requires_access_rule_in_same_group (test_discovery_http.DiscoveryHTTPTests.test_content_signal_requires_access_rule_in_same_group) ... ok
+test_crossline_distinct_content_signal_keys_preserve_rep_decisions (test_discovery_http.DiscoveryHTTPTests.test_crossline_distinct_content_signal_keys_preserve_rep_decisions) ... ok
+test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) ... ok
+test_fake_200_robots_and_untrusted_redirects_are_rejected (test_discovery_http.DiscoveryHTTPTests.test_fake_200_robots_and_untrusted_redirects_are_rejected) ... ok
+test_html_fragments_and_non_rules_robots_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_html_fragments_and_non_rules_robots_never_request_detail) ... ok
+test_new_host_needs_explicit_catalog_grant_and_its_own_robots (test_discovery_http.DiscoveryHTTPTests.test_new_host_needs_explicit_catalog_grant_and_its_own_robots) ... ok
+test_plain_robots_comments_directives_and_status_policy_are_preserved (test_discovery_http.DiscoveryHTTPTests.test_plain_robots_comments_directives_and_status_policy_are_preserved) ... ok
+test_request_limit_stops_before_another_request (test_discovery_http.DiscoveryHTTPTests.test_request_limit_stops_before_another_request) ... ok
+test_reviewed_alphanumeric_crawler_preserves_denial (test_discovery_http.DiscoveryHTTPTests.test_reviewed_alphanumeric_crawler_preserves_denial) ... ok
+test_reviewed_content_signals_preserve_rep_decisions (test_discovery_http.DiscoveryHTTPTests.test_reviewed_content_signals_preserve_rep_decisions) ... ok
+test_reviewed_spaced_crawler_preserves_all_groups (test_discovery_http.DiscoveryHTTPTests.test_reviewed_spaced_crawler_preserves_all_groups) ... ok
+test_robots_denial_never_requests_detail_and_redirect_checks_target_policy (test_discovery_http.DiscoveryHTTPTests.test_robots_denial_never_requests_detail_and_redirect_checks_target_policy) ... ok
+test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) ... ok
+test_unknown_or_malformed_content_signals_fail_closed (test_discovery_http.DiscoveryHTTPTests.test_unknown_or_malformed_content_signals_fail_closed) ... ok
+test_unreviewed_spaced_crawler_names_fail_closed (test_discovery_http.DiscoveryHTTPTests.test_unreviewed_spaced_crawler_names_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.036s
+
+OK

@@ -1,0 +1,101 @@
+COMMAND: ['python', '-B', 'C:/Users/ph090/AppData/Local/hermes/cache/scratch/exhibition-kaohsiung-review-fix/replay_legacy_robots.py']
+test_robots_fragments_cannot_publish_or_advance_discovery_success (tests.test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) ...
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (tests.test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'<h1>Access denied</h1>', prior=False) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (tests.test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'<h1>Access denied</h1>', prior=True) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (tests.test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'<div>Too Many Requests</div>', prior=False) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (tests.test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'<div>Too Many Requests</div>', prior=True) ... FAIL
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (tests.test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'<h1>Access denied</h1>', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 119, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (tests.test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'<h1>Access denied</h1>', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 119, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (tests.test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'<div>Too Many Requests</div>', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 119, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (tests.test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'<div>Too Many Requests</div>', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 119, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.020s
+
+FAILED (failures=4)
+
+EXIT_CODE: 1

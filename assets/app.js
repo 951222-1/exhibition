@@ -1,4 +1,4 @@
-import {safeURL, isDate, eventStatus, isStale, freshnessPolicy, dataHealth, filterEvents, getFacets, loadEvents} from './core.mjs?v=sidebar-simple-1';
+import {safeURL, isDate, eventStatus, isStale, freshnessPolicy, dataHealth, filterEvents, getFacets, loadEvents} from './core.mjs?v=region-tabs-1';
 
 export function renderSources(doc, data, now = new Date()) {
   const health = dataHealth(data,now);
@@ -208,6 +208,7 @@ export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new 
     get('freshness').hidden = true;
     get('filter-fields').disabled = true;
     get('sort').disabled = true;
+    for (const input of regionInputs) input.disabled = true;
     get('retry').disabled = true;
     get('event-list').setAttribute('aria-busy','true');
     get('event-list').replaceChildren();
@@ -217,6 +218,7 @@ export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new 
       menus();
       get('filter-fields').disabled = false;
       get('sort').disabled = false;
+      for (const input of regionInputs) input.disabled = false;
       refresh();
     } catch (error) {
       data = null;
@@ -250,6 +252,11 @@ export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new 
   get('filters').addEventListener('submit',event=>event.preventDefault());
   get('filters').addEventListener('input',change);
   get('filters').addEventListener('change',change);
+  // External form association does not make radio events bubble through the form.
+  for (const input of regionInputs) {
+    input.addEventListener('input',change);
+    input.addEventListener('change',change);
+  }
   get('filters').addEventListener('reset',event=>{event.preventDefault();clearFilters();});
   get('sort').addEventListener('change',refresh);
   get('empty-clear').addEventListener('click',()=>{clearFilters();get('q').focus();});

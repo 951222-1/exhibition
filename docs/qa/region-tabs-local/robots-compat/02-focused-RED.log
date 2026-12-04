@@ -1,0 +1,93 @@
+test_content_signal_requires_access_rule_in_same_group (tests.test_discovery_http.DiscoveryHTTPTests.test_content_signal_requires_access_rule_in_same_group) ... ok
+test_fake_200_robots_and_untrusted_redirects_are_rejected (tests.test_discovery_http.DiscoveryHTTPTests.test_fake_200_robots_and_untrusted_redirects_are_rejected) ... ok
+test_html_fragments_and_non_rules_robots_never_request_detail (tests.test_discovery_http.DiscoveryHTTPTests.test_html_fragments_and_non_rules_robots_never_request_detail) ... ok
+test_new_host_needs_explicit_catalog_grant_and_its_own_robots (tests.test_discovery_http.DiscoveryHTTPTests.test_new_host_needs_explicit_catalog_grant_and_its_own_robots) ... ok
+test_plain_robots_comments_directives_and_status_policy_are_preserved (tests.test_discovery_http.DiscoveryHTTPTests.test_plain_robots_comments_directives_and_status_policy_are_preserved) ... ok
+test_request_limit_stops_before_another_request (tests.test_discovery_http.DiscoveryHTTPTests.test_request_limit_stops_before_another_request) ... ok
+test_reviewed_content_signals_preserve_rep_decisions (tests.test_discovery_http.DiscoveryHTTPTests.test_reviewed_content_signals_preserve_rep_decisions) ...
+  test_reviewed_content_signals_preserve_rep_decisions (tests.test_discovery_http.DiscoveryHTTPTests.test_reviewed_content_signals_preserve_rep_decisions) (signal='ai-train=no, search=yes, ai-input=yes', access='Allow: /') ... ERROR
+  test_reviewed_content_signals_preserve_rep_decisions (tests.test_discovery_http.DiscoveryHTTPTests.test_reviewed_content_signals_preserve_rep_decisions) (signal='ai-train=no, search=yes, ai-input=yes', access='Disallow: /') ... ERROR
+  test_reviewed_content_signals_preserve_rep_decisions (tests.test_discovery_http.DiscoveryHTTPTests.test_reviewed_content_signals_preserve_rep_decisions) (signal='search=yes,ai-train=no,use=reference', access='Allow: /') ... ERROR
+  test_reviewed_content_signals_preserve_rep_decisions (tests.test_discovery_http.DiscoveryHTTPTests.test_reviewed_content_signals_preserve_rep_decisions) (signal='search=yes,ai-train=no,use=reference', access='Disallow: /') ... ERROR
+  test_reviewed_content_signals_preserve_rep_decisions (tests.test_discovery_http.DiscoveryHTTPTests.test_reviewed_content_signals_preserve_rep_decisions) (signal='search=yes, ai-input=no, ai-train=yes', access='Allow: /') ... ERROR
+  test_reviewed_content_signals_preserve_rep_decisions (tests.test_discovery_http.DiscoveryHTTPTests.test_reviewed_content_signals_preserve_rep_decisions) (signal='search=yes, ai-input=no, ai-train=yes', access='Disallow: /') ... ERROR
+test_reviewed_spaced_crawler_preserves_all_groups (tests.test_discovery_http.DiscoveryHTTPTests.test_reviewed_spaced_crawler_preserves_all_groups) ... ERROR
+test_robots_denial_never_requests_detail_and_redirect_checks_target_policy (tests.test_discovery_http.DiscoveryHTTPTests.test_robots_denial_never_requests_detail_and_redirect_checks_target_policy) ... ok
+test_robots_fragments_cannot_publish_or_advance_discovery_success (tests.test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) ... ok
+test_unknown_or_malformed_content_signals_fail_closed (tests.test_discovery_http.DiscoveryHTTPTests.test_unknown_or_malformed_content_signals_fail_closed) ... ok
+test_unreviewed_spaced_crawler_names_fail_closed (tests.test_discovery_http.DiscoveryHTTPTests.test_unreviewed_spaced_crawler_names_fail_closed) ... ok
+
+======================================================================
+ERROR: test_reviewed_content_signals_preserve_rep_decisions (tests.test_discovery_http.DiscoveryHTTPTests.test_reviewed_content_signals_preserve_rep_decisions) (signal='ai-train=no, search=yes, ai-input=yes', access='Allow: /')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 152, in test_reviewed_content_signals_preserve_rep_decisions
+    rules = discovery_http.robots_rules('https://organizer.example.org/robots.txt', body)
+  File "C:\aiii\展覽\scripts\discovery_http.py", line 60, in robots_rules
+    raise ValueError('robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則')
+ValueError: robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則
+
+======================================================================
+ERROR: test_reviewed_content_signals_preserve_rep_decisions (tests.test_discovery_http.DiscoveryHTTPTests.test_reviewed_content_signals_preserve_rep_decisions) (signal='ai-train=no, search=yes, ai-input=yes', access='Disallow: /')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 152, in test_reviewed_content_signals_preserve_rep_decisions
+    rules = discovery_http.robots_rules('https://organizer.example.org/robots.txt', body)
+  File "C:\aiii\展覽\scripts\discovery_http.py", line 60, in robots_rules
+    raise ValueError('robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則')
+ValueError: robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則
+
+======================================================================
+ERROR: test_reviewed_content_signals_preserve_rep_decisions (tests.test_discovery_http.DiscoveryHTTPTests.test_reviewed_content_signals_preserve_rep_decisions) (signal='search=yes,ai-train=no,use=reference', access='Allow: /')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 152, in test_reviewed_content_signals_preserve_rep_decisions
+    rules = discovery_http.robots_rules('https://organizer.example.org/robots.txt', body)
+  File "C:\aiii\展覽\scripts\discovery_http.py", line 60, in robots_rules
+    raise ValueError('robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則')
+ValueError: robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則
+
+======================================================================
+ERROR: test_reviewed_content_signals_preserve_rep_decisions (tests.test_discovery_http.DiscoveryHTTPTests.test_reviewed_content_signals_preserve_rep_decisions) (signal='search=yes,ai-train=no,use=reference', access='Disallow: /')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 152, in test_reviewed_content_signals_preserve_rep_decisions
+    rules = discovery_http.robots_rules('https://organizer.example.org/robots.txt', body)
+  File "C:\aiii\展覽\scripts\discovery_http.py", line 60, in robots_rules
+    raise ValueError('robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則')
+ValueError: robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則
+
+======================================================================
+ERROR: test_reviewed_content_signals_preserve_rep_decisions (tests.test_discovery_http.DiscoveryHTTPTests.test_reviewed_content_signals_preserve_rep_decisions) (signal='search=yes, ai-input=no, ai-train=yes', access='Allow: /')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 152, in test_reviewed_content_signals_preserve_rep_decisions
+    rules = discovery_http.robots_rules('https://organizer.example.org/robots.txt', body)
+  File "C:\aiii\展覽\scripts\discovery_http.py", line 60, in robots_rules
+    raise ValueError('robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則')
+ValueError: robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則
+
+======================================================================
+ERROR: test_reviewed_content_signals_preserve_rep_decisions (tests.test_discovery_http.DiscoveryHTTPTests.test_reviewed_content_signals_preserve_rep_decisions) (signal='search=yes, ai-input=no, ai-train=yes', access='Disallow: /')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 152, in test_reviewed_content_signals_preserve_rep_decisions
+    rules = discovery_http.robots_rules('https://organizer.example.org/robots.txt', body)
+  File "C:\aiii\展覽\scripts\discovery_http.py", line 60, in robots_rules
+    raise ValueError('robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則')
+ValueError: robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則
+
+======================================================================
+ERROR: test_reviewed_spaced_crawler_preserves_all_groups (tests.test_discovery_http.DiscoveryHTTPTests.test_reviewed_spaced_crawler_preserves_all_groups)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 176, in test_reviewed_spaced_crawler_preserves_all_groups
+    rules = discovery_http.robots_rules('https://organizer.example.org/robots.txt', body)
+  File "C:\aiii\展覽\scripts\discovery_http.py", line 60, in robots_rules
+    raise ValueError('robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則')
+ValueError: robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.026s
+
+FAILED (errors=7)

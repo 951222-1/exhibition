@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "release": "region-tabs-1",
+  "ui_review": {"delegation": "deleg_9553b020", "passed": true, "files": ["index.html", "assets/app.js", "assets/style.css", "tests/frontend.test.mjs"]},
+  "backend_review": {"delegation": "deleg_12256829", "passed": true, "python_tests": 119, "extra_offline_cases": 72, "note": "完整核心後端審查，最初五類P1已修復。"},
+  "robots_compat_final_review": {"delegation": "deleg_14078877", "passed": true, "security_concerns": [], "logic_errors": [], "extra_offline_cases": 97, "note": "完整兩檔15061字元delta核准；跨行重複／矛盾、group重設及正常政策相容均驗證。"},
+  "parent_final_verification": {"python_tests": 128, "frontend_tests": 40, "browser_checks": 65, "sources_successful": 10, "source_count": 10, "events": 10, "taiwan": 4, "overseas": 6, "markdown_github_render": "passed"},
+  "cloud_and_public_site": "尚未部署，本核准僅為可開始發布的前置門檻；正式站證據另存region-tabs-online。"
+}

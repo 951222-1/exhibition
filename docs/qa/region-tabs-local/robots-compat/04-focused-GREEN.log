@@ -1,0 +1,17 @@
+test_content_signal_requires_access_rule_in_same_group (tests.test_discovery_http.DiscoveryHTTPTests.test_content_signal_requires_access_rule_in_same_group) ... ok
+test_fake_200_robots_and_untrusted_redirects_are_rejected (tests.test_discovery_http.DiscoveryHTTPTests.test_fake_200_robots_and_untrusted_redirects_are_rejected) ... ok
+test_html_fragments_and_non_rules_robots_never_request_detail (tests.test_discovery_http.DiscoveryHTTPTests.test_html_fragments_and_non_rules_robots_never_request_detail) ... ok
+test_new_host_needs_explicit_catalog_grant_and_its_own_robots (tests.test_discovery_http.DiscoveryHTTPTests.test_new_host_needs_explicit_catalog_grant_and_its_own_robots) ... ok
+test_plain_robots_comments_directives_and_status_policy_are_preserved (tests.test_discovery_http.DiscoveryHTTPTests.test_plain_robots_comments_directives_and_status_policy_are_preserved) ... ok
+test_request_limit_stops_before_another_request (tests.test_discovery_http.DiscoveryHTTPTests.test_request_limit_stops_before_another_request) ... ok
+test_reviewed_content_signals_preserve_rep_decisions (tests.test_discovery_http.DiscoveryHTTPTests.test_reviewed_content_signals_preserve_rep_decisions) ... ok
+test_reviewed_spaced_crawler_preserves_all_groups (tests.test_discovery_http.DiscoveryHTTPTests.test_reviewed_spaced_crawler_preserves_all_groups) ... ok
+test_robots_denial_never_requests_detail_and_redirect_checks_target_policy (tests.test_discovery_http.DiscoveryHTTPTests.test_robots_denial_never_requests_detail_and_redirect_checks_target_policy) ... ok
+test_robots_fragments_cannot_publish_or_advance_discovery_success (tests.test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) ... ok
+test_unknown_or_malformed_content_signals_fail_closed (tests.test_discovery_http.DiscoveryHTTPTests.test_unknown_or_malformed_content_signals_fail_closed) ... ok
+test_unreviewed_spaced_crawler_names_fail_closed (tests.test_discovery_http.DiscoveryHTTPTests.test_unreviewed_spaced_crawler_names_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.031s
+
+OK

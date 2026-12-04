@@ -1,0 +1,11 @@
+✔ directory starts with the only native region group outside the collapsible sidebar and associated with filters (3.8265ms)
+✔ region segments keep native focus and 44px targets while topics remain a two-by-two grid (1.5944ms)
+✔ region switch shares a compact desktop toolbar and a 16px full-width mobile row (1.2137ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.5797

@@ -1,0 +1,28 @@
+{
+  "source_count": 10,
+  "success_count": 5,
+  "event_count": 10,
+  "generated_at": "2026-12-04T16:23:41Z",
+  "errors": [
+    {
+      "source": "atlife",
+      "error": "robots.txt \u542b\u672a\u8b58\u5225\u898f\u5247\u6216\u7121\u6548 REP \u4e0a\u4e0b\u6587\uff0f\u503c\uff0c\u7121\u6cd5\u78ba\u8a8d\u64f7\u53d6\u898f\u5247"
+    },
+    {
+      "source": "healthcare-expo",
+      "error": "robots.txt \u542b\u672a\u8b58\u5225\u898f\u5247\u6216\u7121\u6548 REP \u4e0a\u4e0b\u6587\uff0f\u503c\uff0c\u7121\u6cd5\u78ba\u8a8d\u64f7\u53d6\u898f\u5247"
+    },
+    {
+      "source": "hats",
+      "error": "robots.txt \u542b\u672a\u8b58\u5225\u898f\u5247\u6216\u7121\u6548 REP \u4e0a\u4e0b\u6587\uff0f\u503c\uff0c\u7121\u6cd5\u78ba\u8a8d\u64f7\u53d6\u898f\u5247"
+    },
+    {
+      "source": "rehacare",
+      "error": "robots.txt \u542b\u672a\u8b58\u5225\u898f\u5247\u6216\u7121\u6548 REP \u4e0a\u4e0b\u6587\uff0f\u503c\uff0c\u7121\u6cd5\u78ba\u8a8d\u64f7\u53d6\u898f\u5247"
+    },
+    {
+      "source": "medica",
+      "error": "robots.txt \u542b\u672a\u8b58\u5225\u898f\u5247\u6216\u7121\u6548 REP \u4e0a\u4e0b\u6587\uff0f\u503c\uff0c\u7121\u6cd5\u78ba\u8a8d\u64f7\u53d6\u898f\u5247"
+    }
+  ]
+}

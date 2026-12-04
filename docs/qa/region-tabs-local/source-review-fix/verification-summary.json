@@ -1,0 +1,72 @@
+{
+  "head": "2665cf817a4a30d592edab1fdd0559a8dd3958b5",
+  "changed_files_relative_to_handoff": [
+    "data/sources.json",
+    "scripts/discovery_http.py",
+    "scripts/update_events.py",
+    "tests/fixtures/kaohsiung-smartcity.html",
+    "tests/test_discovery_http.py",
+    "tests/test_kaohsiung_source.py"
+  ],
+  "original_index_unchanged": true,
+  "protected_files_unchanged": [
+    "data/events.json",
+    "index.html",
+    "assets/app.js",
+    "assets/style.css",
+    "docs/**",
+    "tests/fixtures/official-windows.json"
+  ],
+  "sources_only_approved_title_original_change": true,
+  "test_counts": {
+    "tests/test_kaohsiung_source.py": {
+      "baseline": 17,
+      "final": 27
+    },
+    "tests/test_discovery_http.py": {
+      "baseline": 4,
+      "final": 7
+    }
+  },
+  "new_test_methods": 13,
+  "python_tests": 118,
+  "npm_tests": 40,
+  "working_and_staged_diff_checks": "pass",
+  "private_official_html_replay": "pass: 2027-03-18 through 2027-03-20, 高雄展覽館",
+  "fixture_bytes": 4052,
+  "fixture_lines": 74,
+  "real_network_requests_by_this_fix": 0,
+  "committed_or_pushed": false,
+  "fixes_staged": false,
+  "evidence_files": [
+    "01-robots-GREEN.log",
+    "01-robots-RED.log",
+    "02-fixture-baseline.log",
+    "03-classification-GREEN.log",
+    "03-classification-RED.log",
+    "04-body-identity-GREEN.log",
+    "04-body-identity-RED.log",
+    "04-body-identity-all-cases-RED.log",
+    "05-original-title-GREEN.log",
+    "05-original-title-RED.log",
+    "06-private-official-html.log",
+    "07-python-full.log",
+    "08-npm-test.log",
+    "09-diff-check.log",
+    "10-staged-diff-check.log",
+    "11-discovery-legacy-regression-RED.log",
+    "11-discovery-preservation-GREEN.log",
+    "12-final-python.log",
+    "13-final-npm.log",
+    "14-final-diff-check.log",
+    "15-final-index-diff-check.log",
+    "16-final-private-html.log",
+    "baseline-files.json",
+    "baseline-index.diff",
+    "baseline-status.txt",
+    "replay_legacy_robots.py",
+    "run_checks.py",
+    "verify_captured_html.py",
+    "verify_scope.py"
+  ]
+}

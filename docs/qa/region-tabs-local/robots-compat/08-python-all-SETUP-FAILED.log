@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\Users\ph090\AppData\Local\hermes\cache\scratch\exhibition-real-robots-compat\offline_tests.py", line 98, in <module>
+    suite = unittest.defaultTestLoader.discover(str(ROOT / 'tests'), pattern='test_*.py', top_level_dir=str(ROOT))
+  File "C:\Users\ph090\AppData\Local\hermes\tools\python-3.14.9+20261021-win32-x64\Lib\unittest\loader.py", line 341, in discover
+    raise ImportError('Start directory is not importable: %r' % start_dir)
+ImportError: Start directory is not importable: 'C:\\aiii\\展覽\\tests'

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "events": 10,
+  "taiwan": 4,
+  "overseas": 6,
+  "github_rendered_tables": 2,
+  "table_hrefs_match_official_url_multiset": true,
+  "snapshot_notice": true,
+  "dates_locations_topics_order_match": true
+}

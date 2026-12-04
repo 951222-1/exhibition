@@ -1,0 +1,731 @@
+test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) ...
+  test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Error: Access denied', prior=False) ... FAIL
+  test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Error: Access denied', prior=True) ... FAIL
+  test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Status: 429 Too Many Requests', prior=False) ... FAIL
+  test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Status: 429 Too Many Requests', prior=True) ... FAIL
+  test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Gateway-Result: Backend unavailable', prior=False) ... FAIL
+  test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Gateway-Result: Backend unavailable', prior=True) ... FAIL
+  test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='X-Policy: pending', prior=False) ... FAIL
+  test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='X-Policy: pending', prior=True) ... FAIL
+  test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='User-agent: *\nAllow: /\nX-Policy: restricted', prior=False) ... FAIL
+  test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='User-agent: *\nAllow: /\nX-Policy: restricted', prior=True) ... FAIL
+  test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Allow: /', prior=False) ... FAIL
+  test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Allow: /', prior=True) ... FAIL
+  test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='User-agent: \nAllow: /', prior=False) ... FAIL
+  test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='User-agent: \nAllow: /', prior=True) ... FAIL
+  test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='User-agent: *\nCrawl-delay: pending', prior=False) ... FAIL
+  test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='User-agent: *\nCrawl-delay: pending', prior=True) ... FAIL
+  test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Sitemap: unavailable', prior=False) ... FAIL
+  test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Sitemap: unavailable', prior=True) ... FAIL
+  test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Host: temporarily unavailable', prior=False) ... FAIL
+  test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Host: temporarily unavailable', prior=True) ... FAIL
+test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) ...
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Error: Access denied', prior=False) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Error: Access denied', prior=True) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Status: 429 Too Many Requests', prior=False) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Status: 429 Too Many Requests', prior=True) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Gateway-Result: Backend unavailable', prior=False) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Gateway-Result: Backend unavailable', prior=True) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'X-Policy: pending', prior=False) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'X-Policy: pending', prior=True) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'User-agent: *\nAllow: /\nX-Policy: restricted', prior=False) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'User-agent: *\nAllow: /\nX-Policy: restricted', prior=True) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Allow: /', prior=False) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Allow: /', prior=True) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'User-agent: \nAllow: /', prior=False) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'User-agent: \nAllow: /', prior=True) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'User-agent: *\nCrawl-delay: pending', prior=False) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'User-agent: *\nCrawl-delay: pending', prior=True) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Sitemap: unavailable', prior=False) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Sitemap: unavailable', prior=True) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Host: temporarily unavailable', prior=False) ... FAIL
+  test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Host: temporarily unavailable', prior=True) ... FAIL
+test_plain_robots_comments_directives_and_status_policy_are_preserved (test_kaohsiung_source.KaohsiungSourceTests.test_plain_robots_comments_directives_and_status_policy_are_preserved) ... ok
+test_plain_robots_comments_directives_and_status_policy_are_preserved (test_discovery_http.DiscoveryHTTPTests.test_plain_robots_comments_directives_and_status_policy_are_preserved) ... ok
+
+======================================================================
+FAIL: test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Error: Access denied', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 342, in test_fragment_or_non_rules_robots_never_fetches_or_publishes
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Error: Access denied', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 342, in test_fragment_or_non_rules_robots_never_fetches_or_publishes
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Status: 429 Too Many Requests', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 342, in test_fragment_or_non_rules_robots_never_fetches_or_publishes
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Status: 429 Too Many Requests', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 342, in test_fragment_or_non_rules_robots_never_fetches_or_publishes
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Gateway-Result: Backend unavailable', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 342, in test_fragment_or_non_rules_robots_never_fetches_or_publishes
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Gateway-Result: Backend unavailable', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 342, in test_fragment_or_non_rules_robots_never_fetches_or_publishes
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='X-Policy: pending', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 342, in test_fragment_or_non_rules_robots_never_fetches_or_publishes
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='X-Policy: pending', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 342, in test_fragment_or_non_rules_robots_never_fetches_or_publishes
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='User-agent: *\nAllow: /\nX-Policy: restricted', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 342, in test_fragment_or_non_rules_robots_never_fetches_or_publishes
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='User-agent: *\nAllow: /\nX-Policy: restricted', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 342, in test_fragment_or_non_rules_robots_never_fetches_or_publishes
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Allow: /', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 342, in test_fragment_or_non_rules_robots_never_fetches_or_publishes
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Allow: /', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 342, in test_fragment_or_non_rules_robots_never_fetches_or_publishes
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='User-agent: \nAllow: /', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 342, in test_fragment_or_non_rules_robots_never_fetches_or_publishes
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='User-agent: \nAllow: /', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 342, in test_fragment_or_non_rules_robots_never_fetches_or_publishes
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='User-agent: *\nCrawl-delay: pending', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 342, in test_fragment_or_non_rules_robots_never_fetches_or_publishes
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='User-agent: *\nCrawl-delay: pending', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 342, in test_fragment_or_non_rules_robots_never_fetches_or_publishes
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Sitemap: unavailable', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 342, in test_fragment_or_non_rules_robots_never_fetches_or_publishes
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Sitemap: unavailable', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 342, in test_fragment_or_non_rules_robots_never_fetches_or_publishes
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Host: temporarily unavailable', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 342, in test_fragment_or_non_rules_robots_never_fetches_or_publishes
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_fragment_or_non_rules_robots_never_fetches_or_publishes (test_kaohsiung_source.KaohsiungSourceTests.test_fragment_or_non_rules_robots_never_fetches_or_publishes) (body='Host: temporarily unavailable', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 342, in test_fragment_or_non_rules_robots_never_fetches_or_publishes
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Error: Access denied', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 128, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Error: Access denied', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 128, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Status: 429 Too Many Requests', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 128, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Status: 429 Too Many Requests', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 128, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Gateway-Result: Backend unavailable', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 128, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Gateway-Result: Backend unavailable', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 128, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'X-Policy: pending', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 128, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'X-Policy: pending', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 128, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'User-agent: *\nAllow: /\nX-Policy: restricted', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 128, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'User-agent: *\nAllow: /\nX-Policy: restricted', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 128, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Allow: /', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 128, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Allow: /', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 128, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'User-agent: \nAllow: /', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 128, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'User-agent: \nAllow: /', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 128, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'User-agent: *\nCrawl-delay: pending', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 128, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'User-agent: *\nCrawl-delay: pending', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 128, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Sitemap: unavailable', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 128, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Sitemap: unavailable', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 128, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Host: temporarily unavailable', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 128, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+======================================================================
+FAIL: test_robots_fragments_cannot_publish_or_advance_discovery_success (test_discovery_http.DiscoveryHTTPTests.test_robots_fragments_cannot_publish_or_advance_discovery_success) (robots=b'Host: temporarily unavailable', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 128, in test_robots_fragments_cannot_publish_or_advance_discovery_success
+    self.assertEqual(calls, ['https://organizer.example.org/robots.txt'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['htt[33 chars].txt', 'https://organizer.example.org/calendar[35 chars]air'] != ['htt[33 chars].txt']
+
+First list contains 2 additional elements.
+First extra element 1:
+'https://organizer.example.org/calendar'
+
+- ['https://organizer.example.org/robots.txt',
+?                                            ^
+
++ ['https://organizer.example.org/robots.txt']
+?                                            ^
+
+-  'https://organizer.example.org/calendar',
+-  'https://organizer.example.org/fair']
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.093s
+
+FAILED (failures=40)
+
+RESULT {"tests": 4, "failures": 40, "errors": 0, "skipped": 0, "blocked_actions": []}

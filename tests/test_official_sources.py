@@ -17,7 +17,10 @@ class OfficialAdaptersTests(unittest.TestCase):
         for source in sources:
             fixture = next(f for f in fixtures if f['source_id'] == source['id'])
             with self.subTest(source=source['id']):
-                text = html.escape(' '.join(fixture['official_text_excerpts']))
+                if fixture.get('html_fixture'):
+                    text = (ROOT / 'tests/fixtures' / fixture['html_fixture']).read_text(encoding='utf-8')
+                else:
+                    text = html.escape(' '.join(fixture['official_text_excerpts']))
                 event = parse_event(source, text, fixture['checked_at'])
                 self.assertEqual(event['start_date'], fixture['expected_start_date'])
                 self.assertEqual(event['end_date'], fixture['expected_end_date'])

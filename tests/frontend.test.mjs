@@ -2,19 +2,30 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as core from '../assets/core.mjs';
 
-test('real HTML provides a named native three-way region group and a hidden canonical value', async () => {
+test('directory starts with the only native region group outside the collapsible sidebar and associated with filters', async () => {
   const {readFile} = await import('node:fs/promises');
   const markup = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const group=markup.match(/<fieldset class="region-fields">([\s\S]*?)<\/fieldset>/)?.[1];
   assert.ok(group,'region has its own accessible fieldset');
-  assert.match(group,/<legend>展覽地區<\/legend>/);
-  for(const [value,label] of [['','全部'],['taiwan','臺灣'],['overseas','海外']]) {
+  assert.match(group,/<legend(?: class="sr-only")?>展覽地區<\/legend>/);
+  for(const [value,label] of [['','全部'],['taiwan','臺灣展覽'],['overseas','國外展覽']]) {
     assert.match(group,new RegExp('<label class="region-option"><input name="region-choice" type="radio" value="'+value+'"[^>]*><span>'+label+'<\\/span><\\/label>'));
   }
   assert.match(group,/value="" checked/);
   assert.match(markup,/<input id="region" name="region" type="hidden" value="">/);
   assert.doesNotMatch(markup,/<select\b[^>]*id="region"/);
   assert.equal((group.match(/type="radio"/g)||[]).length,3);
+  assert.equal((markup.match(/name="region-choice"/g)||[]).length,3,'no duplicate left-hand controls');
+  const sidebar=markup.match(/<aside\b[\s\S]*?<\/aside>/)[0];
+  assert.doesNotMatch(sidebar,/region-choice|region-fields/);
+  const directory=markup.match(/<section id="directory"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.ok(directory.indexOf('region-fields') < directory.indexOf('id="event-list"'),'choices precede every exhibition');
+  for(const input of group.match(/<input\b[^>]*>/g)) {
+    assert.match(input,/\bform="filters"/,'each external radio needs its own form association');
+    assert.match(input,/\bdisabled\b/,'external radios start disabled before loading');
+    assert.doesNotMatch(input,/\btabindex=|\brole=/,'keep native keyboard behavior');
+  }
+  assert.doesNotMatch(group,/北部|中部|南部/);
   assert.doesNotMatch(markup, /<\/[a-z][a-z0-9-]*\s+[^>\s]/i);
 });
 
@@ -144,7 +155,7 @@ test('page is an accessible relative-path directory with all labelled controls a
     assert.match(html,new RegExp('id="'+id+'"'));
     assert.match(html,new RegExp('for="'+id+'"'));
   }
-  assert.match(html,/<fieldset class="region-fields"><legend>展覽地區<\/legend>/);
+  assert.match(html,/<fieldset class="region-fields"><legend(?: class="sr-only")?>展覽地區<\/legend>/);
   for(const topic of core.TOPICS) assert.ok(html.includes('value="'+topic+'"'));
   assert.match(html,/<details[^>]*id="source-status"/);
   assert.match(html,/<noscript>/);
@@ -157,14 +168,14 @@ test('page is an accessible relative-path directory with all labelled controls a
   assert.doesNotMatch(html,/fonts\.google|cdn\./);
 });
 
-test('simplified sidebar entry assets and transitive core import share the release cache token',async()=>{
+test('region toolbar entry assets and transitive core import share the release cache token',async()=>{
   const html=await file('../index.html');
   const app=await file('../assets/app.js');
   const tests=await file('./frontend.test.mjs');
-  assert.match(html,/src="\.\/assets\/app\.js\?v=sidebar-simple-1"/);
-  assert.match(html,/href="\.\/assets\/style\.css\?v=sidebar-simple-1"/);
-  assert.match(app,/from '\.\/core\.mjs\?v=sidebar-simple-1'/);
-  assert.match(tests,/import\('\.\.\/assets\/app\.js\?v=sidebar-simple-1'\)/);
+  assert.match(html,/src="\.\/assets\/app\.js\?v=region-tabs-1"/);
+  assert.match(html,/href="\.\/assets\/style\.css\?v=region-tabs-1"/);
+  assert.match(app,/from '\.\/core\.mjs\?v=region-tabs-1'/);
+  assert.match(tests,/import\('\.\.\/assets\/app\.js\?v=region-tabs-1'\)/);
 });
 
 test('filter markup groups advanced criteria in a closed disclosure without removing basic controls',async()=>{
@@ -262,7 +273,7 @@ class NodeStub {
 }
 const docStub={createElement:tag=>new NodeStub(tag)};
 const walk=node=>[node,...node.children.flatMap(n=>typeof n==='string'?[]:walk(n))];
-async function ui(){try{return await import('../assets/app.js?v=sidebar-simple-1');}catch(e){if(e.code==='ERR_MODULE_NOT_FOUND')return {};throw e;}}
+async function ui(){try{return await import('../assets/app.js?v=region-tabs-1');}catch(e){if(e.code==='ERR_MODULE_NOT_FOUND')return {};throw e;}}
 test('event rendering keeps source text inert, original title and local dates, and warns on stale verification',async()=>{
   const app=await ui();assert.equal(typeof app.renderEvent,'function');
   const row=app.renderEvent(docStub,{...base,title:'<img src=x onerror=alert(1)>',title_original:'Care Expo ORIGINAL',official_url:'javascript:alert(1)',source_url:'https://example.org/source',last_verified_at:'2026-11-20T00:00:00Z',source_status:'error'},NOW);
@@ -556,6 +567,77 @@ test('native region choices and canonical programmatic changes stay synchronized
   await nodes['empty-clear'].fire('click');selected('');assert.equal(nodes.q.focused,true);
 });
 
+test('external radio events apply immediately with the mobile sidebar closed and canonical events still synchronize',async()=>{
+  const app=await ui();const {doc,nodes,regions,topics}=pageStub();
+  const disclosure=nodes['filter-disclosure']=new NodeStub('details');
+  doc.defaultView={matchMedia:()=>({matches:true,addEventListener(){}})};
+  const directory=app.createDirectory(doc,{fetcher:async()=>({ok:true,json:async()=>dataset()}),now:()=>NOW});
+  await directory.ready;
+  const selected=value=>assert.deepEqual(regions.map(input=>input.checked),regions.map(input=>input.value===value));
+  const titles=()=>nodes['event-list'].children.map(row=>walk(row).find(node=>node.tagName==='H3').textContent);
+  for(const type of ['input','change']) {
+    nodes.sort.value='date-desc';await nodes.sort.fire('change');
+    nodes.region.value='taiwan';await nodes.filters.fire(type,{target:nodes.region});selected('taiwan');
+    nodes.country.value='TW';nodes.city.value='臺北';
+    await nodes.filters.fire('change',{target:nodes.country});
+    assert.equal(nodes['advanced-summary'].textContent,'更多篩選（已套用）');
+    regions[2].checked=true;
+    await regions[2].fire(type,{target:regions[2]}); // No form bubbling for external controls.
+    assert.equal(nodes.region.value,'overseas');selected('overseas');
+    assert.equal(nodes.country.value,'');assert.equal(nodes.city.value,'');
+    assert.deepEqual(nodes.country.children.map(option=>option.value),['','DE']);
+    assert.deepEqual(nodes.city.children.map(option=>option.value),['','Düsseldorf']);
+    assert.equal(nodes['advanced-summary'].textContent,'更多篩選');
+    assert.deepEqual(titles(),['Remote（連結待確認）']);
+    assert.equal(disclosure.open,false);
+    assert.equal(nodes.sort.value,'date-desc');
+    regions[0].checked=true;await regions[0].fire(type,{target:regions[0]});
+    selected('');assert.equal(nodes.region.value,'');
+    assert.deepEqual(titles(),['照護 Care（連結待確認）','Remote（連結待確認）','照護 Care（連結待確認）']);
+    topics[2].checked=true;await nodes.filters.fire('change',{target:topics[2]});
+    regions[1].checked=true;await regions[1].fire(type,{target:regions[1]});
+    assert.ok(topics[2].checked);assert.equal(nodes['event-list'].children.length,0);
+    nodes.q.value='retain';nodes.month.value='2027-01';nodes.from.value='2026-12-01';nodes.to.value='2027-01-03';nodes.status.value='all';
+    let prevented=false;
+    await nodes.filters.fire('reset',{preventDefault(){prevented=true;}});
+    assert.ok(prevented,'cancel native reset so the canonical and associated controls reset together');
+    selected('');assert.equal(nodes.region.value,'');assert.equal(nodes.sort.value,'date-asc');
+    for(const id of ['q','month','from','to','country','city']) assert.equal(nodes[id].value,'',id);
+    assert.equal(nodes.status.value,'not-ended');assert.ok(topics.every(topic=>!topic.checked));
+    assert.equal(nodes['event-list'].children.length,3);
+    assert.equal(nodes['advanced-summary'].textContent,'更多篩選');
+  }
+  regions[2].checked=true;await regions[2].fire('change',{target:regions[2]});
+  await nodes['empty-clear'].fire('click');selected('');assert.equal(nodes.q.focused,true);
+  nodes.region.value='taiwan';await nodes.filters.fire('input',{target:nodes.region});selected('taiwan');
+  nodes.region.value='overseas';await nodes.filters.fire('change',{target:nodes.region});selected('overseas');
+});
+
+test('external region radios disable during every load and failure and enable only after a successful retry',async()=>{
+  const app=await ui();const {doc,nodes,regions}=pageStub();
+  let resolve;let requests=0;
+  const directory=app.createDirectory(doc,{fetcher:()=>{requests++;return new Promise(done=>{resolve=done;});},now:()=>NOW});
+  const disabled=value=>{
+    assert.deepEqual(regions.map(input=>input.disabled),[value,value,value]);
+    assert.equal(nodes['filter-fields'].disabled,value);assert.equal(nodes.sort.disabled,value);
+  };
+  disabled(true);
+  await directory.load();await nodes.retry.fire('click');assert.equal(requests,1);
+  resolve({ok:false});await directory.ready;disabled(true);
+  assert.equal(nodes['load-error'].hidden,false);
+  const retry=nodes.retry.fire('click');disabled(true);assert.equal(requests,2);
+  resolve({ok:true,json:async()=>dataset()});await retry;disabled(false);
+  regions[2].checked=true;await regions[2].fire('change',{target:regions[2]});
+  assert.equal(nodes.region.value,'overseas');assert.equal(nodes['event-list'].children.length,1);
+  const reload=directory.load();disabled(true);
+  resolve({ok:false});await reload;disabled(true);
+  const recovery=nodes.retry.fire('click');disabled(true);
+  resolve({ok:true,json:async()=>dataset()});await recovery;disabled(false);
+  assert.equal(nodes.region.value,'overseas');
+  assert.deepEqual(regions.map(input=>input.checked),[false,false,true]);
+  assert.equal(nodes['event-list'].children.length,1);
+});
+
 test('region segments keep native focus and 44px targets while topics remain a two-by-two grid',async()=>{
   const css=await file('../assets/style.css');
   assert.match(css,/\.region-fields\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
@@ -564,7 +646,25 @@ test('region segments keep native focus and 44px targets while topics remain a t
   assert.match(css,/\.region-option input:focus-visible \+ span\s*\{[^}]*outline:/);
   assert.match(css,/\.topic-fields\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
   assert.doesNotMatch(css,/\.topic-fields\s*\{[^}]*repeat\(4,/);
-  assert.match(css,/\.region-fields[^}]*grid-column:\s*1 \/ -1/);
+  const mobile=css.slice(css.indexOf('@media (max-width: 760px)'));
+  assert.match(mobile,/\.directory-toolbar \.region-fields\s*\{[^}]*flex-basis:\s*100%/);
+});
+
+test('region switch shares a compact desktop toolbar and a 16px full-width mobile row',async()=>{
+  const html=await file('../index.html');
+  const toolbar=html.slice(html.indexOf('<div class="directory-toolbar">'),html.indexOf('<p id="freshness"'));
+  assert.match(toolbar,/<fieldset class="region-fields">/,'do not add a separate desktop row for the switch');
+  assert.match(toolbar,/<legend class="sr-only">展覽地區<\/legend>/);
+  assert.match(toolbar,/id="directory-title"/);assert.match(toolbar,/id="sort"/);
+  const css=await file('../assets/style.css');
+  assert.match(css,/\.directory-toolbar\s*\{[^}]*flex-wrap:\s*wrap/);
+  assert.match(css,/\.region-fields\s*\{[^}]*margin:\s*0/);
+  assert.match(css,/\.region-option span\s*\{[^}]*font-size:\s*16px/);
+  assert.match(css,/\.region-option input:disabled \+ span\s*\{[^}]*opacity:/);
+  const mobile=css.slice(css.indexOf('@media (max-width: 760px)'));
+  assert.match(mobile,/\.directory-toolbar \.region-fields\s*\{[^}]*order:\s*-1/);
+  assert.match(mobile,/\.directory-toolbar \.region-fields\s*\{[^}]*max-width:\s*none/);
+  assert.doesNotMatch(css,/\.region-(?:fields|option)[^{]*\{[^}]*(?:display:\s*none|visibility:\s*hidden)/);
 });
 
 test('mobile filter disclosure follows breakpoint changes without resetting any filter values',async()=>{

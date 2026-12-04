@@ -1,0 +1,788 @@
+test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) ...
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='theme', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='theme', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='theme', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='theme', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='theme', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='theme', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='prefix', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='prefix', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='prefix', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='prefix', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='prefix', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='prefix', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='prefix', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='prefix', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='registration', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='registration', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='registration', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='registration', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='registration', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='registration', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='tail', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='tail', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='tail', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='tail', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='tail', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='tail', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='theme_suffix', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='theme_suffix', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='organizer', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='organizer', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='theme', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='theme', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='theme', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='theme', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='theme', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='theme', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='prefix', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='prefix', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='prefix', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='prefix', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='prefix', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='prefix', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='prefix', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='prefix', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='registration', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='registration', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='registration', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='registration', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='registration', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='registration', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='tail', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='tail', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='tail', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='tail', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='tail', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='tail', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='theme_suffix', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='theme_suffix', prior=True) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='organizer', prior=False) ... FAIL
+  test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='organizer', prior=True) ... FAIL
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='theme', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='theme', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='theme', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='theme', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='theme', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='theme', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='prefix', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='prefix', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='prefix', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='prefix', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='prefix', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='prefix', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='prefix', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='prefix', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='registration', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='registration', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='registration', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='registration', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='registration', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='registration', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='tail', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='tail', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='tail', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='tail', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='tail', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='tail', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='theme_suffix', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='theme_suffix', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='organizer', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='short', location='organizer', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='theme', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='theme', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='theme', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='theme', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='theme', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='theme', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='prefix', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='prefix', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='prefix', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='prefix', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='prefix', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='prefix', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='prefix', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='prefix', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='registration', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='registration', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='registration', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='registration', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='registration', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='registration', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='tail', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='tail', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='tail', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='tail', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='tail', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='tail', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='theme_suffix', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='theme_suffix', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='organizer', prior=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_unreviewed_current_theme_and_body_notices_cannot_publish (test_kaohsiung_source.KaohsiungSourceTests.test_unreviewed_current_theme_and_body_notices_cannot_publish) (page='private', location='organizer', prior=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 117, in test_unreviewed_current_theme_and_body_notices_cannot_publish
+    self.assertEqual(result['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.440s
+
+FAILED (failures=60)
+
+RESULT {"tests": 1, "failures": 60, "errors": 0, "skipped": 0, "blocked_actions": []}

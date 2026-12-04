@@ -1,0 +1,76 @@
+✖ region segments keep native focus and 44px targets while topics remain a two-by-two grid (5.7294ms)
+✖ region switch shares a compact desktop toolbar and a 16px full-width mobile row (1.9231ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.7113
+
+✖ failing tests:
+
+test at tests\frontend.test.mjs:641:1
+✖ region segments keep native focus and 44px targets while topics remain a two-by-two grid (5.7294ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /\.directory-toolbar \.region-fields\s*\{[^}]*flex-basis:\s*100%/. Input:
+
+  '@media (max-width: 760px) {\n' +
+    '  .page-width { width: calc(100% - 32px); }\n' +
+    '  .brand a { font-size: 20px; }\n' +
+    '  .brand span { font-size: 9px; letter-spacing: .12em; }\n' +
+    '  .masthead-note { display: none; }\n' +
+    '  .intro { display: block; }\n' +
+    '  .intro-note { margin-top: 4px; max-width: none; font-size: 14px; }\n' +
+    '  h1 { font-size: 22px; }\n' +
+    '  .directory-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }\n' +
+    '  .filter-panel { padding: 0; border-right: 0; border-bottom: 1px solid var(--line); }\n' +
+    '  #filter-disclosure > .filter-toggle { display: list-item; min-height: 44px; padding-block: 10px; font-weight: 700; cursor: pointer; }\n' +
+    '  .filter-toggle span { font-size: 14px; font-weight: 400; color: var(--muted); }\n' +
+    '  #filter-disclosure[open] { padding-bottom: 10px; }\n' +
+    '  #filter-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }\n' +
+    '  #filter-fields > .field:first-of-type, .topic-fields, .region-fields, .field-pair { grid-column: 1 / -1; }\n' +
+    '  .advanced-filters { grid-column: 1 / -1; }\n' +
+    '  .topic-option span { padding-inline: 4px; }\n' +
+    '  .date-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }\n' +
+    '  .date-fields .help { grid-column: 1 / -1; }\n' +
+    '  .reading-reminder { margin-top: 16px; }\n' +
+    '  .directory-toolbar { gap: 12px; }\n' +
+    '  .directory-toolbar h2 { font-size: 20px; }\n' +
+    '  .sort-field { width: 155px; }\n' +
+    '  .sort-field select { padding-inline: 7px; }\n' +
+    '  .event-row { grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding-block: 10px; }\n' +
+    '  .event-actions { gap: 0 12px; }\n' +
+    '  .source-status summary > span { display: block; margin: 3px 0 0 18px; }\n' +
+    '  .update-times { grid-template-columns: 1fr; gap: 0; }\n' +
+    '  .update-times dd { margin-bottom: 8px; }\n' +
+    '  .site-footer { display: block; padding-block: 22px; }\n' +
+    '  .site-footer p + p { margin-top: 5px; }\n' +
+    '  .site-footer span { display: block; margin-left: 0; }\n' +
+    '}\n' +
+    '@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }\n'
+
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:650:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '@media (max-width: 760px) {\n  .page-width { width: calc(100% - 32px); }\n  .brand a { font-size: 20px; }\n  .brand span { font-size: 9px; letter-spacing: .12em; }\n  .masthead-note { display: none; }\n  .intro { display: block; }\n  .intro-note { margin-top: 4px; max-width: none; font-size: 14px; }\n  h1 { font-size: 22px; }\n  .directory-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }\n  .filter-panel { padding: 0; border-right: 0; border-bottom: 1px solid var(--line); }\n  #filter-disclosure > .filter-toggle { display: list-item; min-height: 44px; padding-block: 10px; font-weight: 700; cursor: pointer; }\n  .filter-toggle span { font-size: 14px; font-weight: 400; color: var(--muted); }\n  #filter-disclosure[open] { padding-bottom: 10px; }\n  #filter-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }\n  #filter-fields > .field:first-of-type, .topic-fields, .region-fields, .field-pair { grid-column: 1 / -1; }\n  .advanced-filters { grid-column: 1 / -1; }\n  .topic-option span { padding-inline: 4px; }\n  .date-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }\n  .date-fields .help { grid-column: 1 / -1; }\n  .reading-reminder { margin-top: 16px; }\n  .directory-toolbar { gap: 12px; }\n  .directory-toolbar h2 { font-size: 20px; }\n  .sort-field { width: 155px; }\n  .sort-field select { padding-inline: 7px; }\n  .event-row { grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding-block: 10px; }\n  .event-actions { gap: 0 12px; }\n  .source-status summary > span { display: block; margin: 3px 0 0 18px; }\n  .update-times { grid-template-columns: 1fr; gap: 0; }\n  .update-times dd { margin-bottom: 8px; }\n  .site-footer { display: block; padding-block: 22px; }\n  .site-footer p + p { margin-top: 5px; }\n  .site-footer span { display: block; margin-left: 0; }\n}\n@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }\n',
+    expected: /\.directory-toolbar \.region-fields\s*\{[^}]*flex-basis:\s*100%/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\frontend.test.mjs:653:1
+✖ region switch shares a compact desktop toolbar and a 16px full-width mobile row (1.9231ms)
+  AssertionError [ERR_ASSERTION]: do not add a separate desktop row for the switch
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:656:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '<div class="directory-toolbar"><div><h2 id="directory-title">展覽目錄</h2><p id="result-count" class="result-count" role="status" aria-live="polite" aria-atomic="true">正在讀取官方來源資料…</p></div><div class="sort-field"><label for="sort">排序方式</label><select id="sort" name="sort" form="filters" disabled><option value="date-asc">展期由近到遠</option><option value="date-desc">展期由遠到近</option><option value="title">展名順序</option><option value="verified">最近查核</option></select></div></div>\n        ',
+    expected: /<fieldset class="region-fields">/,
+    operator: 'match',
+    diff: 'simple'
+  }

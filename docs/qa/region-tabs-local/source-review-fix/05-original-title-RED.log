@@ -1,0 +1,22 @@
+COMMAND: ['python', '-B', '-m', 'unittest', 'tests.test_kaohsiung_source.KaohsiungSourceTests.test_original_title_is_official_name_not_display_classification', '-v']
+test_original_title_is_official_name_not_display_classification (tests.test_kaohsiung_source.KaohsiungSourceTests.test_original_title_is_official_name_not_display_classification) ... FAIL
+
+======================================================================
+FAIL: test_original_title_is_official_name_not_display_classification (tests.test_kaohsiung_source.KaohsiungSourceTests.test_original_title_is_official_name_not_display_classification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 54, in test_original_title_is_official_name_not_display_classification
+    self.assertEqual(source['title_original'], '{year} 高雄智慧城市展')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '{year} 高雄智慧城市展（含醫療展區）' != '{year} 高雄智慧城市展'
+- {year} 高雄智慧城市展（含醫療展區）
+?               -------
++ {year} 高雄智慧城市展
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+EXIT_CODE: 1

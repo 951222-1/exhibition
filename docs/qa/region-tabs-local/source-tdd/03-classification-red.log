@@ -1,0 +1,72 @@
+test_approved_source_is_configured_with_verified_scope_and_curl (test_kaohsiung_source.KaohsiungSourceTests.test_approved_source_is_configured_with_verified_scope_and_curl) ... ok
+test_missing_medical_area_or_direct_solution_evidence_is_rejected (test_kaohsiung_source.KaohsiungSourceTests.test_missing_medical_area_or_direct_solution_evidence_is_rejected) ...
+  test_missing_medical_area_or_direct_solution_evidence_is_rejected (test_kaohsiung_source.KaohsiungSourceTests.test_missing_medical_area_or_direct_solution_evidence_is_rejected) (missing='智慧醫療') ... FAIL
+  test_missing_medical_area_or_direct_solution_evidence_is_rejected (test_kaohsiung_source.KaohsiungSourceTests.test_missing_medical_area_or_direct_solution_evidence_is_rejected) (missing='(含數位健康)') ... FAIL
+  test_missing_medical_area_or_direct_solution_evidence_is_rejected (test_kaohsiung_source.KaohsiungSourceTests.test_missing_medical_area_or_direct_solution_evidence_is_rejected) (missing='遠距醫療') ... FAIL
+  test_missing_medical_area_or_direct_solution_evidence_is_rejected (test_kaohsiung_source.KaohsiungSourceTests.test_missing_medical_area_or_direct_solution_evidence_is_rejected) (missing='高齡長照') ... FAIL
+test_real_short_html_flows_through_refresh_with_exact_dates (test_kaohsiung_source.KaohsiungSourceTests.test_real_short_html_flows_through_refresh_with_exact_dates) ... ok
+
+======================================================================
+FAIL: test_missing_medical_area_or_direct_solution_evidence_is_rejected (test_kaohsiung_source.KaohsiungSourceTests.test_missing_medical_area_or_direct_solution_evidence_is_rejected) (missing='智慧醫療')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 71, in test_missing_medical_area_or_direct_solution_evidence_is_rejected
+    self.assert_rejected_preserving_previous(self.html().replace(original, '一般應用'))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 58, in assert_rejected_preserving_previous
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_missing_medical_area_or_direct_solution_evidence_is_rejected (test_kaohsiung_source.KaohsiungSourceTests.test_missing_medical_area_or_direct_solution_evidence_is_rejected) (missing='(含數位健康)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 71, in test_missing_medical_area_or_direct_solution_evidence_is_rejected
+    self.assert_rejected_preserving_previous(self.html().replace(original, '一般應用'))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 58, in assert_rejected_preserving_previous
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_missing_medical_area_or_direct_solution_evidence_is_rejected (test_kaohsiung_source.KaohsiungSourceTests.test_missing_medical_area_or_direct_solution_evidence_is_rejected) (missing='遠距醫療')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 71, in test_missing_medical_area_or_direct_solution_evidence_is_rejected
+    self.assert_rejected_preserving_previous(self.html().replace(original, '一般應用'))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 58, in assert_rejected_preserving_previous
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+======================================================================
+FAIL: test_missing_medical_area_or_direct_solution_evidence_is_rejected (test_kaohsiung_source.KaohsiungSourceTests.test_missing_medical_area_or_direct_solution_evidence_is_rejected) (missing='高齡長照')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 71, in test_missing_medical_area_or_direct_solution_evidence_is_rejected
+    self.assert_rejected_preserving_previous(self.html().replace(original, '一般應用'))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 58, in assert_rejected_preserving_previous
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.016s
+
+FAILED (failures=4)

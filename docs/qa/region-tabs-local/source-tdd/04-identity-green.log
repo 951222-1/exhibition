@@ -1,0 +1,9 @@
+test_approved_source_is_configured_with_verified_scope_and_curl (test_kaohsiung_source.KaohsiungSourceTests.test_approved_source_is_configured_with_verified_scope_and_curl) ... ok
+test_identity_requires_current_body_edition_not_old_head_or_navigation (test_kaohsiung_source.KaohsiungSourceTests.test_identity_requires_current_body_edition_not_old_head_or_navigation) ... ok
+test_missing_medical_area_or_direct_solution_evidence_is_rejected (test_kaohsiung_source.KaohsiungSourceTests.test_missing_medical_area_or_direct_solution_evidence_is_rejected) ... ok
+test_real_short_html_flows_through_refresh_with_exact_dates (test_kaohsiung_source.KaohsiungSourceTests.test_real_short_html_flows_through_refresh_with_exact_dates) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.014s
+
+OK

@@ -1,0 +1,9 @@
+test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) ... ok
+test_crossline_distinct_content_signal_keys_preserve_rep_decisions (test_discovery_http.DiscoveryHTTPTests.test_crossline_distinct_content_signal_keys_preserve_rep_decisions) ... ok
+test_content_signal_keys_reset_between_groups (test_discovery_http.DiscoveryHTTPTests.test_content_signal_keys_reset_between_groups) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+OK
+Executed subtests: 25

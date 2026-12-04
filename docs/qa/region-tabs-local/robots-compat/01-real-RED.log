@@ -1,0 +1,60 @@
+test_atlife (__main__.RealPolicyReplay.test_atlife) ... ERROR
+test_hats (__main__.RealPolicyReplay.test_hats) ... ERROR
+test_healthcare_expo (__main__.RealPolicyReplay.test_healthcare_expo) ... ERROR
+test_medica (__main__.RealPolicyReplay.test_medica) ... ERROR
+test_rehacare (__main__.RealPolicyReplay.test_rehacare) ... ERROR
+
+======================================================================
+ERROR: test_atlife (__main__.RealPolicyReplay.test_atlife)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ph090\AppData\Local\hermes\cache\scratch\exhibition-real-robots-compat\offline_tests.py", line 41, in test
+    validated = discovery_http.robots_rules(origin + '/robots.txt', text)
+  File "C:\aiii\展覽\scripts\discovery_http.py", line 60, in robots_rules
+    raise ValueError('robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則')
+ValueError: robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則
+
+======================================================================
+ERROR: test_hats (__main__.RealPolicyReplay.test_hats)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ph090\AppData\Local\hermes\cache\scratch\exhibition-real-robots-compat\offline_tests.py", line 41, in test
+    validated = discovery_http.robots_rules(origin + '/robots.txt', text)
+  File "C:\aiii\展覽\scripts\discovery_http.py", line 60, in robots_rules
+    raise ValueError('robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則')
+ValueError: robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則
+
+======================================================================
+ERROR: test_healthcare_expo (__main__.RealPolicyReplay.test_healthcare_expo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ph090\AppData\Local\hermes\cache\scratch\exhibition-real-robots-compat\offline_tests.py", line 41, in test
+    validated = discovery_http.robots_rules(origin + '/robots.txt', text)
+  File "C:\aiii\展覽\scripts\discovery_http.py", line 60, in robots_rules
+    raise ValueError('robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則')
+ValueError: robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則
+
+======================================================================
+ERROR: test_medica (__main__.RealPolicyReplay.test_medica)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ph090\AppData\Local\hermes\cache\scratch\exhibition-real-robots-compat\offline_tests.py", line 41, in test
+    validated = discovery_http.robots_rules(origin + '/robots.txt', text)
+  File "C:\aiii\展覽\scripts\discovery_http.py", line 60, in robots_rules
+    raise ValueError('robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則')
+ValueError: robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則
+
+======================================================================
+ERROR: test_rehacare (__main__.RealPolicyReplay.test_rehacare)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ph090\AppData\Local\hermes\cache\scratch\exhibition-real-robots-compat\offline_tests.py", line 41, in test
+    validated = discovery_http.robots_rules(origin + '/robots.txt', text)
+  File "C:\aiii\展覽\scripts\discovery_http.py", line 60, in robots_rules
+    raise ValueError('robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則')
+ValueError: robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.012s
+
+FAILED (errors=5)

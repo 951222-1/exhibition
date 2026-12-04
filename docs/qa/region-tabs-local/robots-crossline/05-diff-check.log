@@ -1,0 +1,12 @@
+[
+  {
+    "command": "git diff --check",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": "git diff --cached --check",
+    "exit_code": 0,
+    "output": ""
+  }
+]

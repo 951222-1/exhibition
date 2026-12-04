@@ -1,0 +1,58 @@
+11-live-refresh.log exit=0
+{
+
+  "source_count": 1,
+
+  "success_count": 1,
+
+  "event_count": 1,
+
+  "generated_at": "2026-12-04T15:38:07Z",
+
+  "errors": []
+
+}
+
+
+12-live-validate.log exit=0
+{
+
+  "source_count": 1,
+
+  "success_count": 1,
+
+  "event_count": 1,
+
+  "generated_at": "2026-12-04T15:38:07Z",
+
+  "errors": []
+
+}
+
+
+13-live-health.log exit=0
+{
+
+  "source_count": 1,
+
+  "success_count": 1,
+
+  "event_count": 1,
+
+  "generated_at": "2026-12-04T15:38:07Z",
+
+  "errors": []
+
+}
+
+
+production-events-unchanged-sha256=ed363cdd8d8f6d0e302dddb0bd19cd933ce571ee04f90c87679fd3204a4f2138
+{
+  "id": "kaohsiung-smartcity-2027",
+  "title": "\u9ad8\u96c4\u667a\u6167\u57ce\u5e02\u5c55 2027\uff08\u542b\u91ab\u7642\u5c55\u5340\uff09",
+  "start_date": "2027-03-18",
+  "end_date": "2027-03-20",
+  "city": "\u9ad8\u96c4",
+  "venue": "\u9ad8\u96c4\u5c55\u89bd\u9928",
+  "date_evidence": "\u5c55\u51fa\u65e5\u671f\uff1a2027\u5e743\u670818\u65e5(\u56db) \u81f33\u670820\u65e5(\u516d)\uff0c\u51713\u5929"
+}

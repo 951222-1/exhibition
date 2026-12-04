@@ -17,14 +17,13 @@ from http.client import HTTPException
 from urllib.error import HTTPError
 from urllib.parse import urlsplit, urlunsplit
 from urllib.request import Request, urlopen
-from urllib.robotparser import RobotFileParser
 
 if __package__:
     from .discovery import run_discovery
-    from .discovery_http import DiscoveryHTTP
+    from .discovery_http import DiscoveryHTTP, robots_rules
 else:
     from discovery import run_discovery
-    from discovery_http import DiscoveryHTTP
+    from discovery_http import DiscoveryHTTP, robots_rules
 
 
 BOT = "CareExhibitionDirectory"
@@ -50,7 +49,7 @@ def request_text(url):
 
 def curl_text(url):
     """相容舊憑證的標準 curl 用戶端，維持預設 CA／主機名驗證，絕不使用 -k。"""
-    args = ["curl", "--silent", "--show-error", "--fail", "--location", "--max-redirs", "5",
+    args = ["curl", "--disable", "--noproxy", "*", "--silent", "--show-error", "--fail", "--location", "--max-redirs", "5",
             "--proto", "=https", "--proto-redir", "=https", "--max-time", "30", "--connect-timeout", "10",
             "--max-filesize", str(MAX_RESPONSE_BYTES), "--user-agent", USER_AGENT,
             "--write-out", "\n%{http_code}", url]
@@ -83,17 +82,14 @@ class OfficialFetcher:
         origin = urlunsplit((parts.scheme, parts.netloc, "", "", ""))
         if origin not in self.robots:
             robots_url = origin + "/robots.txt"
-            parser = RobotFileParser(robots_url)
             try:
                 content = transport(robots_url)
             except HTTPError as error:
+                error.close()
                 if error.code not in {404, 410}:
                     raise ValueError(f"無法查核 robots.txt（HTTP {error.code}），本次不擷取") from error
                 content = ""
-            if re.search(r"<!doctype\b|<html\b|<body\b", content, re.I):
-                raise ValueError("robots.txt 回傳 HTML 錯誤頁，無法確認擷取規則")
-            parser.parse(content.splitlines())
-            self.robots[origin] = parser
+            self.robots[origin] = robots_rules(robots_url, content)
         if not self.robots[origin].can_fetch(BOT, url):
             raise ValueError("官方 robots.txt 不允許擷取此頁面")
         return transport(url)
@@ -101,17 +97,18 @@ class OfficialFetcher:
 
 class VisibleText(HTMLParser):
     """讀取可見文字；不把追蹤程式或舊 JSON-LD 的日期混入展期。"""
-    def __init__(self):
+    def __init__(self, ignore_head=False):
         super().__init__(convert_charrefs=True)
         self.parts = []
         self.hidden = 0
+        self.hidden_tags = {"script", "style", "noscript"} | ({"head"} if ignore_head else set())
 
     def handle_starttag(self, tag, attrs):
-        if tag in {"script", "style", "noscript"}:
+        if tag in self.hidden_tags:
             self.hidden += 1
 
     def handle_endtag(self, tag):
-        if tag in {"script", "style", "noscript"}:
+        if tag in self.hidden_tags:
             self.hidden = max(0, self.hidden - 1)
 
     def handle_data(self, data):
@@ -119,18 +116,203 @@ class VisibleText(HTMLParser):
             self.parts.append(data)
 
 
-def visible_text(html):
-    parser = VisibleText()
+def visible_text(html, ignore_head=False):
+    parser = VisibleText(ignore_head=ignore_head)
     parser.feed(html)
     return re.sub(r"\s+", " ", " ".join(parser.parts)).strip()
 
 
+class _HTMLNode:
+    """Small source-specific tree: retain cell boundaries lost by visible_text."""
+    def __init__(self, tag, attrs=()):
+        self.tag, self.attrs, self.children = tag, dict(attrs), []
+
+    def nodes(self):
+        if self.tag in {'head', 'script', 'style', 'noscript', 'nav'}:
+            return
+        yield self
+        for child in self.children:
+            if isinstance(child, _HTMLNode):
+                yield from child.nodes()
+
+    def text(self):
+        if self.tag in {'head', 'script', 'style', 'noscript', 'nav'}:
+            return ''
+        return re.sub(r'\s+', ' ', ' '.join(
+            child.text() if isinstance(child, _HTMLNode) else child
+            for child in self.children)).strip()
+
+    def has_class(self, name):
+        return name in self.attrs.get('class', '').split()
+
+
+class _OfficialHTML(HTMLParser):
+    def __init__(self, html):
+        super().__init__(convert_charrefs=True)
+        self.root = _HTMLNode('document')
+        self.stack = [self.root]
+        self.feed(html)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        node = _HTMLNode(tag, attrs)
+        self.stack[-1].children.append(node)
+        if tag not in {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}:
+            self.stack.append(node)
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, 0, -1):
+            if self.stack[i].tag == tag:
+                del self.stack[i:]
+                break
+
+    def handle_data(self, data):
+        self.stack[-1].children.append(data)
+
+
+def _only_children(node, tags):
+    children = []
+    for child in node.children:
+        if isinstance(child, str):
+            if child.strip():
+                raise ValueError('高雄官方表格出現未查核文字；保留上次資料')
+        elif child.tag not in tags:
+            raise ValueError('高雄官方表格結構改版；保留上次資料')
+        else:
+            children.append(child)
+    return children
+
+
+def _table_rows(table):
+    rows = []
+    for child in _only_children(table, {'tr', 'tbody'}):
+        rows.extend(_only_children(child, {'tr'}) if child.tag == 'tbody' else [child])
+    return rows
+
+
+def kaohsiung_document(html):
+    """Bind current heading, basic table and data table to ordered body siblings.
+
+    No navigation/head identity can supply missing/renamed current-body fields.
+    Unknown intervening text or competing headings requires manual source review.
+    """
+    root = _OfficialHTML(html).root
+    bodies = [node for node in root.nodes() if node.tag == 'div' and node.has_class('main_content_big')]
+    if len(bodies) != 1:
+        raise ValueError('無法唯一確認高雄參展辦法正文容器')
+    body = bodies[0]
+    parts = []
+    for child in body.children:
+        if isinstance(child, str):
+            text = re.sub(r'\s+', ' ', child).strip()
+            if text:
+                parts.append(text)
+        elif child.tag != 'br':
+            parts.append(child)
+    headings = [i for i, part in enumerate(parts) if isinstance(part, _HTMLNode) and part.tag == 'div'
+                and re.fullmatch(r'20\d{2}\s+高雄智慧城市展\s+參展辦法', part.text())]
+    if len(headings) != 1 or len(re.findall(r'智慧城市展\s+參展辦法', root.text())) != 1:
+        raise ValueError('高雄參展辦法正文身分不唯一或含競爭展覽')
+    prefix = parts[:headings[0]]
+    if prefix:
+        # Only the captured download/registration controls may precede identity.
+        if len(prefix) != 1 or not isinstance(prefix[0], _HTMLNode) or prefix[0].tag != 'div':
+            raise ValueError('高雄正文標題前出現未查核公告')
+        controls = _only_children(prefix[0], {'div'})
+        if ([control.text() for control in controls] != ['下載參展辦法', '參展報名']
+                or any(not control.has_class('css_btn_m') for control in controls)):
+            raise ValueError('高雄正文標題前不是已查核的報名控制項')
+    section = parts[headings[0] + 1:headings[0] + 7]
+    if len(section) != 6 or section[::2] != ['一、 展覽基本資料', '二、 展覽資料', '三、 報名方式']:
+        raise ValueError('高雄正文標題與基本／展覽／報名區塊未完整相連')
+    if any(not isinstance(part, _HTMLNode) or part.tag != 'div' or not part.has_class('main_content_min')
+           for part in section[1::2]):
+        raise ValueError('高雄正文基本／展覽／報名容器改版')
+    tables = []
+    for container in (section[1], section[3]):
+        children = _only_children(container, {'table'})
+        if len(children) != 1 or not children[0].has_class('table_list'):
+            raise ValueError('高雄正文資料未綁定官方表格')
+        tables.append(children[0])
+    basic_rows = _table_rows(tables[0])
+    if len(basic_rows) != 2:
+        raise ValueError('高雄展覽基本資料欄位不完整或含未知欄位')
+    audited_basic = ('展覽主題：「數位．綠色雙軸轉型 Digital and Green Transformation」',
+                     '主辦單位：高雄市政府、台灣智慧城市產業聯盟、台北市電腦公會')
+    for row, label, expected in zip(basic_rows, ('(一)、', '(二)、'), audited_basic):
+        cells = _only_children(row, {'td'})
+        if (len(cells) != 2 or cells[0].text() != label
+                or re.sub(r'\s+', '', cells[1].text()).replace(':', '：') != re.sub(r'\s+', '', expected)):
+            raise ValueError('高雄展覽基本資料不是已查核的完整主題／主辦單位')
+    # Medical vocabulary outside the audited positive fields is unreviewed,
+    # whether affirmative, qualified or contradictory. Do not infer negation.
+    remainder = ' '.join(part.text() if isinstance(part, _HTMLNode) else part
+                         for part in parts if part is not section[3])
+    if re.search(r'醫療|醫院|數位健康|電子病歷|穿戴監測|健康照護|長照|AI診斷', re.sub(r'\s+', '', remainder), re.I):
+        raise ValueError('高雄正文在已查核分類欄外提及醫療項目，須人工查核')
+    return root.text(), tables[1]
+
+
+def kaohsiung_classification(table):
+    """Accept only audited positive cells/list items, never prose keyword hits.
+
+    New vocabulary or qualifications require manual review, not a negation list.
+    These sets are the complete positive vocabulary in the captured official table.
+    """
+    rows = _table_rows(table)
+    if len(rows) != 4:
+        raise ValueError('高雄官方展覽表格須完整包含四欄')
+    fields = []
+    for row, label in zip(rows, ('(一)、', '(二)、', '(三)、', '(四)、')):
+        cells = _only_children(row, {'td'})
+        if len(cells) != 2 or cells[0].text() != label:
+            raise ValueError('高雄官方展覽表格欄序改版')
+        fields.append(cells[1])
+    areas, solutions = fields[2:]
+    for field, title, tag in ((areas, '參展區域：', 'table'), (solutions, '參展解決方案', 'div')):
+        heading = ''.join(child for child in field.children if isinstance(child, str)).strip()
+        nested = [child for child in field.children if isinstance(child, _HTMLNode) and child.tag != 'br']
+        if heading != title or len(nested) != 1 or nested[0].tag != tag:
+            raise ValueError('高雄分類欄位標題／正面清單結構改版；保留上次資料')
+    area_table = next(child for child in areas.children if isinstance(child, _HTMLNode) and child.tag == 'table')
+    if not area_table.has_class('table_vendor'):
+        raise ValueError('高雄參展區域缺少官方分類表格')
+    area_names = []
+    for row in _table_rows(area_table):
+        for cell in _only_children(row, {'td'}):
+            if any(isinstance(child, _HTMLNode) and child.tag != 'br' for child in cell.children):
+                raise ValueError('高雄展區分類不是直接正面項目')
+            area_names.append(re.sub(r'\s+', '', cell.text()).replace('（', '(').replace('）', ')'))
+    allowed_areas = {'物聯網應用', '淨零永續', '智慧醫療(含數位健康)', '智慧治理', '新創應用'}
+    if (not area_names or len(area_names) != len(set(area_names))
+            or not set(area_names) <= allowed_areas or '智慧醫療(含數位健康)' not in area_names):
+        raise ValueError('本屆參展區域不是已查核的正面分類清單')
+    listing = next(child for child in solutions.children if isinstance(child, _HTMLNode) and child.tag == 'div')
+    if any(isinstance(child, _HTMLNode) and child.tag != 'br' for child in listing.children):
+        raise ValueError('高雄參展解決方案清單結構改版')
+    allowed_solutions = set(('物聯網、人工智慧、雲端服務、產業園區、智慧化管理、智慧保安、智慧監控、智慧商業、智慧支付、智慧零售、'
+        '智慧家庭、智慧教育、智慧建築、邊緣運算、碳管理、碳中和、碳捕捉與封存、減碳技術、水資源處理、循環經濟、資源永續、能源管理、儲能微電網、'
+        '節能技術、綠色能源、綠電憑證、碳權交易、綠電交易、綠色金融、ESG永續治理、供應鏈減碳、'
+        '智慧政府、智慧警政、智慧稅務、智慧政務、智慧防災、智慧水務、智慧節水、智慧路燈、智慧電表、資訊安全、'
+        '智慧交通、智慧航運、智慧港務、智慧物流、低碳運輸、電動運具、輔助駕駛、智慧停車、充電管理、智慧製造、'
+        '智慧工廠、智慧農業、智慧灌溉、環境監控、智慧漁業、智慧養殖、漁電共生、城市數位孿生、5G應用治理、'
+        '智慧醫院、數位醫療、遠距醫療、電子病歷、醫療雲端、穿戴監測、健康照護、高齡長照、AI診斷、醫療影像辨識、'
+        '創新學研、綠色新創、企業育成、投資媒合、其它').split('、'))
+    items = re.split(r'[、\s]+', listing.text())
+    if (not set(items) <= allowed_solutions or len(items) != len(set(items))
+            or not {'遠距醫療', '高齡長照'} <= set(items)):
+        raise ValueError('本屆參展解決方案不是已查核的正面項目清單')
+
+
 def parse_event(source, html, checked_at):
-    text = visible_text(html)
+    text = visible_text(html, ignore_head=source.get("date_parser") == "kaohsiung_exhibition")
     if not re.search(source["identity_pattern"], text, re.I):
         raise ValueError("頁面缺少展覽識別文字，可能改版或被導向其他頁面")
     matches = {}
-    if source.get("date_parser") == "daily_calendar":
+    if source.get("date_parser") == "kaohsiung_exhibition":
+        dates, evidence, text = kaohsiung_exhibition(html)
+        matches[dates] = evidence
+    elif source.get("date_parser") == "daily_calendar":
         scopes = list(re.finditer(source["date_scope"], text, re.I))
         if len(scopes) != 1:
             raise ValueError("無法唯一確認官方展覽時間區塊；不推測日期")
@@ -295,6 +477,48 @@ def dates_from_groups(groups):
     if end < start or (end - start).days > 31:
         raise ValueError("展期倒置或超過31天，需重新查核來源")
     return start.isoformat(), end.isoformat()
+
+
+def kaohsiung_exhibition(html):
+    """先綁定正文／正面分類，再完整消耗四欄；不拼接零散日期。"""
+    text, table = kaohsiung_document(html)
+    kaohsiung_classification(table)
+    for field in ('展出日期', '展出地點'):
+        if len(re.findall(field + r"[：:]", text)) != 1:
+            raise ValueError("高雄官方展出日期／地點欄位重複或殘缺；不選擇部分資料")
+    identities = list(re.finditer(r"(?P<year>20\d{2})\s+高雄智慧城市展\s+參展辦法\s+一、\s*展覽基本資料", text))
+    if len(identities) != 1 or len(re.findall(r"一、\s*展覽基本資料", text)) != 1:
+        raise ValueError("無法唯一確認高雄本屆參展辦法正文身分")
+    starts = list(re.finditer(r"二、\s*展覽資料", text))
+    ends = list(re.finditer(r"三、\s*報名方式", text))
+    if len(starts) != 1 or len(ends) != 1 or starts[0].end() >= ends[0].start():
+        raise ValueError("無法唯一確認高雄官方展覽資料區塊；保留上次資料")
+    section = text[starts[0].end():ends[0].start()].strip()
+    labels = list(re.finditer(r"\([一二三四五六七八九十]+\)、\s*", section))
+    if [label.group(0).strip() for label in labels] != ['(一)、', '(二)、', '(三)、', '(四)、'] or section[:labels[0].start()].strip():
+        raise ValueError("高雄官方展覽資料欄位不完整或重複；保留上次資料")
+    values = [section[label.end():labels[i + 1].start() if i + 1 < len(labels) else len(section)].strip()
+              for i, label in enumerate(labels)]
+    prefixes = [r"展出日期[：:]", r"展出地點[：:]", r"參展區域[：:]", r"參展解決方案"]
+    for i, prefix in enumerate(prefixes):
+        match = re.match(prefix + r"\s*", values[i])
+        if not match:
+            raise ValueError("高雄官方展覽資料欄位改版；保留上次資料")
+        values[i] = values[i][match.end():].strip()
+    weekday = r"[（(][一二三四五六日天][）)]"
+    match = re.fullmatch(
+        r"(?P<sy>20\d{2})年(?P<sm>\d{1,2})月(?P<sd>\d{1,2})日" + weekday
+        + r"\s*至\s*(?:(?P<ey>20\d{2})年)?(?P<em>\d{1,2})月(?P<ed>\d{1,2})日" + weekday
+        + r"[，,]\s*共(?P<days>\d{1,2})天", values[0])
+    if not match:
+        raise ValueError("高雄官方展出日期不完整或含額外日期／文字；不推測日期")
+    if identities[0].end() > starts[0].start() or identities[0].group('year') != match.group('sy'):
+        raise ValueError("高雄參展辦法正文屆次與展期不符或區塊順序改變")
+
+    dates = dates_from_groups(match.groupdict())
+    if (date.fromisoformat(dates[1]) - date.fromisoformat(dates[0])).days + 1 != int(match.group('days')):
+        raise ValueError("高雄展期與官方明列天數互相矛盾；保留上次資料")
+    return dates, '展出日期：' + values[0], values[1]
 
 
 def daily_calendar_dates(window):

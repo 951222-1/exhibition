@@ -1,0 +1,32 @@
+✖ directory starts with the only native region group outside the collapsible sidebar and associated with filters (4.6383ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 94.2355
+
+✖ failing tests:
+
+test at tests\frontend.test.mjs:5:1
+✖ directory starts with the only native region group outside the collapsible sidebar and associated with filters (4.6383ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /<label class="region-option"><input name="region-choice" type="radio" value="taiwan"[^>]*><span>臺灣展覽<\/span><\/label>/. Input:
+
+  '<legend>展覽地區</legend>\n' +
+    '              <label class="region-option"><input name="region-choice" type="radio" value="" checked><span>全部</span></label>\n' +
+    '              <label class="region-option"><input name="region-choice" type="radio" value="taiwan"><span>臺灣</span></label>\n' +
+    '              <label class="region-option"><input name="region-choice" type="radio" value="overseas"><span>海外</span></label>\n' +
+    '            '
+
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:12:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<legend>展覽地區</legend>\n              <label class="region-option"><input name="region-choice" type="radio" value="" checked><span>全部</span></label>\n              <label class="region-option"><input name="region-choice" type="radio" value="taiwan"><span>臺灣</span></label>\n              <label class="region-option"><input name="region-choice" type="radio" value="overseas"><span>海外</span></label>\n            ',
+    expected: /<label class="region-option"><input name="region-choice" type="radio" value="taiwan"[^>]*><span>臺灣展覽<\/span><\/label>/,
+    operator: 'match',
+    diff: 'simple'
+  }

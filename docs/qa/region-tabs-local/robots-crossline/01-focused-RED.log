@@ -1,0 +1,167 @@
+test_crossline_distinct_content_signal_keys_preserve_rep_decisions (test_discovery_http.DiscoveryHTTPTests.test_crossline_distinct_content_signal_keys_preserve_rep_decisions) ... ok
+test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) ...
+  test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='search=yes', second='search=yes', separator='\n') ... FAIL
+  test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='search=yes', second='search=yes', separator='\n# comment is not a group boundary\n') ... FAIL
+  test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='search=yes', second='search=yes', separator='\n \t# whitespace comment\n') ... FAIL
+  test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='search=yes', second='search=yes', separator='\nAllow: /\n') ... FAIL
+  test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='search=yes,ai-input=no', second='ai-input=yes', separator='\n') ... FAIL
+  test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='search=yes,ai-input=no', second='ai-input=yes', separator='\n# comment is not a group boundary\n') ... FAIL
+  test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='search=yes,ai-input=no', second='ai-input=yes', separator='\n \t# whitespace comment\n') ... FAIL
+  test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='search=yes,ai-input=no', second='ai-input=yes', separator='\nAllow: /\n') ... FAIL
+  test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='ai-train=yes', second='ai-train=no', separator='\n') ... FAIL
+  test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='ai-train=yes', second='ai-train=no', separator='\n# comment is not a group boundary\n') ... FAIL
+  test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='ai-train=yes', second='ai-train=no', separator='\n \t# whitespace comment\n') ... FAIL
+  test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='ai-train=yes', second='ai-train=no', separator='\nAllow: /\n') ... FAIL
+  test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='use=reference', second='use=reference', separator='\n') ... FAIL
+  test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='use=reference', second='use=reference', separator='\n# comment is not a group boundary\n') ... FAIL
+  test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='use=reference', second='use=reference', separator='\n \t# whitespace comment\n') ... FAIL
+  test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='use=reference', second='use=reference', separator='\nAllow: /\n') ... FAIL
+
+======================================================================
+FAIL: test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='search=yes', second='search=yes', separator='\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 238, in test_crossline_duplicate_content_signals_never_request_detail
+    with self.assertRaisesRegex(ValueError, 'robots'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='search=yes', second='search=yes', separator='\n# comment is not a group boundary\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 238, in test_crossline_duplicate_content_signals_never_request_detail
+    with self.assertRaisesRegex(ValueError, 'robots'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='search=yes', second='search=yes', separator='\n \t# whitespace comment\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 238, in test_crossline_duplicate_content_signals_never_request_detail
+    with self.assertRaisesRegex(ValueError, 'robots'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='search=yes', second='search=yes', separator='\nAllow: /\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 238, in test_crossline_duplicate_content_signals_never_request_detail
+    with self.assertRaisesRegex(ValueError, 'robots'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='search=yes,ai-input=no', second='ai-input=yes', separator='\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 238, in test_crossline_duplicate_content_signals_never_request_detail
+    with self.assertRaisesRegex(ValueError, 'robots'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='search=yes,ai-input=no', second='ai-input=yes', separator='\n# comment is not a group boundary\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 238, in test_crossline_duplicate_content_signals_never_request_detail
+    with self.assertRaisesRegex(ValueError, 'robots'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='search=yes,ai-input=no', second='ai-input=yes', separator='\n \t# whitespace comment\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 238, in test_crossline_duplicate_content_signals_never_request_detail
+    with self.assertRaisesRegex(ValueError, 'robots'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='search=yes,ai-input=no', second='ai-input=yes', separator='\nAllow: /\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 238, in test_crossline_duplicate_content_signals_never_request_detail
+    with self.assertRaisesRegex(ValueError, 'robots'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='ai-train=yes', second='ai-train=no', separator='\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 238, in test_crossline_duplicate_content_signals_never_request_detail
+    with self.assertRaisesRegex(ValueError, 'robots'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='ai-train=yes', second='ai-train=no', separator='\n# comment is not a group boundary\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 238, in test_crossline_duplicate_content_signals_never_request_detail
+    with self.assertRaisesRegex(ValueError, 'robots'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='ai-train=yes', second='ai-train=no', separator='\n \t# whitespace comment\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 238, in test_crossline_duplicate_content_signals_never_request_detail
+    with self.assertRaisesRegex(ValueError, 'robots'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='ai-train=yes', second='ai-train=no', separator='\nAllow: /\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 238, in test_crossline_duplicate_content_signals_never_request_detail
+    with self.assertRaisesRegex(ValueError, 'robots'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='use=reference', second='use=reference', separator='\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 238, in test_crossline_duplicate_content_signals_never_request_detail
+    with self.assertRaisesRegex(ValueError, 'robots'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='use=reference', second='use=reference', separator='\n# comment is not a group boundary\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 238, in test_crossline_duplicate_content_signals_never_request_detail
+    with self.assertRaisesRegex(ValueError, 'robots'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='use=reference', second='use=reference', separator='\n \t# whitespace comment\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 238, in test_crossline_duplicate_content_signals_never_request_detail
+    with self.assertRaisesRegex(ValueError, 'robots'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_crossline_duplicate_content_signals_never_request_detail (test_discovery_http.DiscoveryHTTPTests.test_crossline_duplicate_content_signals_never_request_detail) (first='use=reference', second='use=reference', separator='\nAllow: /\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 238, in test_crossline_duplicate_content_signals_never_request_detail
+    with self.assertRaisesRegex(ValueError, 'robots'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.011s
+
+FAILED (failures=16)

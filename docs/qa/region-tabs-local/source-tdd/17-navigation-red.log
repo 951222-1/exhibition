@@ -1,0 +1,37 @@
+test_approved_source_is_configured_with_verified_scope_and_curl (test_kaohsiung_source.KaohsiungSourceTests.test_approved_source_is_configured_with_verified_scope_and_curl) ... ok
+test_classification_cannot_be_borrowed_from_footer_or_hidden_metadata (test_kaohsiung_source.KaohsiungSourceTests.test_classification_cannot_be_borrowed_from_footer_or_hidden_metadata) ... ok
+test_cli_uses_real_curl_boundary_404_robots_and_atomic_schema_write (test_kaohsiung_source.KaohsiungSourceTests.test_cli_uses_real_curl_boundary_404_robots_and_atomic_schema_write) ... ok
+test_competing_exhibition_date_or_venue_blocks_fail_closed (test_kaohsiung_source.KaohsiungSourceTests.test_competing_exhibition_date_or_venue_blocks_fail_closed) ... ok
+test_cross_month_and_explicit_cross_year_ranges_keep_both_endpoints (test_kaohsiung_source.KaohsiungSourceTests.test_cross_month_and_explicit_cross_year_ranges_keep_both_endpoints) ... ok
+test_curl_disables_local_config_and_proxy_without_weakening_tls (test_kaohsiung_source.KaohsiungSourceTests.test_curl_disables_local_config_and_proxy_without_weakening_tls) ... ok
+test_declared_duration_must_match_the_complete_inclusive_range (test_kaohsiung_source.KaohsiungSourceTests.test_declared_duration_must_match_the_complete_inclusive_range) ... ok
+test_every_character_of_the_date_window_must_be_consumed (test_kaohsiung_source.KaohsiungSourceTests.test_every_character_of_the_date_window_must_be_consumed) ... ok
+test_identity_requires_current_body_edition_not_old_head_or_navigation (test_kaohsiung_source.KaohsiungSourceTests.test_identity_requires_current_body_edition_not_old_head_or_navigation) ... ok
+test_missing_medical_area_or_direct_solution_evidence_is_rejected (test_kaohsiung_source.KaohsiungSourceTests.test_missing_medical_area_or_direct_solution_evidence_is_rejected) ... ok
+test_missing_or_duplicate_section_and_fields_are_rejected (test_kaohsiung_source.KaohsiungSourceTests.test_missing_or_duplicate_section_and_fields_are_rejected) ... ok
+test_old_navigation_identity_cannot_mask_a_different_current_body (test_kaohsiung_source.KaohsiungSourceTests.test_old_navigation_identity_cannot_mask_a_different_current_body) ... FAIL
+test_only_the_exhibition_venue_field_can_prove_the_location (test_kaohsiung_source.KaohsiungSourceTests.test_only_the_exhibition_venue_field_can_prove_the_location) ... ok
+test_real_short_html_flows_through_refresh_with_exact_dates (test_kaohsiung_source.KaohsiungSourceTests.test_real_short_html_flows_through_refresh_with_exact_dates) ... ok
+test_registration_deadline_briefing_and_old_metadata_dates_are_ignored (test_kaohsiung_source.KaohsiungSourceTests.test_registration_deadline_briefing_and_old_metadata_dates_are_ignored) ... ok
+test_robots_http_error_response_is_closed_before_policy_decision (test_kaohsiung_source.KaohsiungSourceTests.test_robots_http_error_response_is_closed_before_policy_decision) ... ok
+test_unknown_numbered_fields_cannot_hide_new_unreviewed_exhibition_data (test_kaohsiung_source.KaohsiungSourceTests.test_unknown_numbered_fields_cannot_hide_new_unreviewed_exhibition_data) ... ok
+
+======================================================================
+FAIL: test_old_navigation_identity_cannot_mask_a_different_current_body (test_kaohsiung_source.KaohsiungSourceTests.test_old_navigation_identity_cannot_mask_a_different_current_body)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 250, in test_old_navigation_identity_cannot_mask_a_different_current_body
+    self.assert_rejected_preserving_previous(navigation + current_body)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 58, in assert_rejected_preserving_previous
+    self.assertEqual(payload['sources'][0]['status'], 'error')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'error'
+- ok
++ error
+
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.102s
+
+FAILED (failures=1)

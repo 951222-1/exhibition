@@ -1,0 +1,42 @@
+{
+  "modified_repository_files": [
+    "scripts\\discovery_http.py",
+    "tests\\test_discovery_http.py"
+  ],
+  "concurrent_repository_changes_not_written_by_this_task": [
+    "docs\\qa\\region-tabs-local\\review-round-3.json"
+  ],
+  "repository_files_created_by_this_task": [],
+  "index_sha256_unchanged": true,
+  "python_tests": 125,
+  "npm_tests": 40,
+  "new_python_test_methods": 6,
+  "full_policy_replay_tests": 5,
+  "bot_path_comparisons": 662,
+  "literal_raw_replays": 4,
+  "normalized_artifact_replays": [
+    "atlife"
+  ],
+  "artifact_caveat": "ATLife supplied file has CRCRLF on all 16 newline boundaries. Original file preserved; offline replay reconstructs CRLF only. This is an explicit artifact-normalization assumption, not verified wire bytes; no production newline validation was relaxed.",
+  "red_evidence": [
+    "01-real-RED.log",
+    "02-focused-RED.log",
+    "05-MJ12bot-RED.log",
+    "06-reconstructed-baseline-RED.log"
+  ],
+  "green_evidence": [
+    "07-real-final-GREEN.log",
+    "10-python-all-GREEN.log",
+    "09-npm-all-GREEN.log"
+  ],
+  "setup_issue": "08-python-all-SETUP-FAILED.log records a harness ImportError from unnecessary top_level_dir on namespace tests; corrected to project unittest discovery shape and rerun successfully in 10-python-all-GREEN.log.",
+  "safety": [
+    "Unknown REP fields, colon-shaped Error/Status, non-REP text and HTML remain rejected.",
+    "Known Content-Signal metadata requires valid User-agent context and an Allow/Disallow record in that same group.",
+    "Only search=yes, ai-train/ai-input=yes|no and use=reference are accepted; unknown/duplicate/malformed signals are rejected.",
+    "search=no and use=immediate fail closed even with Allow:/; incompatible metadata in other groups is conservatively rejected.",
+    "Raw lines and every User-agent group still go unchanged to RobotFileParser; Content-Signal never overrides Disallow.",
+    "Only exact reviewed Screaming Frog SEO Spider and MJ12bot extend prior product-token validation.",
+    "Python DNS/socket connect and npm network entrypoints blocked in offline harnesses. No live discover, commit, push or stage run."
+  ]
+}

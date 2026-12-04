@@ -1,0 +1,9 @@
+COMMAND: ['python', '-B', '-m', 'unittest', 'tests.test_kaohsiung_source.KaohsiungSourceTests.test_original_title_is_official_name_not_display_classification', '-v']
+test_original_title_is_official_name_not_display_classification (tests.test_kaohsiung_source.KaohsiungSourceTests.test_original_title_is_official_name_not_display_classification) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+OK
+
+EXIT_CODE: 0

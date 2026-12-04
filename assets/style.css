@@ -61,12 +61,13 @@ h1 { font-size: 24px; letter-spacing: .025em; font-weight: 700; }
 .topic-option input:checked + span { background: var(--green); color: #fffef9; border-color: var(--green); font-weight: 700; }
 .topic-option input:focus-visible + span { outline: 3px solid #9b5b18; outline-offset: 3px; }
 .topic-option:hover span { border-color: var(--green); }
-.region-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-bottom: 10px; }
+.region-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; flex: 1 1 300px; max-width: 420px; margin: 0; }
 .region-option { position: relative; cursor: pointer; }
 .region-option input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; border: 0; }
-.region-option span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 4px; border: 1px solid #a3ada1; border-radius: 3px; background: var(--surface); font-size: 14px; }
+.region-option span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 4px; border: 1px solid #a3ada1; border-radius: 3px; background: var(--surface); font-size: 16px; font-weight: 700; }
 .region-option input:checked + span { background: var(--green); color: #fffef9; border-color: var(--green); font-weight: 700; }
 .region-option input:focus-visible + span { outline: 3px solid #9b5b18; outline-offset: 3px; }
+.region-option input:disabled + span { cursor: wait; opacity: .65; }
 .region-option:hover span { border-color: var(--green); }
 .field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .advanced-filters { min-width: 0; border-top: 1px solid var(--line); }
@@ -79,7 +80,7 @@ h1 { font-size: 24px; letter-spacing: .025em; font-weight: 700; }
 .reading-reminder { max-width: 620px; font-size: 13px; }
 .reading-reminder p + p { margin-top: 6px; }
 .directory { min-width: 0; padding-top: 12px; }
-.directory-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 10px; }
+.directory-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 10px; }
 .directory-toolbar h2 { font-size: 22px; letter-spacing: .025em; }
 .result-count { margin-top: 2px; font-size: 14px; color: var(--muted); }
 .sort-field { width: 175px; flex-shrink: 0; }
@@ -163,13 +164,14 @@ h1 { font-size: 24px; letter-spacing: .025em; font-weight: 700; }
   .filter-toggle span { font-size: 14px; font-weight: 400; color: var(--muted); }
   #filter-disclosure[open] { padding-bottom: 10px; }
   #filter-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
-  #filter-fields > .field:first-of-type, .topic-fields, .region-fields, .field-pair { grid-column: 1 / -1; }
+  #filter-fields > .field:first-of-type, .topic-fields, .field-pair { grid-column: 1 / -1; }
   .advanced-filters { grid-column: 1 / -1; }
   .topic-option span { padding-inline: 4px; }
   .date-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
   .date-fields .help { grid-column: 1 / -1; }
   .reading-reminder { margin-top: 16px; }
   .directory-toolbar { gap: 12px; }
+  .directory-toolbar .region-fields { order: -1; flex-basis: 100%; max-width: none; }
   .directory-toolbar h2 { font-size: 20px; }
   .sort-field { width: 155px; }
   .sort-field select { padding-inline: 7px; }

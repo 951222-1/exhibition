@@ -1,0 +1,48 @@
+✔ directory starts with the only native region group outside the collapsible sidebar and associated with filters (6.4532ms)
+✔ safeURL only permits absolute HTTP and HTTPS URLs (0.2668ms)
+✔ eventStatus uses event timezone and inclusive local end dates; unknown dates stay unknown (12.4417ms)
+✔ filter validation reports invalid and reversed date ranges without erasing input (0.2208ms)
+✔ filters combine search, OR multi-topics, region, country, city, status and inclusive date overlap (9.0787ms)
+✔ facets derive country/city and every overlapping month from actual events (0.8688ms)
+✔ freshness never mistakes generated or attempt timestamps for a successful update (0.3321ms)
+✔ weekly payload stays fresh for 72 hours and becomes stale only beyond its interval plus grace (0.3051ms)
+✔ incomplete or unsafe freshness policy falls back to legacy 48 hours without mutating payloads (0.4583ms)
+✔ loadEvents fetches a relative no-store resource and rejects broken responses with Chinese messages (1.0731ms)
+✔ page is an accessible relative-path directory with all labelled controls and fallback states (2.2461ms)
+✔ region toolbar entry assets and transitive core import share the release cache token (0.9979ms)
+✔ filter markup groups advanced criteria in a closed disclosure without removing basic controls (1.3094ms)
+✔ basic filters remove redundant visible labels and keep the reading reminder in the footer (6.5681ms)
+✔ styles use editorial Explore layout, chosen Chinese fonts, touch targets and keyboard focus (0.811ms)
+✔ compact styles reduce whitespace rather than shrinking text and distinguish both primary facts (1.8413ms)
+✔ event rendering keeps source text inert, original title and local dates, and warns on stale verification (1.0652ms)
+✔ primary facts show labelled full dates and location outside every disclosure (0.5274ms)
+✔ secondary information is in a closed native disclosure while links and warnings stay visible (0.6915ms)
+✔ unknown primary facts remain explicit outside details without fabricated dates or unsafe links (1.0499ms)
+✔ event warnings use the safe legacy threshold when a caller supplies an invalid age limit (2.3493ms)
+✔ source panel reports real counts, partial/full success separately and Chinese failure notices (1.0235ms)
+✔ official catalog exploration reports verified versus pending items and warns on incomplete scans (7.4369ms)
+✔ source details explain payload cadence and grace without relabelling legacy data as weekly (3.4971ms)
+✔ directory applies weekly freshness consistently to banner, events and individual sources (3.5827ms)
+✔ record-level freshness uses each success timestamp even when the overall payload was just updated (6.5736ms)
+✔ closed advanced filters indicate only extra criteria and clear the hint after reset or facet removal (42.5943ms)
+✔ filter hints and region choices are initialized even without data and pending loads retain the API guard (1.4749ms)
+✔ native region choices and canonical programmatic changes stay synchronized through facets and reset (8.1107ms)
+✔ external radio events apply immediately with the mobile sidebar closed and canonical events still synchronize (19.8327ms)
+✔ external region radios disable during every load and failure and enable only after a successful retry (7.0202ms)
+✔ region segments keep native focus and 44px targets while topics remain a two-by-two grid (3.9605ms)
+✔ region switch shares a compact desktop toolbar and a 16px full-width mobile row (2.8909ms)
+✔ mobile filter disclosure follows breakpoint changes without resetting any filter values (3.2216ms)
+✔ optional filter disclosure tolerates missing views, matchMedia and disclosure nodes (3.7852ms)
+✔ directory transitions from loading to actual results and offers a working retry after failure (1.1144ms)
+✔ filter controls update results, preserve invalid dates, show empty results and reset every criterion (5.2131ms)
+✔ empty official dataset is distinguished from no matching results and never implies a successful update (0.4075ms)
+✔ browser module entry actually boots against document and fetch without a backend dependency (10.642ms)
+✔ malformed localized fields are rejected before the UI can leak English runtime errors (0.4317ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 326.1046

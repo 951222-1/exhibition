@@ -103,6 +103,22 @@
       "classification_note": "官方構成展有介護・福祉 EXPO、醫療 DX EXPO；不將所有 DX 視為遠距醫療。"
     },
     {
+      "id": "kaohsiung-smartcity",
+      "name": "高雄智慧城市展 {year}（含醫療展區）",
+      "title_original": "{year} 高雄智慧城市展",
+      "url": "https://smartcity.org.tw/vendor.php?k=ks",
+      "transport": "curl",
+      "identity_pattern": "20\\d{2}\\s+高雄智慧城市展\\s+參展辦法",
+      "date_parser": "kaohsiung_exhibition",
+      "date_patterns": [],
+      "venue_rules": [{"pattern": "^高雄展覽館[（(]高雄市前鎮區成功二路39號[）)]$", "venue": "高雄展覽館", "city": "高雄"}],
+      "country": "臺灣", "country_code": "TW", "timezone": "Asia/Taipei",
+      "topics": ["長照", "遠距醫療", "智慧醫療"],
+      "summary": "智慧城市綜合展（含醫療展區）；官方參展區域含智慧醫療（含數位健康），參展解決方案列有遠距醫療、高齡長照，不代表實際參展商已全部確定。",
+      "organizer": "高雄市政府、台灣智慧城市產業聯盟、台北市電腦公會",
+      "classification_note": "綜合展（含醫療展區），不是專業醫療專展；僅依本屆參展辦法明列的智慧醫療（含數位健康）、遠距醫療、高齡長照分類，不推論輔具或已確定參展商。"
+    },
+    {
       "id": "medical-japan-osaka",
       "name": "MEDICAL JAPAN 大阪醫療與照護展 {year}",
       "title_original": "メディカル ジャパン 大阪 {year}",

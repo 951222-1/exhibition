@@ -1,0 +1,17 @@
+test_approved_source_is_configured_with_verified_scope_and_curl (test_kaohsiung_source.KaohsiungSourceTests.test_approved_source_is_configured_with_verified_scope_and_curl) ... FAIL
+
+======================================================================
+FAIL: test_approved_source_is_configured_with_verified_scope_and_curl (test_kaohsiung_source.KaohsiungSourceTests.test_approved_source_is_configured_with_verified_scope_and_curl)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 28, in test_approved_source_is_configured_with_verified_scope_and_curl
+    source = self.source()
+  File "C:\aiii\展覽\tests\test_kaohsiung_source.py", line 21, in source
+    self.assertEqual(len(selected), 1, '核定高雄來源必須接到正式 sources/refresh')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : 核定高雄來源必須接到正式 sources/refresh
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

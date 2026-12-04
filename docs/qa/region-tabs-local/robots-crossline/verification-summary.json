@@ -1,0 +1,57 @@
+{
+  "outcome": "Fixed only cross-line duplicate/conflicting Content-Signal keys within one group; fail closed before detail HTTP.",
+  "changed_files": [
+    "scripts\\discovery_http.py",
+    "tests\\test_discovery_http.py"
+  ],
+  "implementation": "Group-level seen-key set; clear at existing User-agent and whitespace-only blank-line boundaries, never comments; retain existing same-line duplicate and purpose/access checks.",
+  "red": {
+    "tests": 2,
+    "failed_subtests": 16,
+    "reason": "ValueError not raised before implementation"
+  },
+  "green": {
+    "new_regression_methods": 3,
+    "new_regression_subtests": 25,
+    "focused_python_tests": 16,
+    "all_python_tests": 128,
+    "npm_tests": 40,
+    "failures": 0,
+    "skipped": 0
+  },
+  "checks": [
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "scope": {
+    "repository_files_changed_by_this_fix": [
+      "scripts\\discovery_http.py",
+      "tests\\test_discovery_http.py"
+    ],
+    "index_unchanged": true,
+    "head_unchanged": true,
+    "concurrent_untracked_file_observed_not_modified_by_this_fix": "docs\\qa\\region-tabs-local\\review-robots-compat-round-1.json",
+    "all_preexisting_out_of_scope_repository_file_hashes_unchanged": true,
+    "live_network": "Not used; full Python suite guarded against socket connect/connect_ex/create_connection/getaddrinfo.",
+    "live_discover": "Not rerun, per offline-only scope."
+  },
+  "commands": {
+    "red": "python -B -m unittest discover -s tests -p test_discovery_http.py -k crossline -v",
+    "focused_green": "python -B -m unittest discover -s tests -p test_discovery_http.py -v",
+    "all_python": "PYTHONPATH=C:/aiii/展覽;C:/aiii/展覽/scripts; unittest discovery tests/test_*.py with live socket operations blocked (actual command recorded in tool output)",
+    "frontend": "npm test",
+    "scope_and_subtest_verification": "python -B C:/Users/ph090/AppData/Local/hermes/cache/scratch/exhibition-robots-crossline-fix/verify_results.py"
+  },
+  "issues": [
+    "Expected RED: 16 duplicate/conflict subtests failed before implementation. No test setup failures or remaining blockers.",
+    "Initial scope verification detected one concurrently created untracked review JSON. Preserved it; index and all preexisting out-of-scope hashes remain unchanged. Failed check retained in 08-scope-check-FAILED.log."
+  ]
+}

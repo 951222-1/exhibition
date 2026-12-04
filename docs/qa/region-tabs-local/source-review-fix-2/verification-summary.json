@@ -1,0 +1,83 @@
+{
+  "results": {
+    "01-P1A-RED": {
+      "tests": 1,
+      "failures": 60,
+      "errors": 0,
+      "skipped": 0,
+      "blocked_actions": []
+    },
+    "02-P1A-GREEN": {
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "blocked_actions": []
+    },
+    "03-P1B-RED": {
+      "tests": 4,
+      "failures": 40,
+      "errors": 0,
+      "skipped": 0,
+      "blocked_actions": []
+    },
+    "04-P1B-GREEN": {
+      "tests": 35,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "blocked_actions": []
+    },
+    "05-full-python-GREEN": {
+      "tests": 119,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "blocked_actions": []
+    }
+  },
+  "frontend": {
+    "tests": 40,
+    "pass": 40,
+    "fail": 0,
+    "skipped": 0
+  },
+  "private_replay": {
+    "capture_sha256": "5055595fbb9db1ab909ede80832f00b37126ec2603c6fde352bd74862b589fb9",
+    "capture_bytes": 32420,
+    "positive_events": 1,
+    "rejections": 12,
+    "blocked_actions": []
+  },
+  "workspace": {
+    "changed": [
+      "scripts\\discovery_http.py",
+      "scripts\\update_events.py",
+      "tests\\test_discovery_http.py",
+      "tests\\test_kaohsiung_source.py"
+    ],
+    "added": [
+      "docs\\qa\\region-tabs-local\\review-round-2.json"
+    ],
+    "removed": []
+  },
+  "strategy": [
+    "Validate complete audited basic theme/organizers; consume prefix as empty or exact audited controls.",
+    "Treat medical vocabulary outside audited exhibition fields as unreviewed regardless of polarity; no negation blacklist.",
+    "Validate recognized REP record values/group context before RobotFileParser; conservatively reject every unknown extension.",
+    "First-publication and prior-success paths preserve events and event/source/catalog/global success times on rejected inputs."
+  ],
+  "constraints": {
+    "real_network_used": false,
+    "formal_data_modified": false,
+    "frontend_modified": false,
+    "commit_or_push": false,
+    "index_updated": false
+  },
+  "limitations": [
+    "Source theme/control/classification changes require manual re-audit; benign new medical prose is deliberately rejected too.",
+    "No general natural-language inference: medical vocabulary outside audited fields is guarded, but all payment/terms/contact prose is not hardcoded or semantically proved.",
+    "Unknown robots extensions are rejected even with valid REP groups; no attempt to infer their safety.",
+    "Concurrent untracked docs/qa/region-tabs-local/review-round-2.json appeared after baseline; this agent did not create or modify it."
+  ]
+}

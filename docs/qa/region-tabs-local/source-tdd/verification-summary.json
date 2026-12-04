@@ -1,0 +1,60 @@
+{
+  "red_green_cycles": [
+    {
+      "red": "01-config-red.log",
+      "green": "01-config-green.log"
+    },
+    {
+      "red": "02-refresh-red.log",
+      "green": "02-refresh-green.log"
+    },
+    {
+      "red": "03-classification-red.log",
+      "green": "03-classification-green.log"
+    },
+    {
+      "red": "04-identity-red.log",
+      "green": "04-identity-green.log"
+    },
+    {
+      "red": "05-duration-red.log",
+      "green": "05-duration-green.log"
+    },
+    {
+      "red": "06-conflicts-red.log",
+      "green": "06-conflicts-green.log"
+    },
+    {
+      "red": "07-curl-red.log",
+      "green": "07-curl-green.log"
+    },
+    {
+      "red": "10-robots-close-red.log",
+      "green": "10-robots-close-green.log"
+    },
+    {
+      "red": "16-extra-field-red.log",
+      "green": "16-extra-field-green.log"
+    },
+    {
+      "red": "17-navigation-red.log",
+      "green": "17-navigation-green.log"
+    }
+  ],
+  "new_test_count": 17,
+  "python_full_test_count": 105,
+  "python_full_exit": 0,
+  "git_diff_check_exit": 0,
+  "files_changed_by_subagent": [
+    "data/sources.json",
+    "scripts/update_events.py",
+    "tests/fixtures/official-windows.json",
+    "tests/fixtures/kaohsiung-smartcity.html",
+    "tests/test_official_sources.py",
+    "tests/test_kaohsiung_source.py"
+  ],
+  "live_source_status": "ok",
+  "live_event_count": 1,
+  "live_generated_at": "2026-12-04T15:38:07Z",
+  "production_events_sha256": "ed363cdd8d8f6d0e302dddb0bd19cd933ce571ee04f90c87679fd3204a4f2138"
+}

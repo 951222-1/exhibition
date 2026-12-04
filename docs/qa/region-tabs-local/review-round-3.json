@@ -1,0 +1,10 @@
+{
+  "round": 3,
+  "passed": true,
+  "security_concerns": [],
+  "logic_errors": [],
+  "summary": "完整分段審閱八檔1104行57459字元；Python119通過，另72次獨立離線反例驗證通過。原先五類P1均確認阻擋，首次不發布，既有事件及source/catalog/global成功時間保留；短fixture與私有原頁正例成功。",
+  "review_delegation": "deleg_12256829",
+  "scope": "此核准僅涵蓋當時受審八檔，不含後續真實來源資料、QA產物及尚在進行的正常robots格式相容修復。",
+  "publication_blocked_until": "完成真實robots格式相容修復的差異審查，並再次實跑來源、資料與瀏覽器驗證。"
+}

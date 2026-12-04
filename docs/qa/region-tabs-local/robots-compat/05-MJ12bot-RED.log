@@ -1,0 +1,16 @@
+test_reviewed_alphanumeric_crawler_preserves_denial (tests.test_discovery_http.DiscoveryHTTPTests.test_reviewed_alphanumeric_crawler_preserves_denial) ... ERROR
+
+======================================================================
+ERROR: test_reviewed_alphanumeric_crawler_preserves_denial (tests.test_discovery_http.DiscoveryHTTPTests.test_reviewed_alphanumeric_crawler_preserves_denial)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\aiii\展覽\tests\test_discovery_http.py", line 194, in test_reviewed_alphanumeric_crawler_preserves_denial
+    rules = discovery_http.robots_rules('https://organizer.example.org/robots.txt', body)
+  File "C:\aiii\展覽\scripts\discovery_http.py", line 84, in robots_rules
+    raise ValueError(policy_error)
+ValueError: robots.txt 含未識別規則或無效 REP 上下文／值，無法確認擷取規則
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

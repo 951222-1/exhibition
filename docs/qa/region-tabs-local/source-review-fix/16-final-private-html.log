@@ -1,0 +1,35 @@
+COMMAND: ['python', '-B', 'C:/Users/ph090/AppData/Local/hermes/cache/scratch/exhibition-kaohsiung-review-fix/verify_captured_html.py']
+{
+  "offline_input": "C:\\Users\\ph090\\AppData\\Local\\hermes\\cache\\scratch\\exhibition-central-south-research\\kaohsiung.html",
+  "sha256": "5055595fbb9db1ab909ede80832f00b37126ec2603c6fde352bd74862b589fb9",
+  "input_bytes": 32420,
+  "event": {
+    "id": "kaohsiung-smartcity-2027",
+    "source_id": "kaohsiung-smartcity",
+    "title": "高雄智慧城市展 2027（含醫療展區）",
+    "title_original": "2027 高雄智慧城市展",
+    "start_date": "2027-03-18",
+    "end_date": "2027-03-20",
+    "timezone": "Asia/Taipei",
+    "country": "臺灣",
+    "country_code": "TW",
+    "city": "高雄",
+    "venue": "高雄展覽館",
+    "topics": [
+      "長照",
+      "遠距醫療",
+      "智慧醫療"
+    ],
+    "summary": "智慧城市綜合展（含醫療展區）；官方參展區域含智慧醫療（含數位健康），參展解決方案列有遠距醫療、高齡長照，不代表實際參展商已全部確定。",
+    "official_url": "https://smartcity.org.tw/vendor.php?k=ks",
+    "source_url": "https://smartcity.org.tw/vendor.php?k=ks",
+    "organizer": "高雄市政府、台灣智慧城市產業聯盟、台北市電腦公會",
+    "date_evidence": "展出日期：2027年3月18日(四) 至3月20日(六)，共3天",
+    "first_seen_at": "2026-12-04T00:00:00Z",
+    "last_verified_at": "2026-12-04T00:00:00Z",
+    "source_status": "ok"
+  },
+  "network_requests": 0
+}
+
+EXIT_CODE: 0
