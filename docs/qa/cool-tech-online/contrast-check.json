@@ -1,0 +1,1092 @@
+{
+  "pairs": [
+    {
+      "selector": "body",
+      "text": "跳至展覽目錄\n照護展覽誌\nCARE EXHIBITION DIRECTORY\n\n官方來源 · 臺灣與海外\n\n查找醫療照護展覽\n\n展期為當地日",
+      "color": "rgb(24, 50, 79)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "ratio": 12.262,
+      "passed": true
+    },
+    {
+      "selector": ".brand a",
+      "text": "照護展覽誌\nCARE EXHIBITION DIRECTORY",
+      "color": "rgb(22, 100, 217)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "22px",
+      "fontWeight": "700",
+      "ratio": 5.11,
+      "passed": true
+    },
+    {
+      "selector": ".brand span",
+      "text": "CARE EXHIBITION DIRECTORY",
+      "color": "rgb(22, 100, 217)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "10px",
+      "fontWeight": "600",
+      "ratio": 5.11,
+      "passed": true
+    },
+    {
+      "selector": ".masthead-note",
+      "text": "官方來源 · 臺灣與海外",
+      "color": "rgb(82, 103, 127)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "ratio": 5.469,
+      "passed": true
+    },
+    {
+      "selector": "#page-title",
+      "text": "查找醫療照護展覽",
+      "color": "rgb(24, 50, 79)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "24px",
+      "fontWeight": "700",
+      "ratio": 12.262,
+      "passed": true
+    },
+    {
+      "selector": ".intro-note",
+      "text": "展期為當地日期；出發前請確認官方公告。",
+      "color": "rgb(82, 103, 127)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "ratio": 5.469,
+      "passed": true
+    },
+    {
+      "selector": "#freshness",
+      "text": "官方名錄探索未完整完成；未確認的新展覽不會自動上架。",
+      "color": "rgb(52, 69, 138)",
+      "backgrounds": [
+        "rgb(238, 242, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "ratio": 7.943,
+      "passed": true
+    },
+    {
+      "selector": "#filter-title",
+      "text": "篩選",
+      "color": "rgb(24, 50, 79)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "ratio": 12.262,
+      "passed": true
+    },
+    {
+      "selector": ".field label",
+      "text": "關鍵字",
+      "color": "rgb(24, 50, 79)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "ratio": 12.262,
+      "passed": true
+    },
+    {
+      "selector": ".field label",
+      "text": "展覽月份",
+      "color": "rgb(24, 50, 79)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "ratio": 12.262,
+      "passed": true
+    },
+    {
+      "selector": ".label-note",
+      "text": "可複選",
+      "color": "rgb(82, 103, 127)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "ratio": 5.469,
+      "passed": true
+    },
+    {
+      "selector": ".topic-option span",
+      "text": "輔具",
+      "color": "rgb(24, 50, 79)",
+      "backgrounds": [
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "ratio": 13.06,
+      "passed": true
+    },
+    {
+      "selector": ".topic-option span",
+      "text": "長照",
+      "color": "rgb(24, 50, 79)",
+      "backgrounds": [
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "ratio": 13.06,
+      "passed": true
+    },
+    {
+      "selector": ".topic-option span",
+      "text": "遠距醫療",
+      "color": "rgb(24, 50, 79)",
+      "backgrounds": [
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "ratio": 13.06,
+      "passed": true
+    },
+    {
+      "selector": ".region-option input:checked + span",
+      "text": "臺灣展覽",
+      "color": "rgb(255, 255, 255)",
+      "backgrounds": [
+        "rgb(22, 100, 217)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(234, 242, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "ratio": 5.442,
+      "passed": true
+    },
+    {
+      "selector": ".region-option input:not(:checked) + span",
+      "text": "國外展覽",
+      "color": "rgb(24, 50, 79)",
+      "backgrounds": [
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(234, 242, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "ratio": 13.06,
+      "passed": true
+    },
+    {
+      "selector": "#q",
+      "text": "",
+      "color": "rgb(24, 50, 79)",
+      "backgrounds": [
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "ratio": 13.06,
+      "passed": true
+    },
+    {
+      "selector": "#sort",
+      "text": "展期由近到遠\n展期由遠到近\n展名順序\n最近查核",
+      "color": "rgb(24, 50, 79)",
+      "backgrounds": [
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "ratio": 13.06,
+      "passed": true
+    },
+    {
+      "selector": "#clear-filters",
+      "text": "清除篩選",
+      "color": "rgb(22, 100, 217)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "ratio": 5.11,
+      "passed": true
+    },
+    {
+      "selector": "#result-count",
+      "text": "已顯示 4 / 10 筆展覽",
+      "color": "rgb(82, 103, 127)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "ratio": 5.469,
+      "passed": true
+    },
+    {
+      "selector": ".event-row h3 a",
+      "text": "台灣醫療科技展 2026",
+      "color": "rgb(22, 100, 217)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "ratio": 5.442,
+      "passed": true
+    },
+    {
+      "selector": ".event-row h3 a",
+      "text": "高雄智慧城市展 2027（含醫療展區）",
+      "color": "rgb(22, 100, 217)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "ratio": 5.442,
+      "passed": true
+    },
+    {
+      "selector": ".event-row h3 a",
+      "text": "ATLife 臺灣輔具暨長期照護大展 2027",
+      "color": "rgb(22, 100, 217)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "ratio": 5.442,
+      "passed": true
+    },
+    {
+      "selector": ".event-state",
+      "text": "展出中",
+      "color": "rgb(255, 255, 255)",
+      "backgrounds": [
+        "rgb(22, 100, 217)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "ratio": 5.442,
+      "passed": true
+    },
+    {
+      "selector": ".event-state",
+      "text": "尚未開始",
+      "color": "rgb(8, 107, 120)",
+      "backgrounds": [
+        "rgb(227, 246, 248)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "ratio": 5.556,
+      "passed": true
+    },
+    {
+      "selector": ".event-state",
+      "text": "尚未開始",
+      "color": "rgb(8, 107, 120)",
+      "backgrounds": [
+        "rgb(227, 246, 248)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "ratio": 5.556,
+      "passed": true
+    },
+    {
+      "selector": ".event-topic",
+      "text": "智慧醫療",
+      "color": "rgb(82, 103, 127)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "ratio": 5.825,
+      "passed": true
+    },
+    {
+      "selector": ".event-topic",
+      "text": "長照",
+      "color": "rgb(82, 103, 127)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "ratio": 5.825,
+      "passed": true
+    },
+    {
+      "selector": ".event-topic",
+      "text": "遠距醫療",
+      "color": "rgb(82, 103, 127)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "ratio": 5.825,
+      "passed": true
+    },
+    {
+      "selector": ".date-month",
+      "text": "2026.12",
+      "color": "rgb(25, 77, 145)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "12px",
+      "fontWeight": "600",
+      "ratio": 8.361,
+      "passed": true
+    },
+    {
+      "selector": ".date-month",
+      "text": "2027.03",
+      "color": "rgb(25, 77, 145)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "12px",
+      "fontWeight": "600",
+      "ratio": 8.361,
+      "passed": true
+    },
+    {
+      "selector": ".date-month",
+      "text": "2027.05",
+      "color": "rgb(25, 77, 145)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "12px",
+      "fontWeight": "600",
+      "ratio": 8.361,
+      "passed": true
+    },
+    {
+      "selector": ".date-day",
+      "text": "03",
+      "color": "rgb(25, 77, 145)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "24px",
+      "fontWeight": "700",
+      "ratio": 8.361,
+      "passed": true
+    },
+    {
+      "selector": ".date-day",
+      "text": "18",
+      "color": "rgb(25, 77, 145)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "24px",
+      "fontWeight": "700",
+      "ratio": 8.361,
+      "passed": true
+    },
+    {
+      "selector": ".date-day",
+      "text": "13",
+      "color": "rgb(25, 77, 145)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "24px",
+      "fontWeight": "700",
+      "ratio": 8.361,
+      "passed": true
+    },
+    {
+      "selector": ".date-through",
+      "text": "至 06 止",
+      "color": "rgb(82, 103, 127)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "ratio": 5.825,
+      "passed": true
+    },
+    {
+      "selector": ".date-through",
+      "text": "至 20 止",
+      "color": "rgb(82, 103, 127)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "ratio": 5.825,
+      "passed": true
+    },
+    {
+      "selector": ".date-through",
+      "text": "至 16 止",
+      "color": "rgb(82, 103, 127)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "ratio": 5.825,
+      "passed": true
+    },
+    {
+      "selector": ".event-range",
+      "text": "展期2026-12-03 — 2026-12-06",
+      "color": "rgb(25, 77, 145)",
+      "backgrounds": [
+        "rgb(231, 240, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "16px",
+      "fontWeight": "600",
+      "ratio": 7.288,
+      "passed": true
+    },
+    {
+      "selector": ".event-range",
+      "text": "展期2027-03-18 — 2027-03-20",
+      "color": "rgb(25, 77, 145)",
+      "backgrounds": [
+        "rgb(231, 240, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "16px",
+      "fontWeight": "600",
+      "ratio": 7.288,
+      "passed": true
+    },
+    {
+      "selector": ".event-range",
+      "text": "展期2027-05-13 — 2027-05-16",
+      "color": "rgb(25, 77, 145)",
+      "backgrounds": [
+        "rgb(231, 240, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "16px",
+      "fontWeight": "600",
+      "ratio": 7.288,
+      "passed": true
+    },
+    {
+      "selector": ".event-location",
+      "text": "地點臺灣 · 臺北",
+      "color": "rgb(18, 91, 107)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgb(228, 244, 248)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "16px",
+      "fontWeight": "600",
+      "ratio": 6.8,
+      "passed": true
+    },
+    {
+      "selector": ".event-location",
+      "text": "地點臺灣 · 高雄",
+      "color": "rgb(18, 91, 107)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgb(228, 244, 248)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "16px",
+      "fontWeight": "600",
+      "ratio": 6.8,
+      "passed": true
+    },
+    {
+      "selector": ".event-location",
+      "text": "地點臺灣 · 臺北",
+      "color": "rgb(18, 91, 107)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgb(228, 244, 248)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "16px",
+      "fontWeight": "600",
+      "ratio": 6.8,
+      "passed": true
+    },
+    {
+      "selector": ".event-venue",
+      "text": "臺北南港展覽館一館",
+      "color": "rgb(18, 91, 107)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgb(228, 244, 248)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "ratio": 6.8,
+      "passed": true
+    },
+    {
+      "selector": ".event-venue",
+      "text": "高雄展覽館",
+      "color": "rgb(18, 91, 107)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgb(228, 244, 248)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "ratio": 6.8,
+      "passed": true
+    },
+    {
+      "selector": ".event-venue",
+      "text": "臺北南港展覽館一館",
+      "color": "rgb(18, 91, 107)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgb(228, 244, 248)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "ratio": 6.8,
+      "passed": true
+    },
+    {
+      "selector": ".event-actions > a",
+      "text": "官方網站",
+      "color": "rgb(22, 100, 217)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "ratio": 5.442,
+      "passed": true
+    },
+    {
+      "selector": ".event-actions > a",
+      "text": "公告來源",
+      "color": "rgb(22, 100, 217)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "ratio": 5.442,
+      "passed": true
+    },
+    {
+      "selector": ".event-actions > a",
+      "text": "官方網站",
+      "color": "rgb(22, 100, 217)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "ratio": 5.442,
+      "passed": true
+    },
+    {
+      "selector": ".event-details summary",
+      "text": "更多資訊",
+      "color": "rgb(22, 100, 217)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "ratio": 5.442,
+      "passed": true
+    },
+    {
+      "selector": ".event-details summary",
+      "text": "更多資訊",
+      "color": "rgb(22, 100, 217)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "ratio": 5.442,
+      "passed": true
+    },
+    {
+      "selector": ".event-details summary",
+      "text": "更多資訊",
+      "color": "rgb(22, 100, 217)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(255, 255, 255)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "ratio": 5.442,
+      "passed": true
+    },
+    {
+      "selector": "footer",
+      "text": "照護展覽誌 CARE EXHIBITION DIRECTORY\n\n官方來源整理 · 展期以展覽所在地日期計算\n\n閱讀提醒\n\n資料來自官方網站",
+      "color": "rgb(82, 103, 127)",
+      "backgrounds": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(244, 248, 255)"
+      ],
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "ratio": 5.469,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

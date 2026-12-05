@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "run_id": "47534780200",
+  "trigger_sha": "6d7700490b7d74d8124fe65fd9b4cd8132d3dd59",
+  "deployment_sha": "56ee44f921ee2499ab2dd5e4a814ce8e6eca23ac",
+  "release": "cool-tech-1",
+  "region_values": [
+    "taiwan",
+    "overseas"
+  ],
+  "default_region": "taiwan",
+  "backend_configuration_unchanged": true,
+  "events": 10,
+  "taiwan": 4,
+  "overseas": 6,
+  "successful_sources": 10,
+  "source_count": 10,
+  "catalogs": [
+    {
+      "id": "messe-international",
+      "status": "partial"
+    },
+    {
+      "id": "chanchao-taiwan",
+      "status": "ok"
+    }
+  ],
+  "workflow_active": true,
+  "artifacts": [
+    {
+      "path": "index.html",
+      "url": "https://951222-1.github.io/exhibition/",
+      "same_ignoring_line_endings": true,
+      "sha256_normalized": "c5ff5540916406ed00472b4ac7c64112e738f8af5905eee64c4a37ca6485e86e"
+    },
+    {
+      "path": "assets/style.css",
+      "url": "https://951222-1.github.io/exhibition/assets/style.css?v=cool-tech-1",
+      "same_ignoring_line_endings": true,
+      "sha256_normalized": "842ca7e4e16c3758e8138d3acce23d504e4a65b30c93426e9de6d66edbfcecb5"
+    },
+    {
+      "path": "assets/app.js",
+      "url": "https://951222-1.github.io/exhibition/assets/app.js?v=cool-tech-1",
+      "same_ignoring_line_endings": true,
+      "sha256_normalized": "4fbfdf9053d0031fb28c6bd4d77b65ec1df997995f3b6db6d41930a303e8e37d"
+    },
+    {
+      "path": "assets/core.mjs",
+      "url": "https://951222-1.github.io/exhibition/assets/core.mjs?v=cool-tech-1",
+      "same_ignoring_line_endings": true,
+      "sha256_normalized": "6bdb9bc953b845196cb78ccb7ae086fea519c4bf6e3dd7108da98abe9cd47545"
+    },
+    {
+      "path": "data/events.json",
+      "url": "https://951222-1.github.io/exhibition/data/events.json?verification=47534780200",
+      "same_ignoring_line_endings": true,
+      "sha256_normalized": "1319696a20e06f0e97333c7b496516bf0a004d1646874cb93f831c94fcd8944f"
+    }
+  ]
+}
