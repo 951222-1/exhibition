@@ -1,0 +1,35 @@
+$ node --test --test-name-pattern=canonical hidden input tests/frontend.test.mjs
+✖ canonical hidden input accepts non-bubbling programmatic input and change events (21.2782ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 95.2996
+
+✖ failing tests:
+
+test at tests\frontend.test.mjs:587:1
+✖ canonical hidden input accepts non-bubbling programmatic input and change events (21.2782ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+  +   'taiwan'
+  -   'overseas'
+    ]
+
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:597:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'taiwan' ],
+    expected: [ 'overseas' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+EXIT_CODE=1

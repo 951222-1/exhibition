@@ -1,0 +1,683 @@
+$ git diff -- index.html assets/app.js assets/style.css tests/frontend.test.mjs
+diff --git a/assets/app.js b/assets/app.js
+index 7b80415..1d8df51 100644
+--- a/assets/app.js
++++ b/assets/app.js
+@@ -1,4 +1,4 @@
+-import {safeURL, isDate, eventStatus, isStale, freshnessPolicy, dataHealth, filterEvents, getFacets, loadEvents} from './core.mjs?v=region-tabs-1';
++import {safeURL, isDate, eventStatus, isStale, freshnessPolicy, dataHealth, filterEvents, getFacets, loadEvents} from './core.mjs?v=light-tech-1';
+
+ export function renderSources(doc, data, now = new Date()) {
+   const health = dataHealth(data,now);
+@@ -146,13 +146,15 @@ export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new
+   const topicInputs = [...doc.querySelectorAll('input[name="topic"]')];
+   const regionInputs = [...doc.querySelectorAll('input[name="region-choice"]')];
+   function syncRegion() {
++    if (!['taiwan','overseas'].includes(get('region').value)) get('region').value = 'taiwan';
+     for (const input of regionInputs) input.checked = input.value === get('region').value;
+   }
+   const filterNames = ['q','region','country','city','month','from','to','status','sort'];
+   function menus() {
++    syncRegion();
+     if (!data) return;
+     const region = get('region').value;
+-    const events = data.events.filter(event=>region === 'taiwan' ? event.country_code === 'TW' : region === 'overseas' ? event.country_code && event.country_code !== 'TW' : true);
++    const events = data.events.filter(event=>region === 'taiwan' ? event.country_code === 'TW' : event.country_code && event.country_code !== 'TW');
+     const facets = getFacets(events);
+     setMenu('country','所有國家',facets.countries.map(country=>({value:country.code,label:country.name})));
+     setMenu('city','所有城市',getFacets(events,get('country').value).cities.map(city=>({value:city,label:city})));
+@@ -236,7 +238,8 @@ export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new
+     }
+   }
+   function clearFilters() {
+-    for (const name of filterNames) get(name).value = name === 'status' ? 'not-ended' : name === 'sort' ? 'date-asc' : '';
++    // Region is the active directory, not a disposable search criterion.
++    for (const name of filterNames.filter(name=>name !== 'region')) get(name).value = name === 'status' ? 'not-ended' : name === 'sort' ? 'date-asc' : '';
+     for (const input of topicInputs) input.checked = false;
+     menus();
+     refresh();
+@@ -252,6 +255,8 @@ export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new
+   get('filters').addEventListener('submit',event=>event.preventDefault());
+   get('filters').addEventListener('input',change);
+   get('filters').addEventListener('change',change);
++  // Programmatic canonical events need not bubble; bubbling ones use the form handler once.
++  for (const type of ['input','change']) get('region').addEventListener(type,event=>{if (!event.bubbles) change(event);});
+   // External form association does not make radio events bubble through the form.
+   for (const input of regionInputs) {
+     input.addEventListener('input',change);
+diff --git a/assets/style.css b/assets/style.css
+index 1a3e362..aa65e05 100644
+--- a/assets/style.css
++++ b/assets/style.css
+@@ -1,55 +1,68 @@
+ :root {
+-  --paper: #f7f5ef;
+-  --surface: #fffef9;
+-  --ink: #253c34;
+-  --green: #234d3e;
+-  --muted: #5e6a61;
+-  --line: #d5d9ce;
+-  --wash: #e9eee5;
+-  --warning: #77451c;
+-  --warning-bg: #f7edda;
+-  --danger: #9b342e;
++  --paper: #f4f8ff;
++  --surface: #ffffff;
++  --ink: #18324f;
++  --primary: #1664d9;
++  --primary-hover: #104eb2;
++  --focus: #0969da;
++  --control-line: #829ab8;
++  --accent: #086b78;
++  --accent-wash: #e3f6f8;
++  --muted: #52677f;
++  --line: #cbd9eb;
++  --wash: #eaf2ff;
++  --warning: #87420e;
++  --warning-line: #dfbd9e;
++  --warning-bg: #fff3e8;
++  --danger: #b4233d;
++  --danger-bg: #fff1f4;
+   --date-ink: #8c350b;
+   --date-bg: #fff0e3;
+-  --place-ink: #19496e;
+-  --place-bg: #e8f1f8;
++  --place-ink: #145581;
++  --place-bg: #e6f3ff;
++  --radius-control: 12px;
++  --radius-row: 12px;
++  --radius-small: 10px;
++  --radius-pill: 999px;
+   --font: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;
+ }
+ * { box-sizing: border-box; }
+ [hidden] { display: none !important; }
+ html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }
+-body { margin: 0; border-top: 4px solid var(--green); font-family: var(--font); font-size: 16px; line-height: 1.5; }
+-a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 4px; }
++body { margin: 0; border-top: 4px solid var(--primary); font-family: var(--font); font-size: 16px; line-height: 1.5; }
++a { color: var(--primary); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+ a:hover { text-decoration-thickness: 2px; }
+-button, input, select { font: inherit; }
++button, input, select { font: inherit; border-radius: var(--radius-control); }
+ button, select, input:not([type="checkbox"]):not([type="radio"]) { min-height: 44px; }
+ button { cursor: pointer; }
+ button:disabled, select:disabled, input:disabled { cursor: wait; opacity: .65; }
+-input, select { width: 100%; min-width: 0; padding: 7px 9px; border: 1px solid #a3ada1; border-radius: 3px; background: var(--surface); color: var(--ink); }
+-input::placeholder { color: #70776d; opacity: 1; }
++input, select { width: 100%; min-width: 0; padding: 7px 9px; border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--surface); color: var(--ink); }
++input::placeholder { color: var(--muted); opacity: 1; }
+ input[type="date"] { padding-inline: 8px; }
+ input[aria-invalid="true"] { border-color: var(--danger); }
+-:focus-visible { outline: 3px solid #9b5b18; outline-offset: 4px; }
++:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+ :focus:not(:focus-visible) { outline: none; }
+ h1, h2, h3, p { margin: 0; }
+ h1, h2, h3 { line-height: 1.45; }
+ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+ legend { padding: 0; }
++summary { border-radius: var(--radius-control); }
+ .page-width { width: min(1440px, calc(100% - 48px)); margin-inline: auto; }
+-.masthead { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 8px; border-bottom: 1px solid var(--green); }
+-.brand a { display: block; text-decoration: none; color: var(--green); font-size: 22px; font-weight: 700; letter-spacing: .1em; }
++.masthead { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 8px; border-bottom: 1px solid var(--primary); }
++.brand a { display: block; text-decoration: none; color: var(--primary); font-size: 22px; font-weight: 700; letter-spacing: .1em; }
+ .brand span { display: block; font-size: 10px; font-weight: 600; letter-spacing: .14em; }
+ .masthead-note { color: var(--muted); font-size: 14px; text-align: right; }
+ .intro { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 12px; }
+ .eyebrow { font-size: 12px; letter-spacing: .12em; font-weight: 700; color: var(--muted); }
+ h1 { font-size: 24px; letter-spacing: .025em; font-weight: 700; }
+ .intro-note { font-size: 14px; color: var(--muted); }
+-.directory-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; align-items: start; border-top: 2px solid var(--green); }
++.directory-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; align-items: start; border-top: 2px solid var(--primary); }
+ .filter-panel { min-width: 0; padding-block: 12px; padding-right: 16px; border-right: 1px solid var(--line); }
+ #filter-disclosure > .filter-toggle { display: none; }
+ .filter-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+ .filter-heading h2 { font-size: 18px; }
+-.text-button { border: 0; padding: 5px 0 5px 10px; background: transparent; color: var(--green); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
++.text-button { border: 0; padding: 5px 0 5px 10px; background: transparent; color: var(--primary); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
++.text-button:hover:not(:disabled) { background: var(--wash); }
+ .field { margin-bottom: 10px; }
+ .field label, .topic-fields legend, .region-fields legend, .date-fields legend { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; }
+ .label-note { margin-left: 6px; font-size: 12px; color: var(--muted); font-weight: 400; }
+@@ -57,18 +70,18 @@ h1 { font-size: 24px; letter-spacing: .025em; font-weight: 700; }
+ .topic-fields legend { margin-bottom: 4px; }
+ .topic-option { position: relative; cursor: pointer; }
+ .topic-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+-.topic-option span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px; border: 1px solid #a3ada1; border-radius: 3px; background: var(--surface); font-size: 14px; }
+-.topic-option input:checked + span { background: var(--green); color: #fffef9; border-color: var(--green); font-weight: 700; }
+-.topic-option input:focus-visible + span { outline: 3px solid #9b5b18; outline-offset: 3px; }
+-.topic-option:hover span { border-color: var(--green); }
+-.region-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; flex: 1 1 300px; max-width: 420px; margin: 0; }
++.topic-option span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px; border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--surface); font-size: 14px; }
++.topic-option input:checked + span { background: var(--primary); color: var(--surface); border-color: var(--primary); font-weight: 700; }
++.topic-option input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
++.topic-option:hover span { border-color: var(--primary); }
++.region-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; flex: 1 1 240px; max-width: 320px; margin: 0; padding: 3px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--wash); }
+ .region-option { position: relative; cursor: pointer; }
+ .region-option input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; border: 0; }
+-.region-option span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 4px; border: 1px solid #a3ada1; border-radius: 3px; background: var(--surface); font-size: 16px; font-weight: 700; }
+-.region-option input:checked + span { background: var(--green); color: #fffef9; border-color: var(--green); font-weight: 700; }
+-.region-option input:focus-visible + span { outline: 3px solid #9b5b18; outline-offset: 3px; }
++.region-option span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 4px; border: 1px solid var(--control-line); border-radius: var(--radius-pill); background: var(--surface); font-size: 16px; font-weight: 700; }
++.region-option input:checked + span { background: var(--primary); color: var(--surface); border-color: var(--primary); font-weight: 700; }
++.region-option input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
+ .region-option input:disabled + span { cursor: wait; opacity: .65; }
+-.region-option:hover span { border-color: var(--green); }
++.region-option:hover span { border-color: var(--primary); }
+ .field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+ .advanced-filters { min-width: 0; border-top: 1px solid var(--line); }
+ .advanced-filters > summary { min-height: 44px; padding-block: 11px; cursor: pointer; font-size: 14px; font-weight: 700; }
+@@ -86,49 +99,49 @@ h1 { font-size: 24px; letter-spacing: .025em; font-weight: 700; }
+ .sort-field { width: 175px; flex-shrink: 0; }
+ .sort-field label { display: block; margin-bottom: 2px; font-size: 12px; line-height: 1.4; color: var(--muted); }
+ .sort-field select { font-size: 16px; }
+-.notice { margin-bottom: 10px; padding: 6px 10px; background: var(--wash); font-size: 14px; line-height: 1.45; border: 1px solid var(--line); }
+-.notice--warning { background: var(--warning-bg); color: var(--warning); border-color: #d8bd8a; }
+-.event-list { border-top: 1px solid var(--line); }
+-.event-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding-block: 8px; border-bottom: 1px solid var(--line); }
+-.event-date { color: var(--green); padding-top: 2px; font-variant-numeric: tabular-nums; }
++.notice { margin-bottom: 10px; padding: 6px 10px; background: var(--wash); font-size: 14px; line-height: 1.45; border: 1px solid var(--line); border-radius: var(--radius-small); }
++.notice--warning { background: var(--warning-bg); color: var(--warning); border-color: var(--warning-line); }
++.event-list { display: grid; gap: 6px; }
++.event-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding-block: 8px; padding-inline: 10px; border: 1px solid var(--line); border-radius: var(--radius-row); background: var(--surface); }
++.event-date { color: var(--date-ink); padding-top: 2px; font-variant-numeric: tabular-nums; }
+ .date-month { display: block; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+ .date-day { display: block; font-size: 24px; font-weight: 700; line-height: 1.3; }
+ .date-through { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+ .date-unknown { display: block; font-size: 14px; font-weight: 700; }
+ .event-content { min-width: 0; overflow-wrap: anywhere; }
+ .event-kicker { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; margin-bottom: 2px; }
+-.event-state { display: inline-block; font-size: 12px; font-weight: 700; color: var(--green); background: var(--wash); padding: 1px 7px; border-radius: 2px; }
+-.event-state--ongoing { background: var(--green); color: white; }
+-.event-state--ended, .event-state--unknown { background: #edeae3; color: #66695f; }
++.event-state { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-wash); padding: 1px 7px; border-radius: var(--radius-small); }
++.event-state--ongoing { background: var(--primary); color: white; }
++.event-state--ended, .event-state--unknown { background: var(--wash); color: var(--muted); }
+ .event-topic { font-size: 12px; color: var(--muted); }
+ .event-row h3 { font-size: 20px; line-height: 1.35; font-weight: 700; }
+ .event-row h3 a { text-decoration: none; }
+ .event-row h3 a:hover { text-decoration: underline; }
+ .event-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 6px 8px; margin-top: 6px; font-size: 16px; line-height: 1.4; }
+ .fact-label { display: inline-block; margin-right: 8px; font-weight: 700; }
+-.event-range { padding: 4px 8px; background: var(--date-bg); color: var(--date-ink); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; border-radius: 3px; }
++.event-range { padding: 4px 8px; background: var(--date-bg); color: var(--date-ink); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; border-radius: var(--radius-small); }
+ .event-range time { white-space: nowrap; }
+-.event-place { min-width: 0; padding: 4px 8px; background: var(--place-bg); color: var(--place-ink); border-radius: 3px; }
++.event-place { min-width: 0; padding: 4px 8px; background: var(--place-bg); color: var(--place-ink); border-radius: var(--radius-small); }
+ .event-location { font-size: 16px; font-weight: 600; }
+ .event-venue { font-size: 16px; }
+ .event-actions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 0 16px; }
+ .event-actions > a, .event-actions > span { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }
+ .event-details { min-width: 0; margin-left: auto; font-size: 16px; }
+-.event-details > summary { min-height: 44px; padding-block: 10px; cursor: pointer; color: var(--green); }
++.event-details > summary { min-height: 44px; padding-block: 10px; cursor: pointer; color: var(--primary); }
+ .event-details[open] { flex-basis: 100%; margin-left: 0; padding-bottom: 8px; }
+ .event-original { font-size: 16px; color: var(--muted); }
+ .event-timezone { margin-top: 8px; color: var(--muted); font-size: 16px; }
+ .event-summary { margin-top: 8px; font-size: 16px; line-height: 1.65; }
+ .event-meta { display: flex; gap: 3px 16px; flex-wrap: wrap; margin-top: 6px; font-size: 16px; color: var(--muted); }
+ .event-verified { flex-basis: 100%; }
+-.event-warning { margin-top: 4px; padding: 4px 8px; background: var(--warning-bg); color: var(--warning); font-size: 14px; line-height: 1.45; font-weight: 600; }
++.event-warning { margin-top: 4px; padding: 4px 8px; background: var(--warning-bg); color: var(--warning); font-size: 14px; line-height: 1.45; font-weight: 600; border-radius: var(--radius-small); }
+ .state-panel { padding: 48px 24px; text-align: center; border-block: 1px solid var(--line); }
+ .state-panel h3, .state-label { font-size: 20px; font-weight: 700; margin-bottom: 9px; }
+ .state-panel p { color: var(--muted); font-size: 15px; }
+-.state-panel--error { background: #f8ede8; }
+-.primary-button { padding: 9px 20px; border: 1px solid var(--green); border-radius: 3px; background: var(--green); color: var(--surface); font-weight: 700; margin-top: 20px; }
+-.primary-button:hover { background: #17382b; }
+-.source-status { margin-top: 28px; margin-bottom: 40px; border-top: 1px solid var(--green); border-bottom: 1px solid var(--line); }
++.state-panel--error { background: var(--danger-bg); }
++.primary-button { padding: 9px 20px; border: 1px solid var(--primary); border-radius: var(--radius-control); background: var(--primary); color: var(--surface); font-weight: 700; margin-top: 20px; }
++.primary-button:hover { background: var(--primary-hover); }
++.source-status { margin-top: 28px; margin-bottom: 40px; border-top: 1px solid var(--primary); border-bottom: 1px solid var(--line); }
+ .source-status summary { cursor: pointer; min-height: 56px; padding-block: 15px; font-weight: 700; font-size: 14px; }
+ .source-status summary > span { display: inline-block; margin-left: 10px; font-size: 12px; font-weight: 400; color: var(--muted); }
+ .source-content { padding: 0 0 22px; }
+@@ -140,9 +153,9 @@ h1 { font-size: 24px; letter-spacing: .025em; font-weight: 700; }
+ .source-entry h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+ .source-entry p { font-size: 12px; color: var(--muted); }
+ .source-entry .source-error { color: var(--warning); font-weight: 700; }
+-.site-footer { display: flex; justify-content: space-between; gap: 20px; padding-block: 25px 32px; border-top: 1px solid var(--green); color: var(--muted); font-size: 12px; }
++.site-footer { display: flex; justify-content: space-between; gap: 20px; padding-block: 25px 32px; border-top: 1px solid var(--primary); color: var(--muted); font-size: 12px; }
+ .site-footer span { margin-left: 12px; letter-spacing: .06em; font-size: 10px; }
+-.skip-link { position: absolute; top: -100px; left: 20px; z-index: 10; padding: 10px 18px; color: white; background: var(--green); }
++.skip-link { position: absolute; top: -100px; left: 20px; z-index: 10; padding: 10px 18px; color: white; background: var(--primary); }
+ .skip-link:focus { top: 12px; }
+ .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+ @media (max-width: 1050px) {
+diff --git a/index.html b/index.html
+index 8e6a046..5d53b00 100644
+--- a/index.html
++++ b/index.html
+@@ -6,8 +6,8 @@
+   <meta name="color-scheme" content="light">
+   <meta name="description" content="從官方來源整理臺灣與海外的輔具、長照、遠距醫療與智慧醫療展覽。依主題、地點與日期查找，逐筆標示來源與最後查核時間。">
+   <title>照護展覽誌｜醫療照護展覽目錄</title>
+-  <link rel="stylesheet" href="./assets/style.css?v=region-tabs-1">
+-  <script type="module" src="./assets/app.js?v=region-tabs-1"></script>
++  <link rel="stylesheet" href="./assets/style.css?v=light-tech-1">
++  <script type="module" src="./assets/app.js?v=light-tech-1"></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#directory">跳至展覽目錄</a>
+@@ -36,7 +36,7 @@
+               <label class="topic-option"><input name="topic" type="checkbox" value="遠距醫療"><span>遠距醫療</span></label>
+               <label class="topic-option"><input name="topic" type="checkbox" value="智慧醫療"><span>智慧醫療</span></label>
+             </fieldset>
+-            <input id="region" name="region" type="hidden" value="">
++            <input id="region" name="region" type="hidden" value="taiwan">
+             <div class="field"><label for="month" class="sr-only">展覽月份</label><select id="month" name="month"><option value="">不限月份</option></select></div>
+             <details class="advanced-filters"><summary id="advanced-summary">更多篩選</summary>
+             <div class="field-pair"><div class="field"><label for="country">國家</label><select id="country" name="country"><option value="">所有國家</option></select></div><div class="field"><label for="city">城市</label><select id="city" name="city"><option value="">所有城市</option></select></div></div>
+@@ -52,8 +52,7 @@
+         <div class="directory-toolbar">
+           <div><h2 id="directory-title">展覽目錄</h2><p id="result-count" class="result-count" role="status" aria-live="polite" aria-atomic="true">正在讀取官方來源資料…</p></div>
+           <fieldset class="region-fields"><legend class="sr-only">展覽地區</legend>
+-            <label class="region-option"><input name="region-choice" type="radio" value="" checked form="filters" disabled><span>全部</span></label>
+-            <label class="region-option"><input name="region-choice" type="radio" value="taiwan" form="filters" disabled><span>臺灣展覽</span></label>
++            <label class="region-option"><input name="region-choice" type="radio" value="taiwan" checked form="filters" disabled><span>臺灣展覽</span></label>
+             <label class="region-option"><input name="region-choice" type="radio" value="overseas" form="filters" disabled><span>國外展覽</span></label>
+           </fieldset>
+           <div class="sort-field"><label for="sort">排序方式</label><select id="sort" name="sort" form="filters" disabled><option value="date-asc">展期由近到遠</option><option value="date-desc">展期由遠到近</option><option value="title">展名順序</option><option value="verified">最近查核</option></select></div>
+diff --git a/tests/frontend.test.mjs b/tests/frontend.test.mjs
+index 01cd430..8f782c1 100644
+--- a/tests/frontend.test.mjs
++++ b/tests/frontend.test.mjs
+@@ -8,14 +8,16 @@ test('directory starts with the only native region group outside the collapsible
+   const group=markup.match(/<fieldset class="region-fields">([\s\S]*?)<\/fieldset>/)?.[1];
+   assert.ok(group,'region has its own accessible fieldset');
+   assert.match(group,/<legend(?: class="sr-only")?>展覽地區<\/legend>/);
+-  for(const [value,label] of [['','全部'],['taiwan','臺灣展覽'],['overseas','國外展覽']]) {
++  // Approved region contract replaces the former all-region default, not core.filterEvents({}).
++  for(const [value,label] of [['taiwan','臺灣展覽'],['overseas','國外展覽']]) {
+     assert.match(group,new RegExp('<label class="region-option"><input name="region-choice" type="radio" value="'+value+'"[^>]*><span>'+label+'<\\/span><\\/label>'));
+   }
+-  assert.match(group,/value="" checked/);
+-  assert.match(markup,/<input id="region" name="region" type="hidden" value="">/);
++  assert.doesNotMatch(group,/value=""|全部/,'there is no all-region choice');
++  assert.match(group,/value="taiwan" checked/);
++  assert.match(markup,/<input id="region" name="region" type="hidden" value="taiwan">/);
+   assert.doesNotMatch(markup,/<select\b[^>]*id="region"/);
+-  assert.equal((group.match(/type="radio"/g)||[]).length,3);
+-  assert.equal((markup.match(/name="region-choice"/g)||[]).length,3,'no duplicate left-hand controls');
++  assert.equal((group.match(/type="radio"/g)||[]).length,2);
++  assert.equal((markup.match(/name="region-choice"/g)||[]).length,2,'no duplicate left-hand controls');
+   const sidebar=markup.match(/<aside\b[\s\S]*?<\/aside>/)[0];
+   assert.doesNotMatch(sidebar,/region-choice|region-fields/);
+   const directory=markup.match(/<section id="directory"[^>]*>([\s\S]*?)<\/section>/)[1];
+@@ -168,14 +170,14 @@ test('page is an accessible relative-path directory with all labelled controls a
+   assert.doesNotMatch(html,/fonts\.google|cdn\./);
+ });
+
+-test('region toolbar entry assets and transitive core import share the release cache token',async()=>{
++test('light technology entry assets and transitive core import share the release cache token',async()=>{
+   const html=await file('../index.html');
+   const app=await file('../assets/app.js');
+   const tests=await file('./frontend.test.mjs');
+-  assert.match(html,/src="\.\/assets\/app\.js\?v=region-tabs-1"/);
+-  assert.match(html,/href="\.\/assets\/style\.css\?v=region-tabs-1"/);
+-  assert.match(app,/from '\.\/core\.mjs\?v=region-tabs-1'/);
+-  assert.match(tests,/import\('\.\.\/assets\/app\.js\?v=region-tabs-1'\)/);
++  assert.match(html,/src="\.\/assets\/app\.js\?v=light-tech-1"/);
++  assert.match(html,/href="\.\/assets\/style\.css\?v=light-tech-1"/);
++  assert.match(app,/from '\.\/core\.mjs\?v=light-tech-1'/);
++  assert.match(tests,/import\('\.\.\/assets\/app\.js\?v=light-tech-1'\)/);
+ });
+
+ test('filter markup groups advanced criteria in a closed disclosure without removing basic controls',async()=>{
+@@ -228,6 +230,23 @@ test('styles use editorial Explore layout, chosen Chinese fonts, touch targets a
+   assert.doesNotMatch(css,/@import|linear-gradient|backdrop-filter/);
+ });
+
++test('light technology skin uses cool surfaces, blue interaction states and a restrained cyan status accent',async()=>{
++  const css=await file('../assets/style.css');
++  for(const [name,value] of Object.entries({paper:'#f4f8ff',surface:'#ffffff',ink:'#18324f',primary:'#1664d9','primary-hover':'#104eb2',focus:'#0969da',muted:'#52677f',line:'#cbd9eb','control-line':'#829ab8',wash:'#eaf2ff',accent:'#086b78','accent-wash':'#e3f6f8','date-ink':'#8c350b','date-bg':'#fff0e3','place-ink':'#145581','place-bg':'#e6f3ff'})) {
++    assert.ok(css.includes(`--${name}: ${value};`),`${name} has the approved light palette`);
++  }
++  assert.match(css,/:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--focus\)/);
++  for(const selector of ['topic','region']) {
++    assert.match(css,new RegExp('\\.'+selector+'-option input:checked \\+ span\\s*\\{[^}]*background:\\s*var\\(--primary\\)'));
++    assert.match(css,new RegExp('\\.'+selector+'-option input:focus-visible \\+ span\\s*\\{[^}]*outline:\\s*3px solid var\\(--focus\\)'));
++  }
++  assert.match(css,/\.primary-button:hover(?:[^{}]*)\{[^}]*background:\s*var\(--primary-hover\)/);
++  assert.match(css,/\.event-date\s*\{[^}]*color:\s*var\(--date-ink\)/,'the date rail remains warm and distinct');
++  assert.match(css,/\.event-state\s*\{[^}]*color:\s*var\(--accent\)[^}]*background:\s*var\(--accent-wash\)/);
++  assert.doesNotMatch(css,/--green|#(?:f7f5ef|fffef9|253c34|234d3e|5e6a61|d5d9ce|e9eee5|a3ada1|70776d|9b5b18|edeae3|66695f|17382b|f8ede8)\b/i,'no legacy warm/green interaction or neutral state leaks');
++  assert.doesNotMatch(css,/@import|linear-gradient|radial-gradient|backdrop-filter|box-shadow|text-shadow/);
++});
++
+ test('compact styles reduce whitespace rather than shrinking text and distinguish both primary facts',async()=>{
+   const css=await file('../assets/style.css');
+   const rule=selector=>css.match(new RegExp('(?:^|\\n)'+selector.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*\\{([^}]+)\\}'))?.[1] || '';
+@@ -273,7 +292,7 @@ class NodeStub {
+ }
+ const docStub={createElement:tag=>new NodeStub(tag)};
+ const walk=node=>[node,...node.children.flatMap(n=>typeof n==='string'?[]:walk(n))];
+-async function ui(){try{return await import('../assets/app.js?v=region-tabs-1');}catch(e){if(e.code==='ERR_MODULE_NOT_FOUND')return {};throw e;}}
++async function ui(){try{return await import('../assets/app.js?v=light-tech-1');}catch(e){if(e.code==='ERR_MODULE_NOT_FOUND')return {};throw e;}}
+ test('event rendering keeps source text inert, original title and local dates, and warns on stale verification',async()=>{
+   const app=await ui();assert.equal(typeof app.renderEvent,'function');
+   const row=app.renderEvent(docStub,{...base,title:'<img src=x onerror=alert(1)>',title_original:'Care Expo ORIGINAL',official_url:'javascript:alert(1)',source_url:'https://example.org/source',last_verified_at:'2026-11-20T00:00:00Z',source_status:'error'},NOW);
+@@ -405,10 +424,11 @@ test('official catalog exploration reports verified versus pending items and war
+ function pageStub(){
+   const ids=['filters','filter-fields','q','region','country','city','month','from','to','status','sort','filter-error','advanced-summary','event-list','loading','load-error','load-error-message','retry','empty','empty-title','empty-message','empty-clear','clear-filters','result-count','freshness','sources-summary','source-list','update-times','source-status'];
+   const nodes=Object.fromEntries(ids.map(id=>[id,new NodeStub()]));
+-  nodes.status.value='not-ended';nodes.sort.value='date-asc';
++  // Match the actual HTML defaults: two directories, Taiwan selected; no all-region radio.
++  nodes.region.value='taiwan';nodes.status.value='not-ended';nodes.sort.value='date-asc';
+   nodes['advanced-summary'].textContent='更多篩選';
+   const topics=core.TOPICS.map(value=>Object.assign(new NodeStub('input'),{value}));
+-  const regions=['','taiwan','overseas'].map(value=>Object.assign(new NodeStub('input'),{value,checked:value===''}));
++  const regions=['taiwan','overseas'].map(value=>Object.assign(new NodeStub('input'),{value,checked:value==='taiwan'}));
+   const doc={...docStub,getElementById:id=>nodes[id],querySelectorAll:selector=>selector==='input[name="topic"]'?topics:selector==='input[name="region-choice"]'?regions:[]};
+   return {doc,nodes,topics,regions};
+ }
+@@ -496,14 +516,15 @@ test('closed advanced filters indicate only extra criteria and clear the hint af
+   assert.equal(advanced.open,false);
+   await nodes['empty-clear'].fire('click');hint(false);assert.equal(nodes['filter-error'].hidden,true);
+   nodes.country.value='TW';nodes.city.value='臺北';await nodes.filters.fire('change',{target:nodes.country});hint(true);
+-  regions[2].checked=true;await nodes.filters.fire('change',{target:regions[2]});
++  regions.find(input=>input.value==='overseas').checked=true;await nodes.filters.fire('change',{target:regions.find(input=>input.value==='overseas')});
+   assert.equal(nodes.country.value,'');assert.equal(nodes.city.value,'');hint(false);
+   nodes.country.value='DE';nodes.city.value='Düsseldorf';await nodes.filters.fire('change',{target:nodes.country});hint(true);
+   nodes.country.value='';await nodes.filters.fire('change',{target:nodes.country});hint(true);
+   assert.equal(nodes.city.value,'Düsseldorf','a still-valid city remains applied');
+   nodes.city.value='';await nodes.filters.fire('change',{target:nodes.city});hint(false);
+-  nodes.region.value='';await nodes.filters.fire('change',{target:nodes.region});
++  nodes.region.value='taiwan';await nodes.filters.fire('change',{target:nodes.region});
+   nodes.country.value='TW';nodes.city.value='臺北';await nodes.filters.fire('change',{target:nodes.country});
++  nodes.region.value='overseas';await nodes.filters.fire('change',{target:nodes.region});
+   nodes.country.value='DE';await nodes.filters.fire('change',{target:nodes.country});
+   assert.equal(nodes.city.value,'');hint(true);
+   nodes.country.value='';await nodes.filters.fire('change',{target:nodes.country});hint(false);
+@@ -515,24 +536,102 @@ test('filter hints and region choices are initialized even without data and pend
+   nodes.region.value='overseas';nodes.status.value='all';let resolve;let requests=0;
+   const directory=app.createDirectory(doc,{fetcher:()=>{requests++;return new Promise(done=>{resolve=done;});},now:()=>NOW});
+   assert.equal(nodes['advanced-summary'].textContent,'更多篩選（已套用）');
+-  assert.deepEqual(regions.map(input=>input.checked),[false,false,true]);
++  assert.deepEqual(regions.map(input=>input.checked),[false,true]);
+   await directory.load();await nodes.retry.fire('click');assert.equal(requests,1,'pending loads cannot multiply API requests');
+   resolve({ok:false});await directory.ready;
+   assert.equal(nodes['load-error'].hidden,false);assert.equal(nodes['filter-fields'].disabled,true);
+   await nodes.filters.fire('reset',{preventDefault(){}});
+   assert.equal(nodes['advanced-summary'].textContent,'更多篩選');
+-  assert.deepEqual(regions.map(input=>input.checked),[true,false,false]);
++  assert.deepEqual(regions.map(input=>input.checked),[false,true]);
+   const retry=directory.load();assert.equal(requests,2);
+   resolve({ok:true,json:async()=>({...dataset(),events:[],sources:[]})});await retry;
+   assert.equal(nodes['load-error'].hidden,true);assert.equal(nodes.empty.hidden,false);
+   nodes.status.value='unknown';await nodes.filters.fire('change',{target:nodes.status});
+   assert.equal(nodes['advanced-summary'].textContent,'更多篩選（已套用）');
+   nodes.region.value='taiwan';await nodes.filters.fire('change',{target:nodes.region});
+-  assert.deepEqual(regions.map(input=>input.checked),[false,true,false]);
++  assert.deepEqual(regions.map(input=>input.checked),[true,false]);
+   assert.deepEqual(nodes.country.children.map(input=>input.value),['']);
+   directory.clearFilters();assert.equal(nodes['advanced-summary'].textContent,'更多篩選');
+ });
+
++test('directory canonical defaults and invalid input/change values fall back to Taiwan without mixed results or facets',async()=>{
++  const app=await ui();
++  for(const initial of ['', 'all', 'invalid', 'taiwan', 'overseas']) {
++    const {doc,nodes,regions}=pageStub();
++    nodes.region.value=initial;
++    let resolve;
++    const directory=app.createDirectory(doc,{fetcher:()=>new Promise(done=>{resolve=done;}),now:()=>NOW});
++    const selected=initial==='overseas'?'overseas':'taiwan';
++    assert.equal(nodes.region.value,selected,'normalize before data is available');
++    assert.deepEqual(regions.filter(input=>input.checked).map(input=>input.value),[selected]);
++    resolve({ok:true,json:async()=>dataset()});await directory.ready;
++    for(const type of ['input','change']) {
++      for(const invalid of ['', 'all', 'unknown', 'TW', 'invalid', 'TAIWAN']) {
++        nodes.region.value='overseas';await nodes.filters.fire(type,{target:nodes.region});
++        nodes.country.value='DE';nodes.city.value='Düsseldorf';
++        nodes.region.value=invalid;await nodes.filters.fire(type,{target:nodes.region});
++        assert.equal(nodes.region.value,'taiwan');
++        assert.deepEqual(regions.filter(input=>input.checked).map(input=>input.value),['taiwan']);
++        assert.deepEqual(nodes.country.children.map(option=>option.value),['','TW']);
++        assert.deepEqual(nodes.city.children.map(option=>option.value),['','臺北']);
++        assert.equal(nodes.country.value,'');assert.equal(nodes.city.value,'');
++        assert.equal(nodes['event-list'].children.length,2);
++        assert.doesNotMatch(nodes['event-list'].textContent,/Remote/,'invalid values cannot reach the historical all-region API');
++      }
++    }
++    nodes.region.value='';directory.refresh();
++    assert.equal(nodes.region.value,'taiwan');assert.equal(nodes['event-list'].children.length,2);
++  }
++});
++
++test('canonical hidden input accepts non-bubbling programmatic input and change events',async()=>{
++  const app=await ui();const {doc,nodes,regions}=pageStub();
++  const directory=app.createDirectory(doc,{fetcher:async()=>({ok:true,json:async()=>dataset()}),now:()=>NOW});
++  await directory.ready;
++  for(const type of ['input','change']) {
++    for(const value of ['overseas','','taiwan','all']) {
++      nodes.region.value=value;
++      await nodes.region.fire(type,{target:nodes.region});
++      const canonical=value==='overseas'?'overseas':'taiwan';
++      assert.equal(nodes.region.value,canonical);
++      assert.deepEqual(regions.filter(input=>input.checked).map(input=>input.value),[canonical]);
++      assert.equal(nodes['event-list'].children.length,canonical==='overseas'?1:2);
++      assert.deepEqual(nodes.country.children.map(option=>option.value),['',canonical==='overseas'?'DE':'TW']);
++    }
++  }
++});
++
++test('clear APIs and canceled native reset clear other criteria but preserve either current region',async()=>{
++  const app=await ui();
++  for(const region of ['taiwan','overseas']) {
++    for(const action of ['clearFilters','reset','empty-clear']) {
++      const {doc,nodes,topics,regions}=pageStub();
++      nodes.region.value=region;
++      const directory=app.createDirectory(doc,{fetcher:async()=>({ok:true,json:async()=>dataset()}),now:()=>NOW});
++      await directory.ready;
++      Object.assign(nodes.q,{value:'no match'});topics[0].checked=true;
++      for(const [id,value] of Object.entries({country:region==='taiwan'?'TW':'DE',city:region==='taiwan'?'臺北':'Düsseldorf',month:'2027-01',from:'2027-01-03',to:'2026-12-01',status:'ended',sort:'title'})) nodes[id].value=value;
++      directory.refresh();
++      assert.equal(nodes['filter-error'].hidden,false);
++      let prevented=false;
++      if(action==='reset') await nodes.filters.fire('reset',{preventDefault(){prevented=true;}});
++      else if(action==='empty-clear') await nodes['empty-clear'].fire('click');
++      else directory.clearFilters();
++      if(action==='reset') assert.ok(prevented);
++      if(action==='empty-clear') assert.equal(nodes.q.focused,true);
++      assert.equal(nodes.region.value,region,`${action} retains ${region}`);
++      assert.deepEqual(regions.filter(input=>input.checked).map(input=>input.value),[region]);
++      for(const id of ['q','country','city','month','from','to']) assert.equal(nodes[id].value,'',id);
++      assert.equal(nodes.status.value,'not-ended');assert.equal(nodes.sort.value,'date-asc');
++      assert.ok(topics.every(topic=>!topic.checked));
++      assert.equal(nodes['filter-error'].hidden,true);
++      assert.equal(nodes['advanced-summary'].textContent,'更多篩選');
++      assert.equal(nodes['event-list'].children.length,region==='taiwan'?2:1);
++      assert.deepEqual(nodes.country.children.map(option=>option.value),['',region==='taiwan'?'TW':'DE']);
++    }
++  }
++});
++
+ test('native region choices and canonical programmatic changes stay synchronized through facets and reset',async()=>{
+   const app=await ui();const {doc,nodes,topics,regions}=pageStub();
+   nodes.region.value='taiwan';
+@@ -544,8 +643,8 @@ test('native region choices and canonical programmatic changes stay synchronized
+   topics[0].checked=true;
+   nodes.country.value='TW';nodes.city.value='臺北';
+   for(const type of ['input','change']) {
+-    regions[2].checked=true;
+-    await nodes.filters.fire(type,{target:regions[2]});
++    regions.find(input=>input.value==='overseas').checked=true;
++    await nodes.filters.fire(type,{target:regions.find(input=>input.value==='overseas')});
+     assert.equal(nodes.region.value,'overseas');selected('overseas');
+     assert.equal(nodes.country.value,'');assert.equal(nodes.city.value,'');
+     assert.deepEqual(nodes.country.children.map(option=>option.value),['','DE']);
+@@ -560,11 +659,11 @@ test('native region choices and canonical programmatic changes stay synchronized
+   nodes.region.value='taiwan';directory.refresh();selected('taiwan');
+   await directory.load();selected('taiwan');
+   await nodes.filters.fire('reset',{preventDefault(){}});
+-  selected('');assert.equal(nodes.region.value,'');
++  selected('taiwan');assert.equal(nodes.region.value,'taiwan');
+   assert.ok(topics.every(topic=>!topic.checked));
+-  assert.equal(nodes['event-list'].children.length,3);
+-  regions[1].checked=true;await nodes.filters.fire('change',{target:regions[1]});
+-  await nodes['empty-clear'].fire('click');selected('');assert.equal(nodes.q.focused,true);
++  assert.equal(nodes['event-list'].children.length,2);
++  regions.find(input=>input.value==='taiwan').checked=true;await nodes.filters.fire('change',{target:regions.find(input=>input.value==='taiwan')});
++  await nodes['empty-clear'].fire('click');selected('taiwan');assert.equal(nodes.q.focused,true);
+ });
+
+ test('external radio events apply immediately with the mobile sidebar closed and canonical events still synchronize',async()=>{
+@@ -581,8 +680,8 @@ test('external radio events apply immediately with the mobile sidebar closed and
+     nodes.country.value='TW';nodes.city.value='臺北';
+     await nodes.filters.fire('change',{target:nodes.country});
+     assert.equal(nodes['advanced-summary'].textContent,'更多篩選（已套用）');
+-    regions[2].checked=true;
+-    await regions[2].fire(type,{target:regions[2]}); // No form bubbling for external controls.
++    regions.find(input=>input.value==='overseas').checked=true;
++    await regions.find(input=>input.value==='overseas').fire(type,{target:regions.find(input=>input.value==='overseas')}); // No form bubbling for external controls.
+     assert.equal(nodes.region.value,'overseas');selected('overseas');
+     assert.equal(nodes.country.value,'');assert.equal(nodes.city.value,'');
+     assert.deepEqual(nodes.country.children.map(option=>option.value),['','DE']);
+@@ -592,23 +691,23 @@ test('external radio events apply immediately with the mobile sidebar closed and
+     assert.equal(disclosure.open,false);
+     assert.equal(nodes.sort.value,'date-desc');
+     regions[0].checked=true;await regions[0].fire(type,{target:regions[0]});
+-    selected('');assert.equal(nodes.region.value,'');
+-    assert.deepEqual(titles(),['照護 Care（連結待確認）','Remote（連結待確認）','照護 Care（連結待確認）']);
++    selected('taiwan');assert.equal(nodes.region.value,'taiwan');
++    assert.deepEqual(titles(),['照護 Care（連結待確認）','照護 Care（連結待確認）']);
+     topics[2].checked=true;await nodes.filters.fire('change',{target:topics[2]});
+-    regions[1].checked=true;await regions[1].fire(type,{target:regions[1]});
++    regions.find(input=>input.value==='taiwan').checked=true;await regions.find(input=>input.value==='taiwan').fire(type,{target:regions.find(input=>input.value==='taiwan')});
+     assert.ok(topics[2].checked);assert.equal(nodes['event-list'].children.length,0);
+     nodes.q.value='retain';nodes.month.value='2027-01';nodes.from.value='2026-12-01';nodes.to.value='2027-01-03';nodes.status.value='all';
+     let prevented=false;
+     await nodes.filters.fire('reset',{preventDefault(){prevented=true;}});
+     assert.ok(prevented,'cancel native reset so the canonical and associated controls reset together');
+-    selected('');assert.equal(nodes.region.value,'');assert.equal(nodes.sort.value,'date-asc');
++    selected('taiwan');assert.equal(nodes.region.value,'taiwan');assert.equal(nodes.sort.value,'date-asc');
+     for(const id of ['q','month','from','to','country','city']) assert.equal(nodes[id].value,'',id);
+     assert.equal(nodes.status.value,'not-ended');assert.ok(topics.every(topic=>!topic.checked));
+-    assert.equal(nodes['event-list'].children.length,3);
++    assert.equal(nodes['event-list'].children.length,2);
+     assert.equal(nodes['advanced-summary'].textContent,'更多篩選');
+   }
+-  regions[2].checked=true;await regions[2].fire('change',{target:regions[2]});
+-  await nodes['empty-clear'].fire('click');selected('');assert.equal(nodes.q.focused,true);
++  regions.find(input=>input.value==='overseas').checked=true;await regions.find(input=>input.value==='overseas').fire('change',{target:regions.find(input=>input.value==='overseas')});
++  await nodes['empty-clear'].fire('click');selected('overseas');assert.equal(nodes.q.focused,true);
+   nodes.region.value='taiwan';await nodes.filters.fire('input',{target:nodes.region});selected('taiwan');
+   nodes.region.value='overseas';await nodes.filters.fire('change',{target:nodes.region});selected('overseas');
+ });
+@@ -618,7 +717,7 @@ test('external region radios disable during every load and failure and enable on
+   let resolve;let requests=0;
+   const directory=app.createDirectory(doc,{fetcher:()=>{requests++;return new Promise(done=>{resolve=done;});},now:()=>NOW});
+   const disabled=value=>{
+-    assert.deepEqual(regions.map(input=>input.disabled),[value,value,value]);
++    assert.deepEqual(regions.map(input=>input.disabled),[value,value]);
+     assert.equal(nodes['filter-fields'].disabled,value);assert.equal(nodes.sort.disabled,value);
+   };
+   disabled(true);
+@@ -627,22 +726,22 @@ test('external region radios disable during every load and failure and enable on
+   assert.equal(nodes['load-error'].hidden,false);
+   const retry=nodes.retry.fire('click');disabled(true);assert.equal(requests,2);
+   resolve({ok:true,json:async()=>dataset()});await retry;disabled(false);
+-  regions[2].checked=true;await regions[2].fire('change',{target:regions[2]});
++  regions.find(input=>input.value==='overseas').checked=true;await regions.find(input=>input.value==='overseas').fire('change',{target:regions.find(input=>input.value==='overseas')});
+   assert.equal(nodes.region.value,'overseas');assert.equal(nodes['event-list'].children.length,1);
+   const reload=directory.load();disabled(true);
+   resolve({ok:false});await reload;disabled(true);
+   const recovery=nodes.retry.fire('click');disabled(true);
+   resolve({ok:true,json:async()=>dataset()});await recovery;disabled(false);
+   assert.equal(nodes.region.value,'overseas');
+-  assert.deepEqual(regions.map(input=>input.checked),[false,false,true]);
++  assert.deepEqual(regions.map(input=>input.checked),[false,true]);
+   assert.equal(nodes['event-list'].children.length,1);
+ });
+
+ test('region segments keep native focus and 44px targets while topics remain a two-by-two grid',async()=>{
+   const css=await file('../assets/style.css');
+-  assert.match(css,/\.region-fields\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
++  assert.match(css,/\.region-fields\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+   assert.match(css,/\.region-option span\s*\{[^}]*min-height:\s*44px/);
+-  assert.match(css,/\.region-option input:checked \+ span\s*\{[^}]*background:\s*var\(--green\)/);
++  assert.match(css,/\.region-option input:checked \+ span\s*\{[^}]*background:\s*var\(--primary\)/);
+   assert.match(css,/\.region-option input:focus-visible \+ span\s*\{[^}]*outline:/);
+   assert.match(css,/\.topic-fields\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+   assert.doesNotMatch(css,/\.topic-fields\s*\{[^}]*repeat\(4,/);
+@@ -650,6 +749,25 @@ test('region segments keep native focus and 44px targets while topics remain a t
+   assert.match(mobile,/\.directory-toolbar \.region-fields\s*\{[^}]*flex-basis:\s*100%/);
+ });
+
++test('rounded light controls and exhibition rows retain compact Explore density without tiny sharp buttons',async()=>{
++  const css=await file('../assets/style.css');
++  const rule=selector=>css.match(new RegExp('(?:^|\\n)'+selector.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*\\{([^}]+)\\}'))?.[1] || '';
++  for(const [name,value] of Object.entries({'radius-control':'12px','radius-row':'12px','radius-small':'10px','radius-pill':'999px'})) assert.ok(css.includes(`--${name}: ${value};`),name);
++  for(const selector of ['button, input, select','input, select','.topic-option span','.primary-button']) assert.match(rule(selector),/border-radius:\s*var\(--radius-control\)/,selector);
++  for(const selector of ['.region-fields','.region-option span']) assert.match(rule(selector),/border-radius:\s*var\(--radius-pill\)/,selector);
++  assert.match(rule('.region-fields'),/max-width:\s*320px/,'two choices fit a compact desktop toolbar');
++  assert.match(rule('.event-row'),/border-radius:\s*var\(--radius-row\)/);
++  assert.match(rule('.event-row'),/border:\s*1px solid var\(--line\)/);
++  assert.match(rule('.event-row'),/background:\s*var\(--surface\)/);
++  assert.match(rule('.event-row'),/padding-block:\s*8px/);
++  assert.match(rule('.event-row'),/padding-inline:\s*10px/);
++  for(const selector of ['.event-state','.event-range','.event-place','.notice','.event-warning']) assert.match(rule(selector),/border-radius:\s*var\(--radius-small\)/,selector);
++  assert.doesNotMatch(css,/border-radius:\s*[123]px\b/,'small control and fact corners are consistently softened');
++  assert.match(rule('.event-list'),/gap:\s*6px/,'rows remain a dense directory, not oversized cards');
++  assert.match(rule('.text-button:hover:not(:disabled)'),/background:\s*var\(--wash\)/);
++  assert.match(rule('summary'),/border-radius:\s*var\(--radius-control\)/,'native disclosures also have a rounded focus perimeter');
++});
++
+ test('region switch shares a compact desktop toolbar and a 16px full-width mobile row',async()=>{
+   const html=await file('../index.html');
+   const toolbar=html.slice(html.indexOf('<div class="directory-toolbar">'),html.indexOf('<p id="freshness"'));
+@@ -712,7 +830,7 @@ test('optional filter disclosure tolerates missing views, matchMedia and disclos
+     if(variant==='no-disclosure') doc.defaultView={matchMedia(){throw new Error('missing optional element must not register media listeners');}};
+     await app.createDirectory(doc,{fetcher:async()=>({ok:true,json:async()=>dataset()}),now:()=>NOW}).ready;
+     assert.equal(disclosure.open,true);
+-    assert.equal(nodes['event-list'].children.length,3);
++    assert.equal(nodes['event-list'].children.length,2);
+     assert.equal(nodes['load-error'].hidden,true);
+   }
+ });
+@@ -733,15 +851,15 @@ test('directory transitions from loading to actual results and offers a working
+   assert.equal(nodes['load-error'].hidden,true);
+   assert.equal(nodes.loading.hidden,true);
+   assert.equal(nodes['filter-fields'].disabled,false);
+-  assert.match(nodes['result-count'].textContent,/3 \/ 4/);
+-  assert.equal(nodes['event-list'].children.length,3);
++  assert.match(nodes['result-count'].textContent,/2 \/ 4/);
++  assert.equal(nodes['event-list'].children.length,2);
+   assert.match(nodes.freshness.textContent,/查核失敗/);
+-  assert.equal(nodes.country.children.length,3);
++  assert.equal(nodes.country.children.length,2);
+   assert.equal(nodes.month.children.length,4);
+   assert.match(nodes['event-list'].textContent,/查核失敗/);
+ });
+
+-test('filter controls update results, preserve invalid dates, show empty results and reset every criterion',async()=>{
++test('filter controls update results, preserve invalid dates, show empty results and reset criteria within the current region',async()=>{
+   const app=await ui();const {doc,nodes,topics}=pageStub();
+   const directory=app.createDirectory(doc,{fetcher:async()=>({ok:true,json:async()=>dataset()}),now:()=>NOW});await directory.ready;
+   nodes.q.value='does not exist';await nodes.filters.fire('input',{target:nodes.q});
+@@ -758,16 +876,18 @@ test('filter controls update results, preserve invalid dates, show empty results
+   nodes.from.validity={badInput:false};nodes.from.value='2027-01-03';nodes.to.value='2027-01-03';await nodes.filters.fire('change',{target:nodes.to});
+   assert.equal(nodes['filter-error'].hidden,true);
+   assert.equal(nodes['event-list'].children.length,1);
++  nodes.region.value='overseas';await nodes.filters.fire('change',{target:nodes.region});
+   nodes.country.value='DE';await nodes.filters.fire('change',{target:nodes.country});
+   assert.deepEqual(nodes.city.children.map(n=>n.value),['','Düsseldorf']);
+   topics[2].checked=true;nodes.region.value='overseas';nodes.month.value='2027-01';nodes.status.value='all';nodes.sort.value='title';
+   await nodes['empty-clear'].fire('click');
+-  for(const id of ['q','region','country','city','month','from','to'])assert.equal(nodes[id].value,'');
++  for(const id of ['q','country','city','month','from','to'])assert.equal(nodes[id].value,'');
++  assert.equal(nodes.region.value,'overseas');
+   assert.equal(nodes.status.value,'not-ended');assert.equal(nodes.sort.value,'date-asc');
+   assert.ok(topics.every(topic=>!topic.checked));
+-  assert.equal(nodes['event-list'].children.length,3);
++  assert.equal(nodes['event-list'].children.length,1);
+   nodes.sort.value='date-desc';await nodes.sort.fire('change');
+-  assert.match(nodes['event-list'].children[0].textContent,/2026-12-30/);
++  assert.match(nodes['event-list'].children[0].textContent,/2026-12-01/);
+   let prevented=false;await nodes.filters.fire('submit',{preventDefault(){prevented=true;}});assert.equal(prevented,true);
+ });
+
+
+EXIT_CODE=0

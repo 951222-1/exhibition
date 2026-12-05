@@ -1,0 +1,12 @@
+$ python C:/Users/ph090/AppData/Local/hermes/cache/scratch/exhibition-light-tech-ui/static_checks.py
+HTML: balanced tags, 35 unique IDs, exactly two external native region radios, Taiwan default
+CSS: balanced delimiters, 26 defined custom properties, no unresolved references, no CDN/zoom/scale
+JavaScript syntax OK: assets/app.js
+JavaScript syntax OK: tests/frontend.test.mjs
+Unchanged HEAD SHA256: assets/core.mjs 6bdb9bc953b845196cb78ccb7ae086fea519c4bf6e3dd7108da98abe9cd47545
+Unchanged HEAD SHA256: data/events.json 3c553b3e683caec22430674b647d2adb62292e7a8b388656ce10a4e483d81fb5
+Real static build OK: C:\Users\ph090\AppData\Local\hermes\cache\scratch\exhibition-light-tech-ui\build-input\_site
+Copied public files verified: ["index.html", "assets/style.css", "assets/app.js", "assets/core.mjs", "data/events.json"]
+Static checks PASS. Browser layout and visible-text contrast intentionally delegated to parent QA.
+
+EXIT_CODE=0

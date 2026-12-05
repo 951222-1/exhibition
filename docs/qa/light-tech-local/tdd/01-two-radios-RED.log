@@ -1,0 +1,28 @@
+$ node --test --test-name-pattern=directory starts tests/frontend.test.mjs
+✖ directory starts with the only native region group outside the collapsible sidebar and associated with filters (10.0603ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 89.4177
+
+✖ failing tests:
+
+test at tests\frontend.test.mjs:5:1
+✖ directory starts with the only native region group outside the collapsible sidebar and associated with filters (10.0603ms)
+  AssertionError [ERR_ASSERTION]: there is no all-region choice
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:15:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '<legend class="sr-only">展覽地區</legend>\n            <label class="region-option"><input name="region-choice" type="radio" value="" checked form="filters" disabled><span>全部</span></label>\n            <label class="region-option"><input name="region-choice" type="radio" value="taiwan" form="filters" disabled><span>臺灣展覽</span></label>\n            <label class="region-option"><input name="region-choice" type="radio" value="overseas" form="filters" disabled><span>國外展覽</span></label>\n          ',
+    expected: /value=""|全部/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+EXIT_CODE=1

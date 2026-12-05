@@ -1,0 +1,12 @@
+$ node --test --test-name-pattern=directory canonical defaults tests/frontend.test.mjs
+✔ directory canonical defaults and invalid input/change values fall back to Taiwan without mixed results or facets (92.6752ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 186.4774
+
+EXIT_CODE=0

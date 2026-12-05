@@ -1,0 +1,13 @@
+$ node --test --test-name-pattern=rounded light|region segments tests/frontend.test.mjs
+✔ region segments keep native focus and 44px targets while topics remain a two-by-two grid (3.2036ms)
+✔ rounded light controls and exhibition rows retain compact Explore density without tiny sharp buttons (1.5408ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77.8568
+
+EXIT_CODE=0

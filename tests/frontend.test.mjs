@@ -8,14 +8,16 @@ test('directory starts with the only native region group outside the collapsible
   const group=markup.match(/<fieldset class="region-fields">([\s\S]*?)<\/fieldset>/)?.[1];
   assert.ok(group,'region has its own accessible fieldset');
   assert.match(group,/<legend(?: class="sr-only")?>展覽地區<\/legend>/);
-  for(const [value,label] of [['','全部'],['taiwan','臺灣展覽'],['overseas','國外展覽']]) {
+  // Approved region contract replaces the former all-region default, not core.filterEvents({}).
+  for(const [value,label] of [['taiwan','臺灣展覽'],['overseas','國外展覽']]) {
     assert.match(group,new RegExp('<label class="region-option"><input name="region-choice" type="radio" value="'+value+'"[^>]*><span>'+label+'<\\/span><\\/label>'));
   }
-  assert.match(group,/value="" checked/);
-  assert.match(markup,/<input id="region" name="region" type="hidden" value="">/);
+  assert.doesNotMatch(group,/value=""|全部/,'there is no all-region choice');
+  assert.match(group,/value="taiwan" checked/);
+  assert.match(markup,/<input id="region" name="region" type="hidden" value="taiwan">/);
   assert.doesNotMatch(markup,/<select\b[^>]*id="region"/);
-  assert.equal((group.match(/type="radio"/g)||[]).length,3);
-  assert.equal((markup.match(/name="region-choice"/g)||[]).length,3,'no duplicate left-hand controls');
+  assert.equal((group.match(/type="radio"/g)||[]).length,2);
+  assert.equal((markup.match(/name="region-choice"/g)||[]).length,2,'no duplicate left-hand controls');
   const sidebar=markup.match(/<aside\b[\s\S]*?<\/aside>/)[0];
   assert.doesNotMatch(sidebar,/region-choice|region-fields/);
   const directory=markup.match(/<section id="directory"[^>]*>([\s\S]*?)<\/section>/)[1];
@@ -168,14 +170,14 @@ test('page is an accessible relative-path directory with all labelled controls a
   assert.doesNotMatch(html,/fonts\.google|cdn\./);
 });
 
-test('region toolbar entry assets and transitive core import share the release cache token',async()=>{
+test('light technology entry assets and transitive core import share the release cache token',async()=>{
   const html=await file('../index.html');
   const app=await file('../assets/app.js');
   const tests=await file('./frontend.test.mjs');
-  assert.match(html,/src="\.\/assets\/app\.js\?v=region-tabs-1"/);
-  assert.match(html,/href="\.\/assets\/style\.css\?v=region-tabs-1"/);
-  assert.match(app,/from '\.\/core\.mjs\?v=region-tabs-1'/);
-  assert.match(tests,/import\('\.\.\/assets\/app\.js\?v=region-tabs-1'\)/);
+  assert.match(html,/src="\.\/assets\/app\.js\?v=light-tech-1"/);
+  assert.match(html,/href="\.\/assets\/style\.css\?v=light-tech-1"/);
+  assert.match(app,/from '\.\/core\.mjs\?v=light-tech-1'/);
+  assert.match(tests,/import\('\.\.\/assets\/app\.js\?v=light-tech-1'\)/);
 });
 
 test('filter markup groups advanced criteria in a closed disclosure without removing basic controls',async()=>{
@@ -228,6 +230,23 @@ test('styles use editorial Explore layout, chosen Chinese fonts, touch targets a
   assert.doesNotMatch(css,/@import|linear-gradient|backdrop-filter/);
 });
 
+test('light technology skin uses cool surfaces, blue interaction states and a restrained cyan status accent',async()=>{
+  const css=await file('../assets/style.css');
+  for(const [name,value] of Object.entries({paper:'#f4f8ff',surface:'#ffffff',ink:'#18324f',primary:'#1664d9','primary-hover':'#104eb2',focus:'#0969da',muted:'#52677f',line:'#cbd9eb','control-line':'#829ab8',wash:'#eaf2ff',accent:'#086b78','accent-wash':'#e3f6f8','date-ink':'#8c350b','date-bg':'#fff0e3','place-ink':'#145581','place-bg':'#e6f3ff'})) {
+    assert.ok(css.includes(`--${name}: ${value};`),`${name} has the approved light palette`);
+  }
+  assert.match(css,/:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--focus\)/);
+  for(const selector of ['topic','region']) {
+    assert.match(css,new RegExp('\\.'+selector+'-option input:checked \\+ span\\s*\\{[^}]*background:\\s*var\\(--primary\\)'));
+    assert.match(css,new RegExp('\\.'+selector+'-option input:focus-visible \\+ span\\s*\\{[^}]*outline:\\s*3px solid var\\(--focus\\)'));
+  }
+  assert.match(css,/\.primary-button:hover(?:[^{}]*)\{[^}]*background:\s*var\(--primary-hover\)/);
+  assert.match(css,/\.event-date\s*\{[^}]*color:\s*var\(--date-ink\)/,'the date rail remains warm and distinct');
+  assert.match(css,/\.event-state\s*\{[^}]*color:\s*var\(--accent\)[^}]*background:\s*var\(--accent-wash\)/);
+  assert.doesNotMatch(css,/--green|#(?:f7f5ef|fffef9|253c34|234d3e|5e6a61|d5d9ce|e9eee5|a3ada1|70776d|9b5b18|edeae3|66695f|17382b|f8ede8)\b/i,'no legacy warm/green interaction or neutral state leaks');
+  assert.doesNotMatch(css,/@import|linear-gradient|radial-gradient|backdrop-filter|box-shadow|text-shadow/);
+});
+
 test('compact styles reduce whitespace rather than shrinking text and distinguish both primary facts',async()=>{
   const css=await file('../assets/style.css');
   const rule=selector=>css.match(new RegExp('(?:^|\\n)'+selector.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*\\{([^}]+)\\}'))?.[1] || '';
@@ -238,7 +257,7 @@ test('compact styles reduce whitespace rather than shrinking text and distinguis
   assert.match(rule('.directory-layout'),/gap:\s*24px/);
   assert.match(rule('.directory-toolbar'),/margin-bottom:\s*10px/);
   assert.match(rule('.notice'),/padding:\s*6px 10px/);
-  assert.match(rule('.event-row'),/padding-block:\s*8px/);
+  assert.match(rule('.event-row'),/padding-block:\s*6px/,'keep rounded rows compact without shrinking text');
   assert.match(rule('.date-day'),/font-size:\s*24px/);
   assert.match(rule('.event-facts'),/repeat\(auto-fit,\s*minmax\(min\(100%,\s*260px\),\s*1fr\)\)/);
   assert.match(rule('.event-range'),/color:\s*var\(--date-ink\)/);
@@ -273,7 +292,7 @@ class NodeStub {
 }
 const docStub={createElement:tag=>new NodeStub(tag)};
 const walk=node=>[node,...node.children.flatMap(n=>typeof n==='string'?[]:walk(n))];
-async function ui(){try{return await import('../assets/app.js?v=region-tabs-1');}catch(e){if(e.code==='ERR_MODULE_NOT_FOUND')return {};throw e;}}
+async function ui(){try{return await import('../assets/app.js?v=light-tech-1');}catch(e){if(e.code==='ERR_MODULE_NOT_FOUND')return {};throw e;}}
 test('event rendering keeps source text inert, original title and local dates, and warns on stale verification',async()=>{
   const app=await ui();assert.equal(typeof app.renderEvent,'function');
   const row=app.renderEvent(docStub,{...base,title:'<img src=x onerror=alert(1)>',title_original:'Care Expo ORIGINAL',official_url:'javascript:alert(1)',source_url:'https://example.org/source',last_verified_at:'2026-11-20T00:00:00Z',source_status:'error'},NOW);
@@ -405,10 +424,11 @@ test('official catalog exploration reports verified versus pending items and war
 function pageStub(){
   const ids=['filters','filter-fields','q','region','country','city','month','from','to','status','sort','filter-error','advanced-summary','event-list','loading','load-error','load-error-message','retry','empty','empty-title','empty-message','empty-clear','clear-filters','result-count','freshness','sources-summary','source-list','update-times','source-status'];
   const nodes=Object.fromEntries(ids.map(id=>[id,new NodeStub()]));
-  nodes.status.value='not-ended';nodes.sort.value='date-asc';
+  // Match the actual HTML defaults: two directories, Taiwan selected; no all-region radio.
+  nodes.region.value='taiwan';nodes.status.value='not-ended';nodes.sort.value='date-asc';
   nodes['advanced-summary'].textContent='更多篩選';
   const topics=core.TOPICS.map(value=>Object.assign(new NodeStub('input'),{value}));
-  const regions=['','taiwan','overseas'].map(value=>Object.assign(new NodeStub('input'),{value,checked:value===''}));
+  const regions=['taiwan','overseas'].map(value=>Object.assign(new NodeStub('input'),{value,checked:value==='taiwan'}));
   const doc={...docStub,getElementById:id=>nodes[id],querySelectorAll:selector=>selector==='input[name="topic"]'?topics:selector==='input[name="region-choice"]'?regions:[]};
   return {doc,nodes,topics,regions};
 }
@@ -496,14 +516,15 @@ test('closed advanced filters indicate only extra criteria and clear the hint af
   assert.equal(advanced.open,false);
   await nodes['empty-clear'].fire('click');hint(false);assert.equal(nodes['filter-error'].hidden,true);
   nodes.country.value='TW';nodes.city.value='臺北';await nodes.filters.fire('change',{target:nodes.country});hint(true);
-  regions[2].checked=true;await nodes.filters.fire('change',{target:regions[2]});
+  regions.find(input=>input.value==='overseas').checked=true;await nodes.filters.fire('change',{target:regions.find(input=>input.value==='overseas')});
   assert.equal(nodes.country.value,'');assert.equal(nodes.city.value,'');hint(false);
   nodes.country.value='DE';nodes.city.value='Düsseldorf';await nodes.filters.fire('change',{target:nodes.country});hint(true);
   nodes.country.value='';await nodes.filters.fire('change',{target:nodes.country});hint(true);
   assert.equal(nodes.city.value,'Düsseldorf','a still-valid city remains applied');
   nodes.city.value='';await nodes.filters.fire('change',{target:nodes.city});hint(false);
-  nodes.region.value='';await nodes.filters.fire('change',{target:nodes.region});
+  nodes.region.value='taiwan';await nodes.filters.fire('change',{target:nodes.region});
   nodes.country.value='TW';nodes.city.value='臺北';await nodes.filters.fire('change',{target:nodes.country});
+  nodes.region.value='overseas';await nodes.filters.fire('change',{target:nodes.region});
   nodes.country.value='DE';await nodes.filters.fire('change',{target:nodes.country});
   assert.equal(nodes.city.value,'');hint(true);
   nodes.country.value='';await nodes.filters.fire('change',{target:nodes.country});hint(false);
@@ -515,22 +536,100 @@ test('filter hints and region choices are initialized even without data and pend
   nodes.region.value='overseas';nodes.status.value='all';let resolve;let requests=0;
   const directory=app.createDirectory(doc,{fetcher:()=>{requests++;return new Promise(done=>{resolve=done;});},now:()=>NOW});
   assert.equal(nodes['advanced-summary'].textContent,'更多篩選（已套用）');
-  assert.deepEqual(regions.map(input=>input.checked),[false,false,true]);
+  assert.deepEqual(regions.map(input=>input.checked),[false,true]);
   await directory.load();await nodes.retry.fire('click');assert.equal(requests,1,'pending loads cannot multiply API requests');
   resolve({ok:false});await directory.ready;
   assert.equal(nodes['load-error'].hidden,false);assert.equal(nodes['filter-fields'].disabled,true);
   await nodes.filters.fire('reset',{preventDefault(){}});
   assert.equal(nodes['advanced-summary'].textContent,'更多篩選');
-  assert.deepEqual(regions.map(input=>input.checked),[true,false,false]);
+  assert.deepEqual(regions.map(input=>input.checked),[false,true]);
   const retry=directory.load();assert.equal(requests,2);
   resolve({ok:true,json:async()=>({...dataset(),events:[],sources:[]})});await retry;
   assert.equal(nodes['load-error'].hidden,true);assert.equal(nodes.empty.hidden,false);
   nodes.status.value='unknown';await nodes.filters.fire('change',{target:nodes.status});
   assert.equal(nodes['advanced-summary'].textContent,'更多篩選（已套用）');
   nodes.region.value='taiwan';await nodes.filters.fire('change',{target:nodes.region});
-  assert.deepEqual(regions.map(input=>input.checked),[false,true,false]);
+  assert.deepEqual(regions.map(input=>input.checked),[true,false]);
   assert.deepEqual(nodes.country.children.map(input=>input.value),['']);
   directory.clearFilters();assert.equal(nodes['advanced-summary'].textContent,'更多篩選');
+});
+
+test('directory canonical defaults and invalid input/change values fall back to Taiwan without mixed results or facets',async()=>{
+  const app=await ui();
+  for(const initial of ['', 'all', 'invalid', 'taiwan', 'overseas']) {
+    const {doc,nodes,regions}=pageStub();
+    nodes.region.value=initial;
+    let resolve;
+    const directory=app.createDirectory(doc,{fetcher:()=>new Promise(done=>{resolve=done;}),now:()=>NOW});
+    const selected=initial==='overseas'?'overseas':'taiwan';
+    assert.equal(nodes.region.value,selected,'normalize before data is available');
+    assert.deepEqual(regions.filter(input=>input.checked).map(input=>input.value),[selected]);
+    resolve({ok:true,json:async()=>dataset()});await directory.ready;
+    for(const type of ['input','change']) {
+      for(const invalid of ['', 'all', 'unknown', 'TW', 'invalid', 'TAIWAN']) {
+        nodes.region.value='overseas';await nodes.filters.fire(type,{target:nodes.region});
+        nodes.country.value='DE';nodes.city.value='Düsseldorf';
+        nodes.region.value=invalid;await nodes.filters.fire(type,{target:nodes.region});
+        assert.equal(nodes.region.value,'taiwan');
+        assert.deepEqual(regions.filter(input=>input.checked).map(input=>input.value),['taiwan']);
+        assert.deepEqual(nodes.country.children.map(option=>option.value),['','TW']);
+        assert.deepEqual(nodes.city.children.map(option=>option.value),['','臺北']);
+        assert.equal(nodes.country.value,'');assert.equal(nodes.city.value,'');
+        assert.equal(nodes['event-list'].children.length,2);
+        assert.doesNotMatch(nodes['event-list'].textContent,/Remote/,'invalid values cannot reach the historical all-region API');
+      }
+    }
+    nodes.region.value='';directory.refresh();
+    assert.equal(nodes.region.value,'taiwan');assert.equal(nodes['event-list'].children.length,2);
+  }
+});
+
+test('canonical hidden input accepts non-bubbling programmatic input and change events',async()=>{
+  const app=await ui();const {doc,nodes,regions}=pageStub();
+  const directory=app.createDirectory(doc,{fetcher:async()=>({ok:true,json:async()=>dataset()}),now:()=>NOW});
+  await directory.ready;
+  for(const type of ['input','change']) {
+    for(const value of ['overseas','','taiwan','all']) {
+      nodes.region.value=value;
+      await nodes.region.fire(type,{target:nodes.region});
+      const canonical=value==='overseas'?'overseas':'taiwan';
+      assert.equal(nodes.region.value,canonical);
+      assert.deepEqual(regions.filter(input=>input.checked).map(input=>input.value),[canonical]);
+      assert.equal(nodes['event-list'].children.length,canonical==='overseas'?1:2);
+      assert.deepEqual(nodes.country.children.map(option=>option.value),['',canonical==='overseas'?'DE':'TW']);
+    }
+  }
+});
+
+test('clear APIs and canceled native reset clear other criteria but preserve either current region',async()=>{
+  const app=await ui();
+  for(const region of ['taiwan','overseas']) {
+    for(const action of ['clearFilters','reset','empty-clear']) {
+      const {doc,nodes,topics,regions}=pageStub();
+      nodes.region.value=region;
+      const directory=app.createDirectory(doc,{fetcher:async()=>({ok:true,json:async()=>dataset()}),now:()=>NOW});
+      await directory.ready;
+      Object.assign(nodes.q,{value:'no match'});topics[0].checked=true;
+      for(const [id,value] of Object.entries({country:region==='taiwan'?'TW':'DE',city:region==='taiwan'?'臺北':'Düsseldorf',month:'2027-01',from:'2027-01-03',to:'2026-12-01',status:'ended',sort:'title'})) nodes[id].value=value;
+      directory.refresh();
+      assert.equal(nodes['filter-error'].hidden,false);
+      let prevented=false;
+      if(action==='reset') await nodes.filters.fire('reset',{preventDefault(){prevented=true;}});
+      else if(action==='empty-clear') await nodes['empty-clear'].fire('click');
+      else directory.clearFilters();
+      if(action==='reset') assert.ok(prevented);
+      if(action==='empty-clear') assert.equal(nodes.q.focused,true);
+      assert.equal(nodes.region.value,region,`${action} retains ${region}`);
+      assert.deepEqual(regions.filter(input=>input.checked).map(input=>input.value),[region]);
+      for(const id of ['q','country','city','month','from','to']) assert.equal(nodes[id].value,'',id);
+      assert.equal(nodes.status.value,'not-ended');assert.equal(nodes.sort.value,'date-asc');
+      assert.ok(topics.every(topic=>!topic.checked));
+      assert.equal(nodes['filter-error'].hidden,true);
+      assert.equal(nodes['advanced-summary'].textContent,'更多篩選');
+      assert.equal(nodes['event-list'].children.length,region==='taiwan'?2:1);
+      assert.deepEqual(nodes.country.children.map(option=>option.value),['',region==='taiwan'?'TW':'DE']);
+    }
+  }
 });
 
 test('native region choices and canonical programmatic changes stay synchronized through facets and reset',async()=>{
@@ -544,8 +643,8 @@ test('native region choices and canonical programmatic changes stay synchronized
   topics[0].checked=true;
   nodes.country.value='TW';nodes.city.value='臺北';
   for(const type of ['input','change']) {
-    regions[2].checked=true;
-    await nodes.filters.fire(type,{target:regions[2]});
+    regions.find(input=>input.value==='overseas').checked=true;
+    await nodes.filters.fire(type,{target:regions.find(input=>input.value==='overseas')});
     assert.equal(nodes.region.value,'overseas');selected('overseas');
     assert.equal(nodes.country.value,'');assert.equal(nodes.city.value,'');
     assert.deepEqual(nodes.country.children.map(option=>option.value),['','DE']);
@@ -560,11 +659,11 @@ test('native region choices and canonical programmatic changes stay synchronized
   nodes.region.value='taiwan';directory.refresh();selected('taiwan');
   await directory.load();selected('taiwan');
   await nodes.filters.fire('reset',{preventDefault(){}});
-  selected('');assert.equal(nodes.region.value,'');
+  selected('taiwan');assert.equal(nodes.region.value,'taiwan');
   assert.ok(topics.every(topic=>!topic.checked));
-  assert.equal(nodes['event-list'].children.length,3);
-  regions[1].checked=true;await nodes.filters.fire('change',{target:regions[1]});
-  await nodes['empty-clear'].fire('click');selected('');assert.equal(nodes.q.focused,true);
+  assert.equal(nodes['event-list'].children.length,2);
+  regions.find(input=>input.value==='taiwan').checked=true;await nodes.filters.fire('change',{target:regions.find(input=>input.value==='taiwan')});
+  await nodes['empty-clear'].fire('click');selected('taiwan');assert.equal(nodes.q.focused,true);
 });
 
 test('external radio events apply immediately with the mobile sidebar closed and canonical events still synchronize',async()=>{
@@ -581,8 +680,8 @@ test('external radio events apply immediately with the mobile sidebar closed and
     nodes.country.value='TW';nodes.city.value='臺北';
     await nodes.filters.fire('change',{target:nodes.country});
     assert.equal(nodes['advanced-summary'].textContent,'更多篩選（已套用）');
-    regions[2].checked=true;
-    await regions[2].fire(type,{target:regions[2]}); // No form bubbling for external controls.
+    regions.find(input=>input.value==='overseas').checked=true;
+    await regions.find(input=>input.value==='overseas').fire(type,{target:regions.find(input=>input.value==='overseas')}); // No form bubbling for external controls.
     assert.equal(nodes.region.value,'overseas');selected('overseas');
     assert.equal(nodes.country.value,'');assert.equal(nodes.city.value,'');
     assert.deepEqual(nodes.country.children.map(option=>option.value),['','DE']);
@@ -592,23 +691,23 @@ test('external radio events apply immediately with the mobile sidebar closed and
     assert.equal(disclosure.open,false);
     assert.equal(nodes.sort.value,'date-desc');
     regions[0].checked=true;await regions[0].fire(type,{target:regions[0]});
-    selected('');assert.equal(nodes.region.value,'');
-    assert.deepEqual(titles(),['照護 Care（連結待確認）','Remote（連結待確認）','照護 Care（連結待確認）']);
+    selected('taiwan');assert.equal(nodes.region.value,'taiwan');
+    assert.deepEqual(titles(),['照護 Care（連結待確認）','照護 Care（連結待確認）']);
     topics[2].checked=true;await nodes.filters.fire('change',{target:topics[2]});
-    regions[1].checked=true;await regions[1].fire(type,{target:regions[1]});
+    regions.find(input=>input.value==='taiwan').checked=true;await regions.find(input=>input.value==='taiwan').fire(type,{target:regions.find(input=>input.value==='taiwan')});
     assert.ok(topics[2].checked);assert.equal(nodes['event-list'].children.length,0);
     nodes.q.value='retain';nodes.month.value='2027-01';nodes.from.value='2026-12-01';nodes.to.value='2027-01-03';nodes.status.value='all';
     let prevented=false;
     await nodes.filters.fire('reset',{preventDefault(){prevented=true;}});
     assert.ok(prevented,'cancel native reset so the canonical and associated controls reset together');
-    selected('');assert.equal(nodes.region.value,'');assert.equal(nodes.sort.value,'date-asc');
+    selected('taiwan');assert.equal(nodes.region.value,'taiwan');assert.equal(nodes.sort.value,'date-asc');
     for(const id of ['q','month','from','to','country','city']) assert.equal(nodes[id].value,'',id);
     assert.equal(nodes.status.value,'not-ended');assert.ok(topics.every(topic=>!topic.checked));
-    assert.equal(nodes['event-list'].children.length,3);
+    assert.equal(nodes['event-list'].children.length,2);
     assert.equal(nodes['advanced-summary'].textContent,'更多篩選');
   }
-  regions[2].checked=true;await regions[2].fire('change',{target:regions[2]});
-  await nodes['empty-clear'].fire('click');selected('');assert.equal(nodes.q.focused,true);
+  regions.find(input=>input.value==='overseas').checked=true;await regions.find(input=>input.value==='overseas').fire('change',{target:regions.find(input=>input.value==='overseas')});
+  await nodes['empty-clear'].fire('click');selected('overseas');assert.equal(nodes.q.focused,true);
   nodes.region.value='taiwan';await nodes.filters.fire('input',{target:nodes.region});selected('taiwan');
   nodes.region.value='overseas';await nodes.filters.fire('change',{target:nodes.region});selected('overseas');
 });
@@ -618,7 +717,7 @@ test('external region radios disable during every load and failure and enable on
   let resolve;let requests=0;
   const directory=app.createDirectory(doc,{fetcher:()=>{requests++;return new Promise(done=>{resolve=done;});},now:()=>NOW});
   const disabled=value=>{
-    assert.deepEqual(regions.map(input=>input.disabled),[value,value,value]);
+    assert.deepEqual(regions.map(input=>input.disabled),[value,value]);
     assert.equal(nodes['filter-fields'].disabled,value);assert.equal(nodes.sort.disabled,value);
   };
   disabled(true);
@@ -627,27 +726,46 @@ test('external region radios disable during every load and failure and enable on
   assert.equal(nodes['load-error'].hidden,false);
   const retry=nodes.retry.fire('click');disabled(true);assert.equal(requests,2);
   resolve({ok:true,json:async()=>dataset()});await retry;disabled(false);
-  regions[2].checked=true;await regions[2].fire('change',{target:regions[2]});
+  regions.find(input=>input.value==='overseas').checked=true;await regions.find(input=>input.value==='overseas').fire('change',{target:regions.find(input=>input.value==='overseas')});
   assert.equal(nodes.region.value,'overseas');assert.equal(nodes['event-list'].children.length,1);
   const reload=directory.load();disabled(true);
   resolve({ok:false});await reload;disabled(true);
   const recovery=nodes.retry.fire('click');disabled(true);
   resolve({ok:true,json:async()=>dataset()});await recovery;disabled(false);
   assert.equal(nodes.region.value,'overseas');
-  assert.deepEqual(regions.map(input=>input.checked),[false,false,true]);
+  assert.deepEqual(regions.map(input=>input.checked),[false,true]);
   assert.equal(nodes['event-list'].children.length,1);
 });
 
 test('region segments keep native focus and 44px targets while topics remain a two-by-two grid',async()=>{
   const css=await file('../assets/style.css');
-  assert.match(css,/\.region-fields\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(css,/\.region-fields\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
   assert.match(css,/\.region-option span\s*\{[^}]*min-height:\s*44px/);
-  assert.match(css,/\.region-option input:checked \+ span\s*\{[^}]*background:\s*var\(--green\)/);
+  assert.match(css,/\.region-option input:checked \+ span\s*\{[^}]*background:\s*var\(--primary\)/);
   assert.match(css,/\.region-option input:focus-visible \+ span\s*\{[^}]*outline:/);
   assert.match(css,/\.topic-fields\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
   assert.doesNotMatch(css,/\.topic-fields\s*\{[^}]*repeat\(4,/);
   const mobile=css.slice(css.indexOf('@media (max-width: 760px)'));
   assert.match(mobile,/\.directory-toolbar \.region-fields\s*\{[^}]*flex-basis:\s*100%/);
+});
+
+test('rounded light controls and exhibition rows retain compact Explore density without tiny sharp buttons',async()=>{
+  const css=await file('../assets/style.css');
+  const rule=selector=>css.match(new RegExp('(?:^|\\n)'+selector.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*\\{([^}]+)\\}'))?.[1] || '';
+  for(const [name,value] of Object.entries({'radius-control':'12px','radius-row':'12px','radius-small':'10px','radius-pill':'999px'})) assert.ok(css.includes(`--${name}: ${value};`),name);
+  for(const selector of ['button, input, select','input, select','.topic-option span','.primary-button']) assert.match(rule(selector),/border-radius:\s*var\(--radius-control\)/,selector);
+  for(const selector of ['.region-fields','.region-option span']) assert.match(rule(selector),/border-radius:\s*var\(--radius-pill\)/,selector);
+  assert.match(rule('.region-fields'),/max-width:\s*320px/,'two choices fit a compact desktop toolbar');
+  assert.match(rule('.event-row'),/border-radius:\s*var\(--radius-row\)/);
+  assert.match(rule('.event-row'),/border:\s*1px solid var\(--line\)/);
+  assert.match(rule('.event-row'),/background:\s*var\(--surface\)/);
+  assert.match(rule('.event-row'),/padding-block:\s*6px/);
+  assert.match(rule('.event-row'),/padding-inline:\s*9px/,'compensate the new side borders without narrowing content');
+  for(const selector of ['.event-state','.event-range','.event-place','.notice','.event-warning']) assert.match(rule(selector),/border-radius:\s*var\(--radius-small\)/,selector);
+  assert.doesNotMatch(css,/border-radius:\s*[123]px\b/,'small control and fact corners are consistently softened');
+  assert.match(rule('.event-list'),/gap:\s*4px/,'rows remain a dense directory, not oversized cards');
+  assert.match(rule('.text-button:hover:not(:disabled)'),/background:\s*var\(--wash\)/);
+  assert.match(rule('summary'),/border-radius:\s*var\(--radius-control\)/,'native disclosures also have a rounded focus perimeter');
 });
 
 test('region switch shares a compact desktop toolbar and a 16px full-width mobile row',async()=>{
@@ -712,7 +830,7 @@ test('optional filter disclosure tolerates missing views, matchMedia and disclos
     if(variant==='no-disclosure') doc.defaultView={matchMedia(){throw new Error('missing optional element must not register media listeners');}};
     await app.createDirectory(doc,{fetcher:async()=>({ok:true,json:async()=>dataset()}),now:()=>NOW}).ready;
     assert.equal(disclosure.open,true);
-    assert.equal(nodes['event-list'].children.length,3);
+    assert.equal(nodes['event-list'].children.length,2);
     assert.equal(nodes['load-error'].hidden,true);
   }
 });
@@ -733,15 +851,15 @@ test('directory transitions from loading to actual results and offers a working 
   assert.equal(nodes['load-error'].hidden,true);
   assert.equal(nodes.loading.hidden,true);
   assert.equal(nodes['filter-fields'].disabled,false);
-  assert.match(nodes['result-count'].textContent,/3 \/ 4/);
-  assert.equal(nodes['event-list'].children.length,3);
+  assert.match(nodes['result-count'].textContent,/2 \/ 4/);
+  assert.equal(nodes['event-list'].children.length,2);
   assert.match(nodes.freshness.textContent,/查核失敗/);
-  assert.equal(nodes.country.children.length,3);
+  assert.equal(nodes.country.children.length,2);
   assert.equal(nodes.month.children.length,4);
   assert.match(nodes['event-list'].textContent,/查核失敗/);
 });
 
-test('filter controls update results, preserve invalid dates, show empty results and reset every criterion',async()=>{
+test('filter controls update results, preserve invalid dates, show empty results and reset criteria within the current region',async()=>{
   const app=await ui();const {doc,nodes,topics}=pageStub();
   const directory=app.createDirectory(doc,{fetcher:async()=>({ok:true,json:async()=>dataset()}),now:()=>NOW});await directory.ready;
   nodes.q.value='does not exist';await nodes.filters.fire('input',{target:nodes.q});
@@ -758,16 +876,18 @@ test('filter controls update results, preserve invalid dates, show empty results
   nodes.from.validity={badInput:false};nodes.from.value='2027-01-03';nodes.to.value='2027-01-03';await nodes.filters.fire('change',{target:nodes.to});
   assert.equal(nodes['filter-error'].hidden,true);
   assert.equal(nodes['event-list'].children.length,1);
+  nodes.region.value='overseas';await nodes.filters.fire('change',{target:nodes.region});
   nodes.country.value='DE';await nodes.filters.fire('change',{target:nodes.country});
   assert.deepEqual(nodes.city.children.map(n=>n.value),['','Düsseldorf']);
   topics[2].checked=true;nodes.region.value='overseas';nodes.month.value='2027-01';nodes.status.value='all';nodes.sort.value='title';
   await nodes['empty-clear'].fire('click');
-  for(const id of ['q','region','country','city','month','from','to'])assert.equal(nodes[id].value,'');
+  for(const id of ['q','country','city','month','from','to'])assert.equal(nodes[id].value,'');
+  assert.equal(nodes.region.value,'overseas');
   assert.equal(nodes.status.value,'not-ended');assert.equal(nodes.sort.value,'date-asc');
   assert.ok(topics.every(topic=>!topic.checked));
-  assert.equal(nodes['event-list'].children.length,3);
+  assert.equal(nodes['event-list'].children.length,1);
   nodes.sort.value='date-desc';await nodes.sort.fire('change');
-  assert.match(nodes['event-list'].children[0].textContent,/2026-12-30/);
+  assert.match(nodes['event-list'].children[0].textContent,/2026-12-01/);
   let prevented=false;await nodes.filters.fire('submit',{preventDefault(){prevented=true;}});assert.equal(prevented,true);
 });
 

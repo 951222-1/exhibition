@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="從官方來源整理臺灣與海外的輔具、長照、遠距醫療與智慧醫療展覽。依主題、地點與日期查找，逐筆標示來源與最後查核時間。">
   <title>照護展覽誌｜醫療照護展覽目錄</title>
-  <link rel="stylesheet" href="./assets/style.css?v=region-tabs-1">
-  <script type="module" src="./assets/app.js?v=region-tabs-1"></script>
+  <link rel="stylesheet" href="./assets/style.css?v=light-tech-1">
+  <script type="module" src="./assets/app.js?v=light-tech-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#directory">跳至展覽目錄</a>
@@ -36,7 +36,7 @@
               <label class="topic-option"><input name="topic" type="checkbox" value="遠距醫療"><span>遠距醫療</span></label>
               <label class="topic-option"><input name="topic" type="checkbox" value="智慧醫療"><span>智慧醫療</span></label>
             </fieldset>
-            <input id="region" name="region" type="hidden" value="">
+            <input id="region" name="region" type="hidden" value="taiwan">
             <div class="field"><label for="month" class="sr-only">展覽月份</label><select id="month" name="month"><option value="">不限月份</option></select></div>
             <details class="advanced-filters"><summary id="advanced-summary">更多篩選</summary>
             <div class="field-pair"><div class="field"><label for="country">國家</label><select id="country" name="country"><option value="">所有國家</option></select></div><div class="field"><label for="city">城市</label><select id="city" name="city"><option value="">所有城市</option></select></div></div>
@@ -52,8 +52,7 @@
         <div class="directory-toolbar">
           <div><h2 id="directory-title">展覽目錄</h2><p id="result-count" class="result-count" role="status" aria-live="polite" aria-atomic="true">正在讀取官方來源資料…</p></div>
           <fieldset class="region-fields"><legend class="sr-only">展覽地區</legend>
-            <label class="region-option"><input name="region-choice" type="radio" value="" checked form="filters" disabled><span>全部</span></label>
-            <label class="region-option"><input name="region-choice" type="radio" value="taiwan" form="filters" disabled><span>臺灣展覽</span></label>
+            <label class="region-option"><input name="region-choice" type="radio" value="taiwan" checked form="filters" disabled><span>臺灣展覽</span></label>
             <label class="region-option"><input name="region-choice" type="radio" value="overseas" form="filters" disabled><span>國外展覽</span></label>
           </fieldset>
           <div class="sort-field"><label for="sort">排序方式</label><select id="sort" name="sort" form="filters" disabled><option value="date-asc">展期由近到遠</option><option value="date-desc">展期由遠到近</option><option value="title">展名順序</option><option value="verified">最近查核</option></select></div>

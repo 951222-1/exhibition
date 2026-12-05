@@ -1,0 +1,8 @@
+
+Traceback (most recent call last):
+  File "C:\Users\ph090\AppData\Local\hermes\cache\scratch\exhibition-light-tech-qa.py", line 181, in <module>
+    check(name+'-compact-row-height-preserved',measurements['firstHeight']<=previous['firstHeight']+0.5,{'before':previous['firstHeight'],'after':measurements['firstHeight']})
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ph090\AppData\Local\hermes\cache\scratch\exhibition-light-tech-qa.py", line 43, in check
+    raise AssertionError(name + ': ' + json.dumps(details, ensure_ascii=True))
+AssertionError: 1280x720-compact-row-height-preserved: {"before": 168.78125, "after": 169.78125}

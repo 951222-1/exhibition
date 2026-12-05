@@ -1,0 +1,3 @@
+$ git diff --cached --name-only
+
+EXIT_CODE=0

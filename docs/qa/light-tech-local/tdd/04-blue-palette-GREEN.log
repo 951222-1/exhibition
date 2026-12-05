@@ -1,0 +1,12 @@
+$ node --test --test-name-pattern=light technology skin tests/frontend.test.mjs
+✔ light technology skin uses cool surfaces, blue interaction states and a restrained cyan status accent (4.5179ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 84.4577
+
+EXIT_CODE=0

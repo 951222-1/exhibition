@@ -1,0 +1,86 @@
+✔ directory starts with the only native region group outside the collapsible sidebar and associated with filters (6.2948ms)
+✔ safeURL only permits absolute HTTP and HTTPS URLs (0.3192ms)
+✔ eventStatus uses event timezone and inclusive local end dates; unknown dates stay unknown (12.0997ms)
+✔ filter validation reports invalid and reversed date ranges without erasing input (0.1894ms)
+✔ filters combine search, OR multi-topics, region, country, city, status and inclusive date overlap (4.2156ms)
+✔ facets derive country/city and every overlapping month from actual events (0.463ms)
+✔ freshness never mistakes generated or attempt timestamps for a successful update (0.2276ms)
+✔ weekly payload stays fresh for 72 hours and becomes stale only beyond its interval plus grace (0.1566ms)
+✔ incomplete or unsafe freshness policy falls back to legacy 48 hours without mutating payloads (0.3188ms)
+✔ loadEvents fetches a relative no-store resource and rejects broken responses with Chinese messages (0.9072ms)
+✔ page is an accessible relative-path directory with all labelled controls and fallback states (2.0609ms)
+✔ light technology entry assets and transitive core import share the release cache token (1.9179ms)
+✔ filter markup groups advanced criteria in a closed disclosure without removing basic controls (0.9561ms)
+✔ basic filters remove redundant visible labels and keep the reading reminder in the footer (6.2397ms)
+✔ styles use editorial Explore layout, chosen Chinese fonts, touch targets and keyboard focus (0.9482ms)
+✔ light technology skin uses cool surfaces, blue interaction states and a restrained cyan status accent (1.1663ms)
+✖ compact styles reduce whitespace rather than shrinking text and distinguish both primary facts (1.7331ms)
+✔ event rendering keeps source text inert, original title and local dates, and warns on stale verification (1.5491ms)
+✔ primary facts show labelled full dates and location outside every disclosure (0.5784ms)
+✔ secondary information is in a closed native disclosure while links and warnings stay visible (0.7035ms)
+✔ unknown primary facts remain explicit outside details without fabricated dates or unsafe links (1.4163ms)
+✔ event warnings use the safe legacy threshold when a caller supplies an invalid age limit (1.0638ms)
+✔ source panel reports real counts, partial/full success separately and Chinese failure notices (0.6615ms)
+✔ official catalog exploration reports verified versus pending items and warns on incomplete scans (1.8984ms)
+✔ source details explain payload cadence and grace without relabelling legacy data as weekly (3.9426ms)
+✔ directory applies weekly freshness consistently to banner, events and individual sources (3.8245ms)
+✔ record-level freshness uses each success timestamp even when the overall payload was just updated (7.0291ms)
+✔ closed advanced filters indicate only extra criteria and clear the hint after reset or facet removal (32.7817ms)
+✔ filter hints and region choices are initialized even without data and pending loads retain the API guard (1.7589ms)
+✔ directory canonical defaults and invalid input/change values fall back to Taiwan without mixed results or facets (105.7242ms)
+✔ canonical hidden input accepts non-bubbling programmatic input and change events (7.2575ms)
+✔ clear APIs and canceled native reset clear other criteria but preserve either current region (13.2344ms)
+✔ native region choices and canonical programmatic changes stay synchronized through facets and reset (7.8112ms)
+✔ external radio events apply immediately with the mobile sidebar closed and canonical events still synchronize (15.6449ms)
+✔ external region radios disable during every load and failure and enable only after a successful retry (3.2256ms)
+✔ region segments keep native focus and 44px targets while topics remain a two-by-two grid (5.8656ms)
+✖ rounded light controls and exhibition rows retain compact Explore density without tiny sharp buttons (2.7783ms)
+✔ region switch shares a compact desktop toolbar and a 16px full-width mobile row (1.203ms)
+✔ mobile filter disclosure follows breakpoint changes without resetting any filter values (2.5288ms)
+✔ optional filter disclosure tolerates missing views, matchMedia and disclosure nodes (3.1632ms)
+✔ directory transitions from loading to actual results and offers a working retry after failure (1.0805ms)
+✔ filter controls update results, preserve invalid dates, show empty results and reset criteria within the current region (5.2863ms)
+✔ empty official dataset is distinguished from no matching results and never implies a successful update (0.4581ms)
+✔ browser module entry actually boots against document and fetch without a backend dependency (3.5529ms)
+✔ malformed localized fields are rejected before the UI can leak English runtime errors (0.314ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 43
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 375.5772
+
+✖ failing tests:
+
+test at tests\frontend.test.mjs:250:1
+✖ compact styles reduce whitespace rather than shrinking text and distinguish both primary facts (1.7331ms)
+  AssertionError [ERR_ASSERTION]: compensate the new top border without increasing row height
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:260:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: ' display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding-block: 8px; padding-inline: 10px; border: 1px solid var(--line); border-radius: var(--radius-row); background: var(--surface); ',
+    expected: /padding-block:\s*7px 8px/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\frontend.test.mjs:752:1
+✖ rounded light controls and exhibition rows retain compact Explore density without tiny sharp buttons (2.7783ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /padding-block:\s*7px 8px/. Input:
+
+  ' display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding-block: 8px; padding-inline: 10px; border: 1px solid var(--line); border-radius: var(--radius-row); background: var(--surface); '
+
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:762:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: ' display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding-block: 8px; padding-inline: 10px; border: 1px solid var(--line); border-radius: var(--radius-row); background: var(--surface); ',
+    expected: /padding-block:\s*7px 8px/,
+    operator: 'match',
+    diff: 'simple'
+  }

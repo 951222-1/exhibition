@@ -1,4 +1,4 @@
-import {safeURL, isDate, eventStatus, isStale, freshnessPolicy, dataHealth, filterEvents, getFacets, loadEvents} from './core.mjs?v=region-tabs-1';
+import {safeURL, isDate, eventStatus, isStale, freshnessPolicy, dataHealth, filterEvents, getFacets, loadEvents} from './core.mjs?v=light-tech-1';
 
 export function renderSources(doc, data, now = new Date()) {
   const health = dataHealth(data,now);
@@ -146,13 +146,15 @@ export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new 
   const topicInputs = [...doc.querySelectorAll('input[name="topic"]')];
   const regionInputs = [...doc.querySelectorAll('input[name="region-choice"]')];
   function syncRegion() {
+    if (!['taiwan','overseas'].includes(get('region').value)) get('region').value = 'taiwan';
     for (const input of regionInputs) input.checked = input.value === get('region').value;
   }
   const filterNames = ['q','region','country','city','month','from','to','status','sort'];
   function menus() {
+    syncRegion();
     if (!data) return;
     const region = get('region').value;
-    const events = data.events.filter(event=>region === 'taiwan' ? event.country_code === 'TW' : region === 'overseas' ? event.country_code && event.country_code !== 'TW' : true);
+    const events = data.events.filter(event=>region === 'taiwan' ? event.country_code === 'TW' : event.country_code && event.country_code !== 'TW');
     const facets = getFacets(events);
     setMenu('country','所有國家',facets.countries.map(country=>({value:country.code,label:country.name})));
     setMenu('city','所有城市',getFacets(events,get('country').value).cities.map(city=>({value:city,label:city})));
@@ -236,7 +238,8 @@ export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new 
     }
   }
   function clearFilters() {
-    for (const name of filterNames) get(name).value = name === 'status' ? 'not-ended' : name === 'sort' ? 'date-asc' : '';
+    // Region is the active directory, not a disposable search criterion.
+    for (const name of filterNames.filter(name=>name !== 'region')) get(name).value = name === 'status' ? 'not-ended' : name === 'sort' ? 'date-asc' : '';
     for (const input of topicInputs) input.checked = false;
     menus();
     refresh();
@@ -252,6 +255,8 @@ export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new 
   get('filters').addEventListener('submit',event=>event.preventDefault());
   get('filters').addEventListener('input',change);
   get('filters').addEventListener('change',change);
+  // Programmatic canonical events need not bubble; bubbling ones use the form handler once.
+  for (const type of ['input','change']) get('region').addEventListener(type,event=>{if (!event.bubbles) change(event);});
   // External form association does not make radio events bubble through the form.
   for (const input of regionInputs) {
     input.addEventListener('input',change);

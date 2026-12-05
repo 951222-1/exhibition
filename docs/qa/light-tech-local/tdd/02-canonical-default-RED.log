@@ -1,0 +1,31 @@
+$ node --test --test-name-pattern=directory canonical defaults tests/frontend.test.mjs
+✖ directory canonical defaults and invalid input/change values fall back to Taiwan without mixed results or facets (3.7127ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15092.8424
+
+✖ failing tests:
+
+test at tests\frontend.test.mjs:538:1
+✖ directory canonical defaults and invalid input/change values fall back to Taiwan without mixed results or facets (3.7127ms)
+  AssertionError [ERR_ASSERTION]: normalize before data is available
+
+  '' !== 'taiwan'
+
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:546:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'taiwan',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+EXIT_CODE=1

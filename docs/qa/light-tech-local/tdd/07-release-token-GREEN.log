@@ -1,0 +1,12 @@
+$ node --test --test-name-pattern=light technology entry tests/frontend.test.mjs
+✔ light technology entry assets and transitive core import share the release cache token (3.9467ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.0168
+
+EXIT_CODE=0

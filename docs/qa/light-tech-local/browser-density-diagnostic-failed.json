@@ -1,0 +1,805 @@
+{
+  "url": "http://127.0.0.1:5188/",
+  "checks": [
+    {
+      "name": "release-version",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "two-native-regions-no-all",
+      "passed": true,
+      "details": {
+        "values": [
+          "taiwan",
+          "overseas"
+        ],
+        "labels": [
+          "臺灣展覽",
+          "國外展覽"
+        ],
+        "associated": true,
+        "outsideSidebar": true,
+        "inDirectory": true
+      }
+    },
+    {
+      "name": "initially-taiwan-only",
+      "passed": true,
+      "details": {
+        "region": "taiwan",
+        "checked": [
+          "taiwan"
+        ],
+        "count": 4,
+        "expected": 4,
+        "countries": [
+          "TW"
+        ],
+        "titles": [
+          "台灣醫療科技展 2026",
+          "高雄智慧城市展 2027（含醫療展區）",
+          "ATLife 臺灣輔具暨長期照護大展 2027",
+          "HATS 高齡健康產業博覽會 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1280x720-100-percent-readable-no-overflow",
+      "passed": true,
+      "details": {
+        "width": 1280,
+        "height": 720,
+        "dpr": 1,
+        "scale": 1,
+        "zoom": "1",
+        "overflow": false,
+        "font": "16px"
+      }
+    },
+    {
+      "name": "1280x720-click-taiwan",
+      "passed": true,
+      "details": {
+        "region": "taiwan",
+        "checked": [
+          "taiwan"
+        ],
+        "count": 4,
+        "expected": 4,
+        "countries": [
+          "TW"
+        ],
+        "titles": [
+          "台灣醫療科技展 2026",
+          "高雄智慧城市展 2027（含醫療展區）",
+          "ATLife 臺灣輔具暨長期照護大展 2027",
+          "HATS 高齡健康產業博覽會 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1280x720-click-overseas",
+      "passed": true,
+      "details": {
+        "region": "overseas",
+        "checked": [
+          "overseas"
+        ],
+        "count": 6,
+        "expected": 6,
+        "countries": [
+          "DE",
+          "JP",
+          "TH"
+        ],
+        "titles": [
+          "DMEA 數位醫療展 2027",
+          "MEDICAL JAPAN 東京醫療與照護展 2027",
+          "MEDICAL FAIR THAILAND",
+          "REHACARE 國際復健與照護展 2027",
+          "MEDICAL JAPAN 大阪醫療與照護展 2027",
+          "MEDICA 國際醫療器材展 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1280x720-visible-44px-targets",
+      "passed": true,
+      "details": [
+        {
+          "visible": true,
+          "disabled": false,
+          "width": 154,
+          "height": 44
+        },
+        {
+          "visible": true,
+          "disabled": false,
+          "width": 154,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "1280x720-keyboard-wraps-to-taiwan",
+      "passed": true,
+      "details": {
+        "region": "taiwan",
+        "checked": [
+          "taiwan"
+        ],
+        "count": 4,
+        "expected": 4,
+        "countries": [
+          "TW"
+        ],
+        "titles": [
+          "台灣醫療科技展 2026",
+          "高雄智慧城市展 2027（含醫療展區）",
+          "ATLife 臺灣輔具暨長期照護大展 2027",
+          "HATS 高齡健康產業博覽會 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1280x720-keyboard-toggles-to-overseas",
+      "passed": true,
+      "details": {
+        "region": "overseas",
+        "checked": [
+          "overseas"
+        ],
+        "count": 6,
+        "expected": 6,
+        "countries": [
+          "DE",
+          "JP",
+          "TH"
+        ],
+        "titles": [
+          "DMEA 數位醫療展 2027",
+          "MEDICAL JAPAN 東京醫療與照護展 2027",
+          "MEDICAL FAIR THAILAND",
+          "REHACARE 國際復健與照護展 2027",
+          "MEDICAL JAPAN 大阪醫療與照護展 2027",
+          "MEDICA 國際醫療器材展 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1280x720-clear-preserves-overseas",
+      "passed": true,
+      "details": {
+        "region": "overseas",
+        "checked": [
+          "overseas"
+        ],
+        "count": 6,
+        "expected": 6,
+        "countries": [
+          "DE",
+          "JP",
+          "TH"
+        ],
+        "titles": [
+          "DMEA 數位醫療展 2027",
+          "MEDICAL JAPAN 東京醫療與照護展 2027",
+          "MEDICAL FAIR THAILAND",
+          "REHACARE 國際復健與照護展 2027",
+          "MEDICAL JAPAN 大阪醫療與照護展 2027",
+          "MEDICA 國際醫療器材展 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1280x720-dates-and-location-visible",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "1280x720-compact-row-height-preserved",
+      "passed": true,
+      "details": {
+        "before": 168.78125,
+        "after": 168.78125
+      }
+    },
+    {
+      "name": "1280x720-png-dimensions",
+      "passed": true,
+      "details": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "1366x768-100-percent-readable-no-overflow",
+      "passed": true,
+      "details": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "scale": 1,
+        "zoom": "1",
+        "overflow": false,
+        "font": "16px"
+      }
+    },
+    {
+      "name": "1366x768-click-taiwan",
+      "passed": true,
+      "details": {
+        "region": "taiwan",
+        "checked": [
+          "taiwan"
+        ],
+        "count": 4,
+        "expected": 4,
+        "countries": [
+          "TW"
+        ],
+        "titles": [
+          "台灣醫療科技展 2026",
+          "高雄智慧城市展 2027（含醫療展區）",
+          "ATLife 臺灣輔具暨長期照護大展 2027",
+          "HATS 高齡健康產業博覽會 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1366x768-click-overseas",
+      "passed": true,
+      "details": {
+        "region": "overseas",
+        "checked": [
+          "overseas"
+        ],
+        "count": 6,
+        "expected": 6,
+        "countries": [
+          "DE",
+          "JP",
+          "TH"
+        ],
+        "titles": [
+          "DMEA 數位醫療展 2027",
+          "MEDICAL JAPAN 東京醫療與照護展 2027",
+          "MEDICAL FAIR THAILAND",
+          "REHACARE 國際復健與照護展 2027",
+          "MEDICAL JAPAN 大阪醫療與照護展 2027",
+          "MEDICA 國際醫療器材展 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1366x768-visible-44px-targets",
+      "passed": true,
+      "details": [
+        {
+          "visible": true,
+          "disabled": false,
+          "width": 154,
+          "height": 44
+        },
+        {
+          "visible": true,
+          "disabled": false,
+          "width": 154,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "1366x768-keyboard-wraps-to-taiwan",
+      "passed": true,
+      "details": {
+        "region": "taiwan",
+        "checked": [
+          "taiwan"
+        ],
+        "count": 4,
+        "expected": 4,
+        "countries": [
+          "TW"
+        ],
+        "titles": [
+          "台灣醫療科技展 2026",
+          "高雄智慧城市展 2027（含醫療展區）",
+          "ATLife 臺灣輔具暨長期照護大展 2027",
+          "HATS 高齡健康產業博覽會 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1366x768-keyboard-toggles-to-overseas",
+      "passed": true,
+      "details": {
+        "region": "overseas",
+        "checked": [
+          "overseas"
+        ],
+        "count": 6,
+        "expected": 6,
+        "countries": [
+          "DE",
+          "JP",
+          "TH"
+        ],
+        "titles": [
+          "DMEA 數位醫療展 2027",
+          "MEDICAL JAPAN 東京醫療與照護展 2027",
+          "MEDICAL FAIR THAILAND",
+          "REHACARE 國際復健與照護展 2027",
+          "MEDICAL JAPAN 大阪醫療與照護展 2027",
+          "MEDICA 國際醫療器材展 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1366x768-clear-preserves-overseas",
+      "passed": true,
+      "details": {
+        "region": "overseas",
+        "checked": [
+          "overseas"
+        ],
+        "count": 6,
+        "expected": 6,
+        "countries": [
+          "DE",
+          "JP",
+          "TH"
+        ],
+        "titles": [
+          "DMEA 數位醫療展 2027",
+          "MEDICAL JAPAN 東京醫療與照護展 2027",
+          "MEDICAL FAIR THAILAND",
+          "REHACARE 國際復健與照護展 2027",
+          "MEDICAL JAPAN 大阪醫療與照護展 2027",
+          "MEDICA 國際醫療器材展 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1366x768-dates-and-location-visible",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "1366x768-compact-row-height-preserved",
+      "passed": true,
+      "details": {
+        "before": 168.78125,
+        "after": 168.78125
+      }
+    },
+    {
+      "name": "1366x768-png-dimensions",
+      "passed": true,
+      "details": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "1024x600-100-percent-readable-no-overflow",
+      "passed": true,
+      "details": {
+        "width": 1024,
+        "height": 600,
+        "dpr": 1,
+        "scale": 1,
+        "zoom": "1",
+        "overflow": false,
+        "font": "16px"
+      }
+    },
+    {
+      "name": "1024x600-click-taiwan",
+      "passed": true,
+      "details": {
+        "region": "taiwan",
+        "checked": [
+          "taiwan"
+        ],
+        "count": 4,
+        "expected": 4,
+        "countries": [
+          "TW"
+        ],
+        "titles": [
+          "台灣醫療科技展 2026",
+          "高雄智慧城市展 2027（含醫療展區）",
+          "ATLife 臺灣輔具暨長期照護大展 2027",
+          "HATS 高齡健康產業博覽會 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1024x600-click-overseas",
+      "passed": true,
+      "details": {
+        "region": "overseas",
+        "checked": [
+          "overseas"
+        ],
+        "count": 6,
+        "expected": 6,
+        "countries": [
+          "DE",
+          "JP",
+          "TH"
+        ],
+        "titles": [
+          "DMEA 數位醫療展 2027",
+          "MEDICAL JAPAN 東京醫療與照護展 2027",
+          "MEDICAL FAIR THAILAND",
+          "REHACARE 國際復健與照護展 2027",
+          "MEDICAL JAPAN 大阪醫療與照護展 2027",
+          "MEDICA 國際醫療器材展 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1024x600-visible-44px-targets",
+      "passed": true,
+      "details": [
+        {
+          "visible": true,
+          "disabled": false,
+          "width": 154,
+          "height": 44
+        },
+        {
+          "visible": true,
+          "disabled": false,
+          "width": 154,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "1024x600-keyboard-wraps-to-taiwan",
+      "passed": true,
+      "details": {
+        "region": "taiwan",
+        "checked": [
+          "taiwan"
+        ],
+        "count": 4,
+        "expected": 4,
+        "countries": [
+          "TW"
+        ],
+        "titles": [
+          "台灣醫療科技展 2026",
+          "高雄智慧城市展 2027（含醫療展區）",
+          "ATLife 臺灣輔具暨長期照護大展 2027",
+          "HATS 高齡健康產業博覽會 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1024x600-keyboard-toggles-to-overseas",
+      "passed": true,
+      "details": {
+        "region": "overseas",
+        "checked": [
+          "overseas"
+        ],
+        "count": 6,
+        "expected": 6,
+        "countries": [
+          "DE",
+          "JP",
+          "TH"
+        ],
+        "titles": [
+          "DMEA 數位醫療展 2027",
+          "MEDICAL JAPAN 東京醫療與照護展 2027",
+          "MEDICAL FAIR THAILAND",
+          "REHACARE 國際復健與照護展 2027",
+          "MEDICAL JAPAN 大阪醫療與照護展 2027",
+          "MEDICA 國際醫療器材展 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1024x600-clear-preserves-overseas",
+      "passed": true,
+      "details": {
+        "region": "overseas",
+        "checked": [
+          "overseas"
+        ],
+        "count": 6,
+        "expected": 6,
+        "countries": [
+          "DE",
+          "JP",
+          "TH"
+        ],
+        "titles": [
+          "DMEA 數位醫療展 2027",
+          "MEDICAL JAPAN 東京醫療與照護展 2027",
+          "MEDICAL FAIR THAILAND",
+          "REHACARE 國際復健與照護展 2027",
+          "MEDICAL JAPAN 大阪醫療與照護展 2027",
+          "MEDICA 國際醫療器材展 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1024x600-dates-and-location-visible",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "1024x600-compact-row-height-preserved",
+      "passed": true,
+      "details": {
+        "before": 168.78125,
+        "after": 168.78125
+      }
+    },
+    {
+      "name": "1024x600-png-dimensions",
+      "passed": true,
+      "details": [
+        1024,
+        600
+      ]
+    },
+    {
+      "name": "924x526-100-percent-readable-no-overflow",
+      "passed": true,
+      "details": {
+        "width": 924,
+        "height": 526,
+        "dpr": 1,
+        "scale": 1,
+        "zoom": "1",
+        "overflow": false,
+        "font": "16px"
+      }
+    },
+    {
+      "name": "924x526-click-taiwan",
+      "passed": true,
+      "details": {
+        "region": "taiwan",
+        "checked": [
+          "taiwan"
+        ],
+        "count": 4,
+        "expected": 4,
+        "countries": [
+          "TW"
+        ],
+        "titles": [
+          "台灣醫療科技展 2026",
+          "高雄智慧城市展 2027（含醫療展區）",
+          "ATLife 臺灣輔具暨長期照護大展 2027",
+          "HATS 高齡健康產業博覽會 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "924x526-click-overseas",
+      "passed": true,
+      "details": {
+        "region": "overseas",
+        "checked": [
+          "overseas"
+        ],
+        "count": 6,
+        "expected": 6,
+        "countries": [
+          "DE",
+          "JP",
+          "TH"
+        ],
+        "titles": [
+          "DMEA 數位醫療展 2027",
+          "MEDICAL JAPAN 東京醫療與照護展 2027",
+          "MEDICAL FAIR THAILAND",
+          "REHACARE 國際復健與照護展 2027",
+          "MEDICAL JAPAN 大阪醫療與照護展 2027",
+          "MEDICA 國際醫療器材展 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "924x526-visible-44px-targets",
+      "passed": true,
+      "details": [
+        {
+          "visible": true,
+          "disabled": false,
+          "width": 134.90625,
+          "height": 44
+        },
+        {
+          "visible": true,
+          "disabled": false,
+          "width": 134.90625,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "924x526-keyboard-wraps-to-taiwan",
+      "passed": true,
+      "details": {
+        "region": "taiwan",
+        "checked": [
+          "taiwan"
+        ],
+        "count": 4,
+        "expected": 4,
+        "countries": [
+          "TW"
+        ],
+        "titles": [
+          "台灣醫療科技展 2026",
+          "高雄智慧城市展 2027（含醫療展區）",
+          "ATLife 臺灣輔具暨長期照護大展 2027",
+          "HATS 高齡健康產業博覽會 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "924x526-keyboard-toggles-to-overseas",
+      "passed": true,
+      "details": {
+        "region": "overseas",
+        "checked": [
+          "overseas"
+        ],
+        "count": 6,
+        "expected": 6,
+        "countries": [
+          "DE",
+          "JP",
+          "TH"
+        ],
+        "titles": [
+          "DMEA 數位醫療展 2027",
+          "MEDICAL JAPAN 東京醫療與照護展 2027",
+          "MEDICAL FAIR THAILAND",
+          "REHACARE 國際復健與照護展 2027",
+          "MEDICAL JAPAN 大阪醫療與照護展 2027",
+          "MEDICA 國際醫療器材展 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "924x526-clear-preserves-overseas",
+      "passed": true,
+      "details": {
+        "region": "overseas",
+        "checked": [
+          "overseas"
+        ],
+        "count": 6,
+        "expected": 6,
+        "countries": [
+          "DE",
+          "JP",
+          "TH"
+        ],
+        "titles": [
+          "DMEA 數位醫療展 2027",
+          "MEDICAL JAPAN 東京醫療與照護展 2027",
+          "MEDICAL FAIR THAILAND",
+          "REHACARE 國際復健與照護展 2027",
+          "MEDICAL JAPAN 大阪醫療與照護展 2027",
+          "MEDICA 國際醫療器材展 2027"
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "924x526-dates-and-location-visible",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "924x526-compact-row-height-preserved",
+      "passed": false,
+      "details": {
+        "before": 168.78125,
+        "after": 205.171875
+      }
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 720,
+      "dimensions": {
+        "width": 1280,
+        "height": 720,
+        "dpr": 1,
+        "scale": 1,
+        "zoom": "1",
+        "overflow": false,
+        "font": "16px"
+      },
+      "measurements": {
+        "firstTop": 258.890625,
+        "firstHeight": 168.78125,
+        "fullyVisibleRows": 2,
+        "sidebarHeight": 356,
+        "groupTop": 147.1875,
+        "groupBottom": 199.1875,
+        "firstFactsVisible": true
+      }
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "dimensions": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "scale": 1,
+        "zoom": "1",
+        "overflow": false,
+        "font": "16px"
+      },
+      "measurements": {
+        "firstTop": 258.890625,
+        "firstHeight": 168.78125,
+        "fullyVisibleRows": 2,
+        "sidebarHeight": 356,
+        "groupTop": 147.1875,
+        "groupBottom": 199.1875,
+        "firstFactsVisible": true
+      }
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "dimensions": {
+        "width": 1024,
+        "height": 600,
+        "dpr": 1,
+        "scale": 1,
+        "zoom": "1",
+        "overflow": false,
+        "font": "16px"
+      },
+      "measurements": {
+        "firstTop": 258.890625,
+        "firstHeight": 168.78125,
+        "fullyVisibleRows": 1,
+        "sidebarHeight": 356,
+        "groupTop": 147.1875,
+        "groupBottom": 199.1875,
+        "firstFactsVisible": true
+      }
+    }
+  ]
+}

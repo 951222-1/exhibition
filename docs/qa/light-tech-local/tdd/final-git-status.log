@@ -1,0 +1,10 @@
+$ git status --short
+ M README.md
+ M assets/app.js
+ M assets/style.css
+ M index.html
+ M tests/frontend.test.mjs
+ M "\345\261\225\350\246\275\351\200\243\347\265\220\347\270\275\350\241\250.md"
+?? docs/qa/light-tech-before/
+
+EXIT_CODE=0

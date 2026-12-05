@@ -1,0 +1,33 @@
+$ node --test --test-name-pattern=clear APIs tests/frontend.test.mjs
+✖ clear APIs and canceled native reset clear other criteria but preserve either current region (29.2346ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 97.9272
+
+✖ failing tests:
+
+test at tests\frontend.test.mjs:568:1
+✖ clear APIs and canceled native reset clear other criteria but preserve either current region (29.2346ms)
+  AssertionError [ERR_ASSERTION]: clearFilters retains overseas
+  + actual - expected
+
+  + 'taiwan'
+  - 'overseas'
+
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:586:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'taiwan',
+    expected: 'overseas',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+EXIT_CODE=1

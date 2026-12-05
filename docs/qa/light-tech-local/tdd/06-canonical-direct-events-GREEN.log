@@ -1,0 +1,12 @@
+$ node --test --test-name-pattern=canonical hidden input tests/frontend.test.mjs
+✔ canonical hidden input accepts non-bubbling programmatic input and change events (192.8329ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 394.1948
+
+EXIT_CODE=0

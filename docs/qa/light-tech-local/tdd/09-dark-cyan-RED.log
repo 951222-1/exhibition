@@ -1,0 +1,28 @@
+$ node --test --test-name-pattern=light technology skin tests/frontend.test.mjs
+✖ light technology skin uses cool surfaces, blue interaction states and a restrained cyan status accent (3.0654ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80.4633
+
+✖ failing tests:
+
+test at tests\frontend.test.mjs:233:1
+✖ light technology skin uses cool surfaces, blue interaction states and a restrained cyan status accent (3.0654ms)
+  AssertionError [ERR_ASSERTION]: accent has the approved light palette
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:236:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+EXIT_CODE=1
