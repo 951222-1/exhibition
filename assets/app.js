@@ -1,4 +1,4 @@
-import {safeURL, isDate, eventStatus, isStale, freshnessPolicy, dataHealth, filterEvents, getFacets, loadEvents} from './core.mjs?v=light-tech-1';
+import {safeURL, isDate, eventStatus, isStale, freshnessPolicy, dataHealth, filterEvents, getFacets, loadEvents} from './core.mjs?v=cool-tech-1';
 
 export function renderSources(doc, data, now = new Date()) {
   const health = dataHealth(data,now);

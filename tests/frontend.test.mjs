@@ -174,10 +174,10 @@ test('light technology entry assets and transitive core import share the release
   const html=await file('../index.html');
   const app=await file('../assets/app.js');
   const tests=await file('./frontend.test.mjs');
-  assert.match(html,/src="\.\/assets\/app\.js\?v=light-tech-1"/);
-  assert.match(html,/href="\.\/assets\/style\.css\?v=light-tech-1"/);
-  assert.match(app,/from '\.\/core\.mjs\?v=light-tech-1'/);
-  assert.match(tests,/import\('\.\.\/assets\/app\.js\?v=light-tech-1'\)/);
+  assert.match(html,/src="\.\/assets\/app\.js\?v=cool-tech-1"/);
+  assert.match(html,/href="\.\/assets\/style\.css\?v=cool-tech-1"/);
+  assert.match(app,/from '\.\/core\.mjs\?v=cool-tech-1'/);
+  assert.match(tests,/import\('\.\.\/assets\/app\.js\?v=cool-tech-1'\)/);
 });
 
 test('filter markup groups advanced criteria in a closed disclosure without removing basic controls',async()=>{
@@ -232,7 +232,7 @@ test('styles use editorial Explore layout, chosen Chinese fonts, touch targets a
 
 test('light technology skin uses cool surfaces, blue interaction states and a restrained cyan status accent',async()=>{
   const css=await file('../assets/style.css');
-  for(const [name,value] of Object.entries({paper:'#f4f8ff',surface:'#ffffff',ink:'#18324f',primary:'#1664d9','primary-hover':'#104eb2',focus:'#0969da',muted:'#52677f',line:'#cbd9eb','control-line':'#829ab8',wash:'#eaf2ff',accent:'#086b78','accent-wash':'#e3f6f8','date-ink':'#8c350b','date-bg':'#fff0e3','place-ink':'#145581','place-bg':'#e6f3ff'})) {
+  for(const [name,value] of Object.entries({paper:'#f4f8ff',surface:'#ffffff',ink:'#18324f',primary:'#1664d9','primary-hover':'#104eb2',focus:'#0969da',muted:'#52677f',line:'#cbd9eb','control-line':'#829ab8',wash:'#eaf2ff',accent:'#086b78','accent-wash':'#e3f6f8','date-ink':'#194d91','date-bg':'#e7f0ff','place-ink':'#125b6b','place-bg':'#e4f4f8',warning:'#34458a','warning-line':'#b9c8ed','warning-bg':'#eef2ff',danger:'#4b2e83','danger-bg':'#f0edff'})) {
     assert.ok(css.includes(`--${name}: ${value};`),`${name} has the approved light palette`);
   }
   assert.match(css,/:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--focus\)/);
@@ -241,7 +241,8 @@ test('light technology skin uses cool surfaces, blue interaction states and a re
     assert.match(css,new RegExp('\\.'+selector+'-option input:focus-visible \\+ span\\s*\\{[^}]*outline:\\s*3px solid var\\(--focus\\)'));
   }
   assert.match(css,/\.primary-button:hover(?:[^{}]*)\{[^}]*background:\s*var\(--primary-hover\)/);
-  assert.match(css,/\.event-date\s*\{[^}]*color:\s*var\(--date-ink\)/,'the date rail remains warm and distinct');
+  assert.match(css,/\.event-date\s*\{[^}]*color:\s*var\(--date-ink\)/,'the date rail uses the cool date token');
+  assert.doesNotMatch(css,/#(?:8c350b|fff0e3|87420e|dfbd9e|fff3e8|b4233d|fff1f4)\b/i,'retired orange, cream and warm error colors cannot return');
   assert.match(css,/\.event-state\s*\{[^}]*color:\s*var\(--accent\)[^}]*background:\s*var\(--accent-wash\)/);
   assert.doesNotMatch(css,/--green|#(?:f7f5ef|fffef9|253c34|234d3e|5e6a61|d5d9ce|e9eee5|a3ada1|70776d|9b5b18|edeae3|66695f|17382b|f8ede8)\b/i,'no legacy warm/green interaction or neutral state leaks');
   assert.doesNotMatch(css,/@import|linear-gradient|radial-gradient|backdrop-filter|box-shadow|text-shadow/);
@@ -292,7 +293,7 @@ class NodeStub {
 }
 const docStub={createElement:tag=>new NodeStub(tag)};
 const walk=node=>[node,...node.children.flatMap(n=>typeof n==='string'?[]:walk(n))];
-async function ui(){try{return await import('../assets/app.js?v=light-tech-1');}catch(e){if(e.code==='ERR_MODULE_NOT_FOUND')return {};throw e;}}
+async function ui(){try{return await import('../assets/app.js?v=cool-tech-1');}catch(e){if(e.code==='ERR_MODULE_NOT_FOUND')return {};throw e;}}
 test('event rendering keeps source text inert, original title and local dates, and warns on stale verification',async()=>{
   const app=await ui();assert.equal(typeof app.renderEvent,'function');
   const row=app.renderEvent(docStub,{...base,title:'<img src=x onerror=alert(1)>',title_original:'Care Expo ORIGINAL',official_url:'javascript:alert(1)',source_url:'https://example.org/source',last_verified_at:'2026-11-20T00:00:00Z',source_status:'error'},NOW);

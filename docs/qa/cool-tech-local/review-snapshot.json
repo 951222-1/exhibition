@@ -1,0 +1,10 @@
+{
+  "files_sha256_lf": {
+    "index.html": "c5ff5540916406ed00472b4ac7c64112e738f8af5905eee64c4a37ca6485e86e",
+    "assets/app.js": "4fbfdf9053d0031fb28c6bd4d77b65ec1df997995f3b6db6d41930a303e8e37d",
+    "assets/style.css": "842ca7e4e16c3758e8138d3acce23d504e4a65b30c93426e9de6d66edbfcecb5",
+    "tests/frontend.test.mjs": "1e06be8ebb8758860847a231c2bafc2baa7ad383dcb2e9c884d4df83aee55c57"
+  },
+  "layout_unchanged": true,
+  "backend_core_workflow_unchanged": true
+}

@@ -1,0 +1,30 @@
+{
+  "normalization": "line endings and trailing whitespace only",
+  "files": [
+    {
+      "path": "cache-red.log",
+      "original_sha256": "09f4e39d9dfa2a41341e5194d9cec5b01d6ae5201567a94db14f130d39b307a3",
+      "normalized_sha256": "54a331b734080c820c41fcbd28f2086ee8fd4816aa4885f9b92c8c34e303544a"
+    },
+    {
+      "path": "frontend-green.log",
+      "original_sha256": "cf709c3cc2bded0e09b641bc40c0330518b833f7b4d3c3d0081f3fcd7d209cbe",
+      "normalized_sha256": "1fc9917f58ec6e538dc428c4965a2d8ee612b7ac3b5753d7ea2ea2b4c8c441a5"
+    },
+    {
+      "path": "palette-green.log",
+      "original_sha256": "0077ba6ff737e27df0d692a0d74dde711367f52afcb06942e60f13509beaee83",
+      "normalized_sha256": "c7e81e04d8820526d268b3474ec177c63c688f641a43e933205ecf55e28d1122"
+    },
+    {
+      "path": "palette-red.log",
+      "original_sha256": "d9e1d9fb91fe01518fd17f52549ebcbc4d928a9c5cdef2c38b8b05aaac63cebd",
+      "normalized_sha256": "0e4d8e9a7b5c4435b22bc82c3e0c56b74dc1a394e23eed4b822c41a39b3f0702"
+    },
+    {
+      "path": "python-tests.log",
+      "original_sha256": "26a3e0eb733940a05606da7f66da79e1585643327228d3aef84ba1f544fd9477",
+      "normalized_sha256": "418e1b6d7ad6ca57fdc2478091b0efced88f78d464a11852a5299c58460a9586"
+    }
+  ]
+}
