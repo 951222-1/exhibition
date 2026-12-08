@@ -1,0 +1,1153 @@
+{
+  "url": "http://127.0.0.1:5189/",
+  "before": true,
+  "passed": true,
+  "check_count": 43,
+  "checks": [
+    {
+      "name": "default-taiwan-current-date-not-ended",
+      "passed": true,
+      "details": {
+        "region": "taiwan",
+        "checked": [
+          "taiwan"
+        ],
+        "ids": [
+          "kaohsiung-smartcity-2027",
+          "atlife-2027",
+          "hats-2027"
+        ],
+        "expectedIds": [
+          "kaohsiung-smartcity-2027",
+          "atlife-2027",
+          "hats-2027"
+        ],
+        "countries": [
+          "TW"
+        ],
+        "groups": [],
+        "expectedGroups": [
+          {
+            "month": "2027-03",
+            "ids": [
+              "kaohsiung-smartcity-2027"
+            ]
+          },
+          {
+            "month": "2027-05",
+            "ids": [
+              "atlife-2027"
+            ]
+          },
+          {
+            "month": "2027-08",
+            "ids": [
+              "hats-2027"
+            ]
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1280x900-100-percent-readable-no-overflow",
+      "passed": true,
+      "details": {
+        "width": 1280,
+        "height": 900,
+        "dpr": 1,
+        "scale": 1,
+        "zoom": "1",
+        "font": "16px",
+        "overflow": false
+      }
+    },
+    {
+      "name": "1280x900-prominent-native-touch-regions",
+      "passed": true,
+      "details": [
+        {
+          "visible": true,
+          "disabled": false,
+          "width": 154,
+          "height": 44
+        },
+        {
+          "visible": true,
+          "disabled": false,
+          "width": 154,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "1280x900-click-taiwan",
+      "passed": true,
+      "details": {
+        "region": "taiwan",
+        "checked": [
+          "taiwan"
+        ],
+        "ids": [
+          "kaohsiung-smartcity-2027",
+          "atlife-2027",
+          "hats-2027"
+        ],
+        "expectedIds": [
+          "kaohsiung-smartcity-2027",
+          "atlife-2027",
+          "hats-2027"
+        ],
+        "countries": [
+          "TW"
+        ],
+        "groups": [],
+        "expectedGroups": [
+          {
+            "month": "2027-03",
+            "ids": [
+              "kaohsiung-smartcity-2027"
+            ]
+          },
+          {
+            "month": "2027-05",
+            "ids": [
+              "atlife-2027"
+            ]
+          },
+          {
+            "month": "2027-08",
+            "ids": [
+              "hats-2027"
+            ]
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1280x900-click-overseas",
+      "passed": true,
+      "details": {
+        "region": "overseas",
+        "checked": [
+          "overseas"
+        ],
+        "ids": [
+          "dmea-2027",
+          "medical-japan-tokyo-2027",
+          "catalog-0454dce0adc6-2027",
+          "rehacare-2027",
+          "medical-japan-osaka-2027",
+          "medica-2027"
+        ],
+        "expectedIds": [
+          "dmea-2027",
+          "medical-japan-tokyo-2027",
+          "catalog-0454dce0adc6-2027",
+          "rehacare-2027",
+          "medical-japan-osaka-2027",
+          "medica-2027"
+        ],
+        "countries": [
+          "DE",
+          "JP",
+          "TH"
+        ],
+        "groups": [],
+        "expectedGroups": [
+          {
+            "month": "2027-04",
+            "ids": [
+              "dmea-2027"
+            ]
+          },
+          {
+            "month": "2027-05",
+            "ids": [
+              "medical-japan-tokyo-2027"
+            ]
+          },
+          {
+            "month": "2027-09",
+            "ids": [
+              "catalog-0454dce0adc6-2027",
+              "rehacare-2027",
+              "medical-japan-osaka-2027"
+            ]
+          },
+          {
+            "month": "2027-11",
+            "ids": [
+              "medica-2027"
+            ]
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1280x900-native-arrow-wrap",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "1280x900-core-facts-not-hidden",
+      "passed": true,
+      "details": {
+        "firstTop": 258.890625,
+        "firstHeight": 165.78125,
+        "factsBottom": 373.671875,
+        "fullyVisibleRows": 3,
+        "datesVisible": true,
+        "placeVisible": true
+      }
+    },
+    {
+      "name": "1280x900-png-dimensions",
+      "passed": true,
+      "details": [
+        1280,
+        900
+      ]
+    },
+    {
+      "name": "1366x768-100-percent-readable-no-overflow",
+      "passed": true,
+      "details": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "scale": 1,
+        "zoom": "1",
+        "font": "16px",
+        "overflow": false
+      }
+    },
+    {
+      "name": "1366x768-prominent-native-touch-regions",
+      "passed": true,
+      "details": [
+        {
+          "visible": true,
+          "disabled": false,
+          "width": 154,
+          "height": 44
+        },
+        {
+          "visible": true,
+          "disabled": false,
+          "width": 154,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "1366x768-click-taiwan",
+      "passed": true,
+      "details": {
+        "region": "taiwan",
+        "checked": [
+          "taiwan"
+        ],
+        "ids": [
+          "kaohsiung-smartcity-2027",
+          "atlife-2027",
+          "hats-2027"
+        ],
+        "expectedIds": [
+          "kaohsiung-smartcity-2027",
+          "atlife-2027",
+          "hats-2027"
+        ],
+        "countries": [
+          "TW"
+        ],
+        "groups": [],
+        "expectedGroups": [
+          {
+            "month": "2027-03",
+            "ids": [
+              "kaohsiung-smartcity-2027"
+            ]
+          },
+          {
+            "month": "2027-05",
+            "ids": [
+              "atlife-2027"
+            ]
+          },
+          {
+            "month": "2027-08",
+            "ids": [
+              "hats-2027"
+            ]
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1366x768-click-overseas",
+      "passed": true,
+      "details": {
+        "region": "overseas",
+        "checked": [
+          "overseas"
+        ],
+        "ids": [
+          "dmea-2027",
+          "medical-japan-tokyo-2027",
+          "catalog-0454dce0adc6-2027",
+          "rehacare-2027",
+          "medical-japan-osaka-2027",
+          "medica-2027"
+        ],
+        "expectedIds": [
+          "dmea-2027",
+          "medical-japan-tokyo-2027",
+          "catalog-0454dce0adc6-2027",
+          "rehacare-2027",
+          "medical-japan-osaka-2027",
+          "medica-2027"
+        ],
+        "countries": [
+          "DE",
+          "JP",
+          "TH"
+        ],
+        "groups": [],
+        "expectedGroups": [
+          {
+            "month": "2027-04",
+            "ids": [
+              "dmea-2027"
+            ]
+          },
+          {
+            "month": "2027-05",
+            "ids": [
+              "medical-japan-tokyo-2027"
+            ]
+          },
+          {
+            "month": "2027-09",
+            "ids": [
+              "catalog-0454dce0adc6-2027",
+              "rehacare-2027",
+              "medical-japan-osaka-2027"
+            ]
+          },
+          {
+            "month": "2027-11",
+            "ids": [
+              "medica-2027"
+            ]
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1366x768-native-arrow-wrap",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "1366x768-core-facts-not-hidden",
+      "passed": true,
+      "details": {
+        "firstTop": 258.890625,
+        "firstHeight": 165.78125,
+        "factsBottom": 373.671875,
+        "fullyVisibleRows": 3,
+        "datesVisible": true,
+        "placeVisible": true
+      }
+    },
+    {
+      "name": "1366x768-png-dimensions",
+      "passed": true,
+      "details": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "1024x768-100-percent-readable-no-overflow",
+      "passed": true,
+      "details": {
+        "width": 1024,
+        "height": 768,
+        "dpr": 1,
+        "scale": 1,
+        "zoom": "1",
+        "font": "16px",
+        "overflow": false
+      }
+    },
+    {
+      "name": "1024x768-prominent-native-touch-regions",
+      "passed": true,
+      "details": [
+        {
+          "visible": true,
+          "disabled": false,
+          "width": 154,
+          "height": 44
+        },
+        {
+          "visible": true,
+          "disabled": false,
+          "width": 154,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "1024x768-click-taiwan",
+      "passed": true,
+      "details": {
+        "region": "taiwan",
+        "checked": [
+          "taiwan"
+        ],
+        "ids": [
+          "kaohsiung-smartcity-2027",
+          "atlife-2027",
+          "hats-2027"
+        ],
+        "expectedIds": [
+          "kaohsiung-smartcity-2027",
+          "atlife-2027",
+          "hats-2027"
+        ],
+        "countries": [
+          "TW"
+        ],
+        "groups": [],
+        "expectedGroups": [
+          {
+            "month": "2027-03",
+            "ids": [
+              "kaohsiung-smartcity-2027"
+            ]
+          },
+          {
+            "month": "2027-05",
+            "ids": [
+              "atlife-2027"
+            ]
+          },
+          {
+            "month": "2027-08",
+            "ids": [
+              "hats-2027"
+            ]
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1024x768-click-overseas",
+      "passed": true,
+      "details": {
+        "region": "overseas",
+        "checked": [
+          "overseas"
+        ],
+        "ids": [
+          "dmea-2027",
+          "medical-japan-tokyo-2027",
+          "catalog-0454dce0adc6-2027",
+          "rehacare-2027",
+          "medical-japan-osaka-2027",
+          "medica-2027"
+        ],
+        "expectedIds": [
+          "dmea-2027",
+          "medical-japan-tokyo-2027",
+          "catalog-0454dce0adc6-2027",
+          "rehacare-2027",
+          "medical-japan-osaka-2027",
+          "medica-2027"
+        ],
+        "countries": [
+          "DE",
+          "JP",
+          "TH"
+        ],
+        "groups": [],
+        "expectedGroups": [
+          {
+            "month": "2027-04",
+            "ids": [
+              "dmea-2027"
+            ]
+          },
+          {
+            "month": "2027-05",
+            "ids": [
+              "medical-japan-tokyo-2027"
+            ]
+          },
+          {
+            "month": "2027-09",
+            "ids": [
+              "catalog-0454dce0adc6-2027",
+              "rehacare-2027",
+              "medical-japan-osaka-2027"
+            ]
+          },
+          {
+            "month": "2027-11",
+            "ids": [
+              "medica-2027"
+            ]
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "1024x768-native-arrow-wrap",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "1024x768-core-facts-not-hidden",
+      "passed": true,
+      "details": {
+        "firstTop": 258.890625,
+        "firstHeight": 165.78125,
+        "factsBottom": 373.671875,
+        "fullyVisibleRows": 3,
+        "datesVisible": true,
+        "placeVisible": true
+      }
+    },
+    {
+      "name": "1024x768-png-dimensions",
+      "passed": true,
+      "details": [
+        1024,
+        768
+      ]
+    },
+    {
+      "name": "924x526-100-percent-readable-no-overflow",
+      "passed": true,
+      "details": {
+        "width": 924,
+        "height": 526,
+        "dpr": 1,
+        "scale": 1,
+        "zoom": "1",
+        "font": "16px",
+        "overflow": false
+      }
+    },
+    {
+      "name": "924x526-prominent-native-touch-regions",
+      "passed": true,
+      "details": [
+        {
+          "visible": true,
+          "disabled": false,
+          "width": 134.90625,
+          "height": 44
+        },
+        {
+          "visible": true,
+          "disabled": false,
+          "width": 134.90625,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "924x526-click-taiwan",
+      "passed": true,
+      "details": {
+        "region": "taiwan",
+        "checked": [
+          "taiwan"
+        ],
+        "ids": [
+          "kaohsiung-smartcity-2027",
+          "atlife-2027",
+          "hats-2027"
+        ],
+        "expectedIds": [
+          "kaohsiung-smartcity-2027",
+          "atlife-2027",
+          "hats-2027"
+        ],
+        "countries": [
+          "TW"
+        ],
+        "groups": [],
+        "expectedGroups": [
+          {
+            "month": "2027-03",
+            "ids": [
+              "kaohsiung-smartcity-2027"
+            ]
+          },
+          {
+            "month": "2027-05",
+            "ids": [
+              "atlife-2027"
+            ]
+          },
+          {
+            "month": "2027-08",
+            "ids": [
+              "hats-2027"
+            ]
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "924x526-click-overseas",
+      "passed": true,
+      "details": {
+        "region": "overseas",
+        "checked": [
+          "overseas"
+        ],
+        "ids": [
+          "dmea-2027",
+          "medical-japan-tokyo-2027",
+          "catalog-0454dce0adc6-2027",
+          "rehacare-2027",
+          "medical-japan-osaka-2027",
+          "medica-2027"
+        ],
+        "expectedIds": [
+          "dmea-2027",
+          "medical-japan-tokyo-2027",
+          "catalog-0454dce0adc6-2027",
+          "rehacare-2027",
+          "medical-japan-osaka-2027",
+          "medica-2027"
+        ],
+        "countries": [
+          "DE",
+          "JP",
+          "TH"
+        ],
+        "groups": [],
+        "expectedGroups": [
+          {
+            "month": "2027-04",
+            "ids": [
+              "dmea-2027"
+            ]
+          },
+          {
+            "month": "2027-05",
+            "ids": [
+              "medical-japan-tokyo-2027"
+            ]
+          },
+          {
+            "month": "2027-09",
+            "ids": [
+              "catalog-0454dce0adc6-2027",
+              "rehacare-2027",
+              "medical-japan-osaka-2027"
+            ]
+          },
+          {
+            "month": "2027-11",
+            "ids": [
+              "medica-2027"
+            ]
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "924x526-native-arrow-wrap",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "924x526-core-facts-not-hidden",
+      "passed": true,
+      "details": {
+        "firstTop": 258.890625,
+        "firstHeight": 202.171875,
+        "factsBottom": 410.0625,
+        "fullyVisibleRows": 1,
+        "datesVisible": true,
+        "placeVisible": true
+      }
+    },
+    {
+      "name": "924x526-png-dimensions",
+      "passed": true,
+      "details": [
+        924,
+        526
+      ]
+    },
+    {
+      "name": "390x844-100-percent-readable-no-overflow",
+      "passed": true,
+      "details": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "scale": 1,
+        "zoom": "1",
+        "font": "16px",
+        "overflow": false
+      }
+    },
+    {
+      "name": "390x844-prominent-native-touch-regions",
+      "passed": true,
+      "details": [
+        {
+          "visible": true,
+          "disabled": false,
+          "width": 173,
+          "height": 44
+        },
+        {
+          "visible": true,
+          "disabled": false,
+          "width": 173,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "390x844-click-taiwan",
+      "passed": true,
+      "details": {
+        "region": "taiwan",
+        "checked": [
+          "taiwan"
+        ],
+        "ids": [
+          "kaohsiung-smartcity-2027",
+          "atlife-2027",
+          "hats-2027"
+        ],
+        "expectedIds": [
+          "kaohsiung-smartcity-2027",
+          "atlife-2027",
+          "hats-2027"
+        ],
+        "countries": [
+          "TW"
+        ],
+        "groups": [],
+        "expectedGroups": [
+          {
+            "month": "2027-03",
+            "ids": [
+              "kaohsiung-smartcity-2027"
+            ]
+          },
+          {
+            "month": "2027-05",
+            "ids": [
+              "atlife-2027"
+            ]
+          },
+          {
+            "month": "2027-08",
+            "ids": [
+              "hats-2027"
+            ]
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "390x844-click-overseas",
+      "passed": true,
+      "details": {
+        "region": "overseas",
+        "checked": [
+          "overseas"
+        ],
+        "ids": [
+          "dmea-2027",
+          "medical-japan-tokyo-2027",
+          "catalog-0454dce0adc6-2027",
+          "rehacare-2027",
+          "medical-japan-osaka-2027",
+          "medica-2027"
+        ],
+        "expectedIds": [
+          "dmea-2027",
+          "medical-japan-tokyo-2027",
+          "catalog-0454dce0adc6-2027",
+          "rehacare-2027",
+          "medical-japan-osaka-2027",
+          "medica-2027"
+        ],
+        "countries": [
+          "DE",
+          "JP",
+          "TH"
+        ],
+        "groups": [],
+        "expectedGroups": [
+          {
+            "month": "2027-04",
+            "ids": [
+              "dmea-2027"
+            ]
+          },
+          {
+            "month": "2027-05",
+            "ids": [
+              "medical-japan-tokyo-2027"
+            ]
+          },
+          {
+            "month": "2027-09",
+            "ids": [
+              "catalog-0454dce0adc6-2027",
+              "rehacare-2027",
+              "medical-japan-osaka-2027"
+            ]
+          },
+          {
+            "month": "2027-11",
+            "ids": [
+              "medica-2027"
+            ]
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "390x844-native-arrow-wrap",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "390x844-core-facts-not-hidden",
+      "passed": true,
+      "details": {
+        "firstTop": 405.78125,
+        "firstHeight": 237.171875,
+        "factsBottom": 587.953125,
+        "fullyVisibleRows": 1,
+        "datesVisible": true,
+        "placeVisible": true
+      }
+    },
+    {
+      "name": "390x844-png-dimensions",
+      "passed": true,
+      "details": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "320x780-100-percent-readable-no-overflow",
+      "passed": true,
+      "details": {
+        "width": 320,
+        "height": 780,
+        "dpr": 1,
+        "scale": 1,
+        "zoom": "1",
+        "font": "16px",
+        "overflow": false
+      }
+    },
+    {
+      "name": "320x780-prominent-native-touch-regions",
+      "passed": true,
+      "details": [
+        {
+          "visible": true,
+          "disabled": false,
+          "width": 138,
+          "height": 44
+        },
+        {
+          "visible": true,
+          "disabled": false,
+          "width": 138,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "320x780-click-taiwan",
+      "passed": true,
+      "details": {
+        "region": "taiwan",
+        "checked": [
+          "taiwan"
+        ],
+        "ids": [
+          "kaohsiung-smartcity-2027",
+          "atlife-2027",
+          "hats-2027"
+        ],
+        "expectedIds": [
+          "kaohsiung-smartcity-2027",
+          "atlife-2027",
+          "hats-2027"
+        ],
+        "countries": [
+          "TW"
+        ],
+        "groups": [],
+        "expectedGroups": [
+          {
+            "month": "2027-03",
+            "ids": [
+              "kaohsiung-smartcity-2027"
+            ]
+          },
+          {
+            "month": "2027-05",
+            "ids": [
+              "atlife-2027"
+            ]
+          },
+          {
+            "month": "2027-08",
+            "ids": [
+              "hats-2027"
+            ]
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "320x780-click-overseas",
+      "passed": true,
+      "details": {
+        "region": "overseas",
+        "checked": [
+          "overseas"
+        ],
+        "ids": [
+          "dmea-2027",
+          "medical-japan-tokyo-2027",
+          "catalog-0454dce0adc6-2027",
+          "rehacare-2027",
+          "medical-japan-osaka-2027",
+          "medica-2027"
+        ],
+        "expectedIds": [
+          "dmea-2027",
+          "medical-japan-tokyo-2027",
+          "catalog-0454dce0adc6-2027",
+          "rehacare-2027",
+          "medical-japan-osaka-2027",
+          "medica-2027"
+        ],
+        "countries": [
+          "DE",
+          "JP",
+          "TH"
+        ],
+        "groups": [],
+        "expectedGroups": [
+          {
+            "month": "2027-04",
+            "ids": [
+              "dmea-2027"
+            ]
+          },
+          {
+            "month": "2027-05",
+            "ids": [
+              "medical-japan-tokyo-2027"
+            ]
+          },
+          {
+            "month": "2027-09",
+            "ids": [
+              "catalog-0454dce0adc6-2027",
+              "rehacare-2027",
+              "medical-japan-osaka-2027"
+            ]
+          },
+          {
+            "month": "2027-11",
+            "ids": [
+              "medica-2027"
+            ]
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "name": "320x780-native-arrow-wrap",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "320x780-core-facts-not-hidden",
+      "passed": true,
+      "details": {
+        "firstTop": 469.78125,
+        "firstHeight": 325.5625,
+        "factsBottom": 696.34375,
+        "fullyVisibleRows": 0,
+        "datesVisible": true,
+        "placeVisible": true
+      }
+    },
+    {
+      "name": "320x780-png-dimensions",
+      "passed": true,
+      "details": [
+        320,
+        780
+      ]
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 900,
+      "dimensions": {
+        "width": 1280,
+        "height": 900,
+        "dpr": 1,
+        "scale": 1,
+        "zoom": "1",
+        "font": "16px",
+        "overflow": false
+      },
+      "measurements": {
+        "firstTop": 258.890625,
+        "firstHeight": 165.78125,
+        "factsBottom": 373.671875,
+        "fullyVisibleRows": 3,
+        "datesVisible": true,
+        "placeVisible": true
+      }
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "dimensions": {
+        "width": 1366,
+        "height": 768,
+        "dpr": 1,
+        "scale": 1,
+        "zoom": "1",
+        "font": "16px",
+        "overflow": false
+      },
+      "measurements": {
+        "firstTop": 258.890625,
+        "firstHeight": 165.78125,
+        "factsBottom": 373.671875,
+        "fullyVisibleRows": 3,
+        "datesVisible": true,
+        "placeVisible": true
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "dimensions": {
+        "width": 1024,
+        "height": 768,
+        "dpr": 1,
+        "scale": 1,
+        "zoom": "1",
+        "font": "16px",
+        "overflow": false
+      },
+      "measurements": {
+        "firstTop": 258.890625,
+        "firstHeight": 165.78125,
+        "factsBottom": 373.671875,
+        "fullyVisibleRows": 3,
+        "datesVisible": true,
+        "placeVisible": true
+      }
+    },
+    {
+      "width": 924,
+      "height": 526,
+      "dimensions": {
+        "width": 924,
+        "height": 526,
+        "dpr": 1,
+        "scale": 1,
+        "zoom": "1",
+        "font": "16px",
+        "overflow": false
+      },
+      "measurements": {
+        "firstTop": 258.890625,
+        "firstHeight": 202.171875,
+        "factsBottom": 410.0625,
+        "fullyVisibleRows": 1,
+        "datesVisible": true,
+        "placeVisible": true
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dimensions": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "scale": 1,
+        "zoom": "1",
+        "font": "16px",
+        "overflow": false
+      },
+      "measurements": {
+        "firstTop": 405.78125,
+        "firstHeight": 237.171875,
+        "factsBottom": 587.953125,
+        "fullyVisibleRows": 1,
+        "datesVisible": true,
+        "placeVisible": true
+      }
+    },
+    {
+      "width": 320,
+      "height": 780,
+      "dimensions": {
+        "width": 320,
+        "height": 780,
+        "dpr": 1,
+        "scale": 1,
+        "zoom": "1",
+        "font": "16px",
+        "overflow": false
+      },
+      "measurements": {
+        "firstTop": 469.78125,
+        "firstHeight": 325.5625,
+        "factsBottom": 696.34375,
+        "fullyVisibleRows": 0,
+        "datesVisible": true,
+        "placeVisible": true
+      }
+    }
+  ]
+}

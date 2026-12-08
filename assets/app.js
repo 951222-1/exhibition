@@ -1,4 +1,4 @@
-import {safeURL, isDate, eventStatus, isStale, freshnessPolicy, dataHealth, filterEvents, getFacets, loadEvents} from './core.mjs?v=cool-tech-1';
+import {safeURL, isDate, eventStatus, isStale, freshnessPolicy, dataHealth, filterEvents, getFacets, loadEvents} from './core.mjs?v=timeline-1';
 
 export function renderSources(doc, data, now = new Date()) {
   const health = dataHealth(data,now);
@@ -72,12 +72,8 @@ function staleMessage(maxAgeHours) {
 
 export function renderEvent(doc, event, now = new Date(), maxAgeHours = 48) {
   const row = element(doc,'article','event-row');
-  const date = element(doc,'div','event-date');
-  date.setAttribute('aria-hidden','true');
+  row.setAttribute('data-id',event.id);
   const datesKnown = isDate(event.start_date) && isDate(event.end_date) && event.start_date <= event.end_date;
-  if (datesKnown) {
-    date.append(element(doc,'span','date-month',event.start_date.slice(0,7).replace('-','.')),element(doc,'span','date-day',event.start_date.slice(8)),element(doc,'span','date-through',`至 ${event.end_date.slice(0,7) === event.start_date.slice(0,7) ? event.end_date.slice(8) : event.end_date.slice(0,10).replaceAll('-','.')} 止`));
-  } else date.append(element(doc,'span','date-unknown','日期待確認'));
   const content = element(doc,'div','event-content');
   const status = eventStatus(event,now);
   const kicker = element(doc,'div','event-kicker');
@@ -111,25 +107,64 @@ export function renderEvent(doc, event, now = new Date(), maxAgeHours = 48) {
   if (event.organizer) meta.append(element(doc,'span','',`主辦：${event.organizer}`));
   meta.append(element(doc,'span','event-verified',`最後成功查核：${instant(event.last_verified_at)}`));
   details.append(meta);
-  actions.append(details);
-  content.append(actions);
+  content.append(actions,details);
   const warnings = [];
   if (isStale(event.last_verified_at,now,maxAgeHours)) warnings.push(staleMessage(maxAgeHours));
   if (event.source_status === 'error') warnings.push('本來源本次查核失敗，顯示上次成功資料。');
   if (warnings.length) content.append(element(doc,'p','event-warning',warnings.join(' ')));
-  row.append(date,content);
+  row.append(content);
   return row;
+}
+
+// Input is already ordered by core.filterEvents; preserve that order inside each month.
+export function groupTimeline(events, sort = 'date-asc') {
+  const months = new Map();
+  for (const event of events) {
+    const known = isDate(event.start_date) && isDate(event.end_date) && event.start_date <= event.end_date;
+    const month = known ? event.start_date.slice(0,7) : 'unknown';
+    if (!months.has(month)) months.set(month,[]);
+    months.get(month).push(event);
+  }
+  return [...months.keys()].sort((a,b)=>{
+    if (a === 'unknown') return 1;
+    if (b === 'unknown') return -1;
+    return (sort === 'date-desc' ? -1 : 1) * a.localeCompare(b);
+  }).map(month=>({month,label:month === 'unknown' ? '日期待確認' : `${month.slice(0,4)} 年 ${Number(month.slice(5))} 月`,events:months.get(month)}));
+}
+
+export function renderTimeline(doc, events, {sort = 'date-asc', now = new Date(), maxAgeHours = 48} = {}) {
+  const sections = [], buttons = [];
+  for (const group of groupTimeline(events,sort)) {
+    const section = element(doc,'section','timeline-group');
+    section.id = `timeline-${group.month}`;
+    section.setAttribute('data-month',group.month);
+    section.setAttribute('tabindex','-1');
+    const heading = element(doc,'h3','timeline-heading',group.label);
+    heading.id = `timeline-heading-${group.month}`;
+    section.setAttribute('aria-labelledby',heading.id);
+    const header = element(doc,'div','timeline-header');
+    header.append(heading,element(doc,'span','month-count',`${group.events.length} 場展覽`));
+    const entries = element(doc,'div','timeline-entries');
+    entries.append(...group.events.map(event=>renderEvent(doc,event,now,maxAgeHours)));
+    section.append(header,entries);
+    const button = element(doc,'button');
+    button.type = 'button';
+    button.setAttribute('data-month',group.month);
+    button.setAttribute('aria-controls',section.id);
+    button.setAttribute('aria-label',`跳至${group.label}，${group.events.length} 場展覽`);
+    button.append(element(doc,'span','',group.label),element(doc,'span','month-total',group.events.length));
+    button.addEventListener('click',()=>{
+      section.focus({preventScroll:true});
+      section.scrollIntoView({block:'start'});
+    });
+    sections.push(section);
+    buttons.push(button);
+  }
+  return {sections,buttons};
 }
 
 export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new Date()} = {}) {
   const get = id=>doc.getElementById(id);
-  const disclosure = get('filter-disclosure');
-  if (disclosure && typeof doc.defaultView?.matchMedia === 'function') {
-    const mobile = doc.defaultView.matchMedia('(max-width: 760px)');
-    const syncDisclosure = ()=>{disclosure.open = !mobile.matches;};
-    syncDisclosure();
-    mobile.addEventListener?.('change',syncDisclosure);
-  }
   let data = null;
   let pending = false;
   function setMenu(id, label, items) {
@@ -178,7 +213,11 @@ export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new 
     get('filter-error').hidden = !result.error;
     for (const id of ['from','to']) get(id).setAttribute('aria-invalid',result.error ? 'true' : 'false');
     const failed = new Set(data.sources.filter(source=>source.status === 'error').map(source=>source.id));
-    get('event-list').replaceChildren(...result.events.map(event=>renderEvent(doc,{...event,source_status:failed.has(event.source_id) ? 'error' : event.source_status},current,maxAgeHours)));
+    const view = renderTimeline(doc,result.events.map(event=>({...event,source_status:failed.has(event.source_id) ? 'error' : event.source_status})),{sort:filters.sort,now:current,maxAgeHours});
+    get('event-list').replaceChildren(...view.sections);
+    get('month-index').replaceChildren(...view.buttons);
+    get('month-rail').hidden = !view.sections.length;
+    get('directory-title').textContent = filters.region === 'taiwan' ? '臺灣展覽' : '國外展覽';
     get('result-count').textContent = result.error ? '請修正日期條件後查找。' : `已顯示 ${result.events.length} / ${data.events.length} 筆展覽`;
     get('empty').hidden = !!result.error || result.events.length > 0;
     get('empty-title').textContent = data.events.length ? '沒有符合條件的展覽' : '目前尚無已確認的展覽';
@@ -204,6 +243,12 @@ export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new 
   async function load() {
     if (pending) return;
     pending = true;
+    // Invalidate the old view before awaiting; programmatic refresh/reset cannot revive it.
+    data = null;
+    get('month-index').replaceChildren();
+    get('month-rail').hidden = true;
+    get('filter-error').textContent = '';
+    get('filter-error').hidden = true;
     get('loading').hidden = false;
     get('load-error').hidden = true;
     get('empty').hidden = true;
@@ -255,8 +300,8 @@ export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new 
   get('filters').addEventListener('submit',event=>event.preventDefault());
   get('filters').addEventListener('input',change);
   get('filters').addEventListener('change',change);
-  // Programmatic canonical events need not bubble; bubbling ones use the form handler once.
-  for (const type of ['input','change']) get('region').addEventListener(type,event=>{if (!event.bubbles) change(event);});
+  // Canonical state is external too: form association does not change event ancestry.
+  for (const type of ['input','change']) get('region').addEventListener(type,change);
   // External form association does not make radio events bubble through the form.
   for (const input of regionInputs) {
     input.addEventListener('input',change);

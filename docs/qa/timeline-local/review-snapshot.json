@@ -1,0 +1,8 @@
+{
+  "files_sha256_lf": {
+    "index.html": "cebaf930952293238ee74ea645ec76a7f8aa779031e668f6425d408534fd728b",
+    "assets/app.js": "a50d05730eb66af85e8f4eec9c4d69a920e531887e56861fa7b9f869f21076b9",
+    "assets/style.css": "17a7963ef4e58c4527be96554df4933c76e64a25170b45c5b145eb5556d7d3ec",
+    "tests/frontend.test.mjs": "f3826e762f11d630063f9ee8f86ec3ab0f534ca70275d78a7733c47c6b31ba64"
+  }
+}

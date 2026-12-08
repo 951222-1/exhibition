@@ -1,0 +1,59 @@
+
+> test
+> node --test tests/frontend.test.mjs
+
+✔ directory starts with the only native region group outside the collapsible sidebar and associated with filters (10.0697ms)
+✔ safeURL only permits absolute HTTP and HTTPS URLs (0.3784ms)
+✔ eventStatus uses event timezone and inclusive local end dates; unknown dates stay unknown (20.3433ms)
+✔ filter validation reports invalid and reversed date ranges without erasing input (0.289ms)
+✔ filters combine search, OR multi-topics, region, country, city, status and inclusive date overlap (7.2797ms)
+✔ facets derive country/city and every overlapping month from actual events (0.5768ms)
+✔ freshness never mistakes generated or attempt timestamps for a successful update (0.3468ms)
+✔ weekly payload stays fresh for 72 hours and becomes stale only beyond its interval plus grace (0.2532ms)
+✔ incomplete or unsafe freshness policy falls back to legacy 48 hours without mutating payloads (0.5206ms)
+✔ loadEvents fetches a relative no-store resource and rejects broken responses with Chinese messages (1.4291ms)
+✔ page is an accessible relative-path directory with all labelled controls and fallback states (3.7511ms)
+✔ light technology entry assets and transitive core import share the release cache token (1.2801ms)
+✔ filter markup groups advanced criteria in a closed disclosure without removing basic controls (0.9821ms)
+✔ basic filters remove redundant visible labels and keep the reading reminder in the footer (12.9078ms)
+✔ styles use editorial Explore layout, chosen Chinese fonts, touch targets and keyboard focus (0.9532ms)
+✔ light technology skin uses cool surfaces, blue interaction states and a restrained cyan status accent (1.7988ms)
+✔ compact styles reduce whitespace rather than shrinking text and distinguish both primary facts (3.0198ms)
+✔ event rendering keeps source text inert, original title and local dates, and warns on stale verification (1.7186ms)
+✔ primary facts show labelled full dates and location outside every disclosure (0.973ms)
+✔ secondary information is in a closed native disclosure while links and warnings stay visible (1.0171ms)
+✔ unknown primary facts remain explicit outside details without fabricated dates or unsafe links (1.5793ms)
+✔ event warnings use the safe legacy threshold when a caller supplies an invalid age limit (1.9668ms)
+✔ source panel reports real counts, partial/full success separately and Chinese failure notices (0.9767ms)
+✔ official catalog exploration reports verified versus pending items and warns on incomplete scans (3.8116ms)
+✔ timeline groups require a valid complete range, assign every event once, and keep unknown last (2.2732ms)
+✔ timeline rendering builds safe labelled sections and native jump buttons without filtering (2.194ms)
+✔ source details explain payload cadence and grace without relabelling legacy data as weekly (5.5582ms)
+✔ directory applies weekly freshness consistently to banner, events and individual sources (5.833ms)
+✔ record-level freshness uses each success timestamp even when the overall payload was just updated (11.7761ms)
+✔ closed advanced filters indicate only extra criteria and clear the hint after reset or facet removal (58.2256ms)
+✔ filter hints and region choices are initialized even without data and pending loads retain the API guard (3.6685ms)
+✔ directory canonical defaults and invalid input/change values fall back to Taiwan without mixed results or facets (176.8846ms)
+✔ canonical hidden input accepts non-bubbling programmatic input and change events (13.3364ms)
+✔ clear APIs and canceled native reset clear other criteria but preserve either current region (19.5619ms)
+✔ native region choices and canonical programmatic changes stay synchronized through facets and reset (15.0435ms)
+✔ external radio events apply immediately with the mobile sidebar closed and canonical events still synchronize (28.6265ms)
+✔ external region radios disable during every load and failure and enable only after a successful retry (4.6121ms)
+✔ region segments keep native focus and 44px targets while topics remain a two-by-two grid (9.0023ms)
+✔ rounded light controls and exhibition rows retain compact Explore density without tiny sharp buttons (4.1988ms)
+✔ region switch shares a compact desktop toolbar and a 16px full-width mobile row (1.6294ms)
+✔ mobile filter disclosure follows breakpoint changes without resetting any filter values (3.8401ms)
+✔ optional filter disclosure tolerates missing views, matchMedia and disclosure nodes (6.8007ms)
+✔ directory transitions from loading to actual results and offers a working retry after failure (2.5851ms)
+✔ filter controls update results, preserve invalid dates, show empty results and reset criteria within the current region (11.858ms)
+✔ empty official dataset is distinguished from no matching results and never implies a successful update (0.7621ms)
+✔ browser module entry actually boots against document and fetch without a backend dependency (5.3619ms)
+✔ malformed localized fields are rejected before the UI can leak English runtime errors (0.4779ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 615.7116

@@ -2,29 +2,27 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as core from '../assets/core.mjs';
 
-test('directory starts with the only native region group outside the collapsible sidebar and associated with filters', async () => {
-  const {readFile} = await import('node:fs/promises');
-  const markup = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+test('timeline starts with the only native external region group and Taiwan canonical form state', async () => {
+  const markup=await file('../index.html');
   const group=markup.match(/<fieldset class="region-fields">([\s\S]*?)<\/fieldset>/)?.[1];
   assert.ok(group,'region has its own accessible fieldset');
-  assert.match(group,/<legend(?: class="sr-only")?>展覽地區<\/legend>/);
-  // Approved region contract replaces the former all-region default, not core.filterEvents({}).
+  assert.match(group,/<legend class="sr-only">展覽地區<\/legend>/);
   for(const [value,label] of [['taiwan','臺灣展覽'],['overseas','國外展覽']]) {
     assert.match(group,new RegExp('<label class="region-option"><input name="region-choice" type="radio" value="'+value+'"[^>]*><span>'+label+'<\\/span><\\/label>'));
   }
-  assert.doesNotMatch(group,/value=""|全部/,'there is no all-region choice');
+  assert.doesNotMatch(group,/value=""|全部/);
   assert.match(group,/value="taiwan" checked/);
-  assert.match(markup,/<input id="region" name="region" type="hidden" value="taiwan">/);
+  assert.match(markup,/<input id="region" name="region" type="hidden" value="taiwan" form="filters">/);
   assert.doesNotMatch(markup,/<select\b[^>]*id="region"/);
   assert.equal((group.match(/type="radio"/g)||[]).length,2);
-  assert.equal((markup.match(/name="region-choice"/g)||[]).length,2,'no duplicate left-hand controls');
-  const sidebar=markup.match(/<aside\b[\s\S]*?<\/aside>/)[0];
-  assert.doesNotMatch(sidebar,/region-choice|region-fields/);
-  const directory=markup.match(/<section id="directory"[^>]*>([\s\S]*?)<\/section>/)[1];
-  assert.ok(directory.indexOf('region-fields') < directory.indexOf('id="event-list"'),'choices precede every exhibition');
+  assert.equal((markup.match(/name="region-choice"/g)||[]).length,2);
+  assert.doesNotMatch(markup,/<aside\b[^>]*class="filter-panel"|id="filter-disclosure"|layout-switch|snapshot|canonical-data|preview-band/);
+  const form=markup.match(/<form\b[^>]*id="filters"[\s\S]*?<\/form>/)[0];
+  assert.doesNotMatch(form,/region-choice/,'region controls are truly external, not hidden with advanced filters');
+  assert.ok(markup.indexOf('region-fields') < markup.indexOf('id="filters"'));
+  assert.ok(markup.indexOf('id="filters"') < markup.indexOf('id="event-list"'));
   for(const input of group.match(/<input\b[^>]*>/g)) {
-    assert.match(input,/\bform="filters"/,'each external radio needs its own form association');
-    assert.match(input,/\bdisabled\b/,'external radios start disabled before loading');
+    assert.match(input,/\bform="filters"/);assert.match(input,/\bdisabled\b/);
     assert.doesNotMatch(input,/\btabindex=|\brole=/,'keep native keyboard behavior');
   }
   assert.doesNotMatch(group,/北部|中部|南部/);
@@ -174,60 +172,66 @@ test('light technology entry assets and transitive core import share the release
   const html=await file('../index.html');
   const app=await file('../assets/app.js');
   const tests=await file('./frontend.test.mjs');
-  assert.match(html,/src="\.\/assets\/app\.js\?v=cool-tech-1"/);
-  assert.match(html,/href="\.\/assets\/style\.css\?v=cool-tech-1"/);
-  assert.match(app,/from '\.\/core\.mjs\?v=cool-tech-1'/);
-  assert.match(tests,/import\('\.\.\/assets\/app\.js\?v=cool-tech-1'\)/);
+  assert.match(html,/src="\.\/assets\/app\.js\?v=timeline-1"/);
+  assert.match(html,/href="\.\/assets\/style\.css\?v=timeline-1"/);
+  assert.match(app,/from '\.\/core\.mjs\?v=timeline-1'/);
+  assert.match(tests,/import\('\.\.\/assets\/app\.js\?v=timeline-1'\)/);
 });
 
-test('filter markup groups advanced criteria in a closed disclosure without removing basic controls',async()=>{
+test('top filter strip keeps q topics and month visible with only advanced criteria collapsed',async()=>{
   const html=await file('../index.html');
-  assert.match(html,/<details\b[^>]*id="filter-disclosure"[^>]*\bopen(?:\s|>)/);
-  assert.match(html,/<summary\b[^>]*class="filter-toggle"[^>]*>篩選展覽/);
-  const advanced=html.match(/<details\b([^>]*class="advanced-filters"[^>]*)>([\s\S]*?)<\/details>/);
-  assert.ok(advanced,'all advanced criteria have native progressive disclosure');
-  assert.doesNotMatch(advanced[1],/\bopen\b/);
+  assert.doesNotMatch(html,/id="filter-disclosure"|class="filter-toggle"/);
+  const form=html.match(/<form\b[^>]*id="filters"[\s\S]*?<\/form>/)[0];
+  assert.match(form,/aria-label="展覽篩選"/);
+  const advanced=form.match(/<details\b([^>]*class="advanced-filters"[^>]*)>([\s\S]*?)<\/details>/);
+  assert.ok(advanced);assert.doesNotMatch(advanced[1],/\bopen\b/);
   assert.match(advanced[2],/<summary\b[^>]*>更多篩選<\/summary>/);
-  assert.doesNotMatch(advanced[2],/id="filter-error"/,'invalid dates stay visible when advanced filters are closed');
+  assert.doesNotMatch(advanced[2],/id="filter-error"/);
   for(const id of ['country','city','from','to','status']) assert.match(advanced[2],new RegExp('id="'+id+'"'));
-  for(const id of ['q','region','month']) {
-    assert.match(html,new RegExp('id="'+id+'"'));
-    assert.doesNotMatch(advanced[2],new RegExp('id="'+id+'"'));
-  }
+  for(const id of ['q','month']) {assert.match(form,new RegExp('id="'+id+'"'));assert.doesNotMatch(advanced[2],new RegExp('id="'+id+'"'));}
+  assert.match(form,/class="topic-fields"/);assert.doesNotMatch(advanced[2],/name="topic"/);
+  assert.ok(form.indexOf('id="filter-fields"') < form.indexOf('id="clear-filters"'),'clear reset inherits disabled loading fieldset');
+  assert.match(form,/id="clear-filters"[^>]*type="reset"/);
   assert.match(html,/<h1 id="page-title">查找醫療照護展覽<\/h1>/);
   assert.doesNotMatch(html,/把照護的下一步|放進行事曆/);
+  assert.match(html,/<aside\b[^>]*id="month-rail"[^>]*hidden/);
+  assert.match(html,/<nav\b[^>]*id="month-index"/);
+  const sorts=[...html.matchAll(/<option value="(date-asc|date-desc|title|verified)">([^<]+)<\/option>/g)];
+  assert.deepEqual(sorts.map(match=>match[1]),['date-asc','date-desc','title','verified']);
+  assert.equal(sorts[2][2],'同月展名');assert.equal(sorts[3][2],'同月最近查核');
+  assert.match(html,/id="timeline-help"[^>]*>[^<]*起始年月[^<]*跨月[^<]*交集/);
+  assert.match(html,/id="sort"[^>]*aria-describedby="timeline-help"/);
+  assert.match(html,/id="month"[^>]*aria-describedby="timeline-help"/);
 });
 
-test('basic filters remove redundant visible labels and keep the reading reminder in the footer',async()=>{
+test('compact top filters keep accessible labels and the full reading reminder in the footer',async()=>{
   const html=await file('../index.html');
-  assert.match(html,/<h2 id="filter-title">篩選<\/h2>/);
+  assert.doesNotMatch(html,/class="filter-heading"/);
   assert.match(html,/<label for="q" class="sr-only">關鍵字<\/label>/);
-  assert.match(html,/id="q"[^>]*placeholder="搜尋展名、地點…"/);
+  assert.match(html,/id="q"[^>]*placeholder="展名、城市、場館或關鍵字"/);
   assert.match(html,/<label for="month" class="sr-only">展覽月份<\/label>/);
   assert.match(html,/id="month"[^>]*><option value="">不限月份<\/option>/);
-  const sidebar=html.match(/<aside\b[\s\S]*?<\/aside>/)[0];
-  assert.doesNotMatch(sidebar,/閱讀提醒|filter-footnote/);
   const footer=html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
   assert.match(footer,/閱讀提醒/);
   assert.match(footer,/資料來自官方網站。展期、場地或報名方式可能變動，請以主辦單位最新公告為準。/);
   assert.doesNotMatch(html,/<div class="filter-footnote">/);
-  const css=await file('../assets/style.css');
-  assert.doesNotMatch(css,/filter-footnote/,'no mobile rule hides the moved reminder');
+  const css=await file('../assets/style.css');assert.doesNotMatch(css,/filter-footnote/);
   const app=await ui();const {doc,nodes}=pageStub();
   await app.createDirectory(doc,{fetcher:async()=>({ok:true,json:async()=>dataset()}),now:()=>NOW}).ready;
   assert.equal(nodes.month.children[0].textContent,'不限月份');
 });
 
-test('styles use editorial Explore layout, chosen Chinese fonts, touch targets and keyboard focus',async()=>{
+test('timeline styles use a narrow month index instead of a persistent filter sidebar',async()=>{
   const css=await file('../assets/style.css');
-  assert.match(css,/Microsoft JhengHei/);
-  assert.match(css,/Noto Sans TC/);
-  assert.match(css,/grid-template-columns:\s*230px\s+minmax\(0,\s*1fr\)/);
-  assert.match(css,/min-height:\s*44px/);
-  assert.match(css,/:focus-visible/);
-  assert.match(css,/@media\s*\(max-width:\s*760px\)/);
-  assert.match(css,/\[hidden\]/);
-  assert.doesNotMatch(css,/@import|linear-gradient|backdrop-filter/);
+  assert.match(css,/Microsoft JhengHei/);assert.match(css,/Noto Sans TC/);
+  assert.match(css,/\.timeline-layout\s*\{[^}]*grid-template-columns:\s*160px\s+minmax\(0,\s*1fr\)/);
+  assert.match(css,/\.timeline-layout:has\(> \.month-rail\[hidden\]\)\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  assert.match(css,/\.month-index button\s*\{[^}]*min-height:\s*44px/);
+  assert.match(css,/:focus-visible/);assert.match(css,/@media\s*\(max-width:\s*760px\)/);
+  assert.match(css,/\[hidden\]/);assert.doesNotMatch(css,/@import|linear-gradient|backdrop-filter|filter-disclosure|filter-toggle/);
+  const mobile=css.slice(css.indexOf('@media (max-width: 760px)'));
+  assert.match(mobile,/\.timeline-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  assert.match(mobile,/\.month-index\s*\{[^}]*display:\s*flex[^}]*overflow-x:\s*auto/);
 });
 
 test('light technology skin uses cool surfaces, blue interaction states and a restrained cyan status accent',async()=>{
@@ -241,41 +245,37 @@ test('light technology skin uses cool surfaces, blue interaction states and a re
     assert.match(css,new RegExp('\\.'+selector+'-option input:focus-visible \\+ span\\s*\\{[^}]*outline:\\s*3px solid var\\(--focus\\)'));
   }
   assert.match(css,/\.primary-button:hover(?:[^{}]*)\{[^}]*background:\s*var\(--primary-hover\)/);
-  assert.match(css,/\.event-date\s*\{[^}]*color:\s*var\(--date-ink\)/,'the date rail uses the cool date token');
+  assert.match(css,/\.timeline-heading\s*\{[^}]*color:\s*var\(--date-ink\)/,'month headings use the approved cool date token');
   assert.doesNotMatch(css,/#(?:8c350b|fff0e3|87420e|dfbd9e|fff3e8|b4233d|fff1f4)\b/i,'retired orange, cream and warm error colors cannot return');
   assert.match(css,/\.event-state\s*\{[^}]*color:\s*var\(--accent\)[^}]*background:\s*var\(--accent-wash\)/);
   assert.doesNotMatch(css,/--green|#(?:f7f5ef|fffef9|253c34|234d3e|5e6a61|d5d9ce|e9eee5|a3ada1|70776d|9b5b18|edeae3|66695f|17382b|f8ede8)\b/i,'no legacy warm/green interaction or neutral state leaks');
   assert.doesNotMatch(css,/@import|linear-gradient|radial-gradient|backdrop-filter|box-shadow|text-shadow/);
 });
 
-test('compact styles reduce whitespace rather than shrinking text and distinguish both primary facts',async()=>{
+test('compact timeline retains 16px facts, 44px controls and wrapping rather than scaling or clamping',async()=>{
   const css=await file('../assets/style.css');
   const rule=selector=>css.match(new RegExp('(?:^|\\n)'+selector.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*\\{([^}]+)\\}'))?.[1] || '';
   assert.match(rule('body'),/font-size:\s*16px/);
   assert.match(rule('.page-width'),/width:\s*min\(1440px,\s*calc\(100% - 48px\)\)/);
   assert.match(rule('.masthead'),/padding-block:\s*8px/);
-  assert.match(rule('.intro'),/padding-block:\s*12px/);
-  assert.match(rule('.directory-layout'),/gap:\s*24px/);
-  assert.match(rule('.directory-toolbar'),/margin-bottom:\s*10px/);
+  assert.match(rule('.intro'),/padding-block:\s*8px/);
+  assert.match(rule('.directory-toolbar'),/margin-bottom:\s*6px/);
   assert.match(rule('.notice'),/padding:\s*6px 10px/);
-  assert.match(rule('.event-row'),/padding-block:\s*6px/,'keep rounded rows compact without shrinking text');
-  assert.match(rule('.date-day'),/font-size:\s*24px/);
-  assert.match(rule('.event-facts'),/repeat\(auto-fit,\s*minmax\(min\(100%,\s*260px\),\s*1fr\)\)/);
+  assert.match(rule('.event-row'),/padding:\s*12px 18px/);
+  for(const selector of ['.event-facts','.event-range','.event-location','.event-venue']) assert.match(rule(selector),/font-size:\s*16px/);
   assert.match(rule('.event-range'),/color:\s*var\(--date-ink\)/);
   assert.match(rule('.event-range'),/background:\s*var\(--date-bg\)/);
   assert.match(rule('.event-place'),/color:\s*var\(--place-ink\)/);
   assert.match(rule('.event-place'),/background:\s*var\(--place-bg\)/);
   assert.match(rule('.event-actions'),/flex-wrap:\s*wrap/);
-  assert.match(rule('.event-details[open]'),/flex-basis:\s*100%/);
+  assert.match(rule('.timeline-group'),/scroll-margin-top:\s*20px/);
   assert.match(css,/\.event-details > summary[^}]*min-height:\s*44px/);
   assert.match(css,/\.advanced-filters > summary[^}]*min-height:\s*44px/);
-  assert.match(css,/#filter-disclosure > \.filter-toggle\s*\{[^}]*display:\s*none/);
+  assert.match(css,/\.event-content\s*\{[^}]*min-width:\s*0[^}]*overflow-wrap:\s*anywhere/);
   const mobile=css.slice(css.indexOf('@media (max-width: 760px)'));
-  assert.match(mobile,/#filter-disclosure > \.filter-toggle\s*\{[^}]*display:\s*list-item/);
   assert.match(mobile,/\.advanced-filters\s*\{[^}]*grid-column:\s*1 \/ -1/);
   assert.doesNotMatch(css,/\bzoom\s*:|transform\s*:[^;}]*scale|line-clamp|text-overflow:\s*ellipsis|position:\s*sticky|overflow-x:\s*hidden/i);
-  const html=await file('../index.html');
-  assert.match(html,/<meta name="viewport" content="width=device-width, initial-scale=1">/);
+  const html=await file('../index.html');assert.match(html,/<meta name="viewport" content="width=device-width, initial-scale=1">/);
 });
 
 class NodeStub {
@@ -293,11 +293,15 @@ class NodeStub {
 }
 const docStub={createElement:tag=>new NodeStub(tag)};
 const walk=node=>[node,...node.children.flatMap(n=>typeof n==='string'?[]:walk(n))];
-async function ui(){try{return await import('../assets/app.js?v=cool-tech-1');}catch(e){if(e.code==='ERR_MODULE_NOT_FOUND')return {};throw e;}}
+// Timeline sections wrap articles; keep all existing per-record assertions per article.
+const eventRows=node=>walk(node).filter(child=>child.tagName==='ARTICLE');
+async function ui(){try{return await import('../assets/app.js?v=timeline-1');}catch(e){if(e.code==='ERR_MODULE_NOT_FOUND')return {};throw e;}}
 test('event rendering keeps source text inert, original title and local dates, and warns on stale verification',async()=>{
   const app=await ui();assert.equal(typeof app.renderEvent,'function');
-  const row=app.renderEvent(docStub,{...base,title:'<img src=x onerror=alert(1)>',title_original:'Care Expo ORIGINAL',official_url:'javascript:alert(1)',source_url:'https://example.org/source',last_verified_at:'2026-11-20T00:00:00Z',source_status:'error'},NOW);
+  const row=app.renderEvent(docStub,{...base,id:'unsafe" ><img src=x>',title:'<img src=x onerror=alert(1)>',title_original:'Care Expo ORIGINAL',official_url:'javascript:alert(1)',source_url:'https://example.org/source',last_verified_at:'2026-11-20T00:00:00Z',source_status:'error'},NOW);
+  assert.equal(row.attributes['data-id'],'unsafe" ><img src=x>');
   assert.equal(row.tagName,'ARTICLE');
+  assert.equal(walk(row).filter(node=>node.className==='event-date').length,0,'timeline has no redundant date tile');
   assert.ok(row.textContent.includes('<img src=x onerror=alert(1)>'));
   assert.ok(row.textContent.includes('Care Expo ORIGINAL'));
   assert.ok(row.textContent.includes('2026-12-30'));
@@ -338,6 +342,7 @@ test('secondary information is in a closed native disclosure while links and war
   const details=walk(row).find(n=>n.className==='event-details');
   assert.equal(details?.tagName,'DETAILS','secondary information uses native keyboard disclosure');
   assert.ok(!details.open);
+  assert.ok(!walk(walk(row).find(node=>node.className==='event-actions')).includes(details),'secondary disclosure is not squeezed into the official-link column');
   assert.equal(details.attributes.open,undefined);
   assert.equal(details.children[0].tagName,'SUMMARY');
   assert.match(details.children[0].textContent,/更多資訊|簡介與查核資訊/);
@@ -423,7 +428,7 @@ test('official catalog exploration reports verified versus pending items and war
 });
 
 function pageStub(){
-  const ids=['filters','filter-fields','q','region','country','city','month','from','to','status','sort','filter-error','advanced-summary','event-list','loading','load-error','load-error-message','retry','empty','empty-title','empty-message','empty-clear','clear-filters','result-count','freshness','sources-summary','source-list','update-times','source-status'];
+  const ids=['filters','filter-fields','q','region','country','city','month','from','to','status','sort','filter-error','advanced-summary','event-list','month-rail','month-index','directory-title','loading','load-error','load-error-message','retry','empty','empty-title','empty-message','empty-clear','clear-filters','result-count','freshness','sources-summary','source-list','update-times','source-status'];
   const nodes=Object.fromEntries(ids.map(id=>[id,new NodeStub()]));
   // Match the actual HTML defaults: two directories, Taiwan selected; no all-region radio.
   nodes.region.value='taiwan';nodes.status.value='not-ended';nodes.sort.value='date-asc';
@@ -433,6 +438,121 @@ function pageStub(){
   const doc={...docStub,getElementById:id=>nodes[id],querySelectorAll:selector=>selector==='input[name="topic"]'?topics:selector==='input[name="region-choice"]'?regions:[]};
   return {doc,nodes,topics,regions};
 }
+test('timeline groups require a valid complete range, assign every event once, and keep unknown last',async()=>{
+  const app=await ui();assert.equal(typeof app.groupTimeline,'function');
+  const events=[
+    {...base,id:'later',start_date:'2027-02-01',end_date:'2027-02-02'},
+    {...base,id:'cross',start_date:'2026-12-30',end_date:'2027-01-03'},
+    ...[
+      {start_date:null,end_date:null},
+      {start_date:'2026-02-30',end_date:'2026-12-31'},
+      {start_date:'2026-12-30',end_date:'2027-02-30'},
+      {start_date:'2026-12-30',end_date:null},
+      {start_date:'2027-01-03',end_date:'2026-12-30'}
+    ].map((dates,i)=>({...base,...dates,id:`unknown-${i}`}))
+  ].map(event=>Object.freeze(event));
+  Object.freeze(events);
+  for(const sort of ['date-asc','date-desc','title','verified']) {
+    const sorted=core.filterEvents(events,{status:'all',sort},NOW).events;
+    const groups=app.groupTimeline(sorted,sort);
+    assert.deepEqual(groups.map(group=>group.month),sort==='date-desc'?['2027-02','2026-12','unknown']:['2026-12','2027-02','unknown']);
+    assert.equal(groups.find(group=>group.month==='2026-12').label,'2026 年 12 月');
+    assert.equal(groups.at(-1).label,'日期待確認');
+    assert.deepEqual(groups.at(-1).events,sorted.filter(event=>event.id.startsWith('unknown-')));
+    assert.equal(new Set(groups.flatMap(group=>group.events)).size,events.length);
+    assert.equal(groups.flatMap(group=>group.events).length,events.length);
+  }
+  assert.deepEqual(app.groupTimeline([]),[]);
+});
+
+test('timeline rendering builds safe labelled sections and native jump buttons without filtering',async()=>{
+  const app=await ui();assert.equal(typeof app.renderTimeline,'function');
+  const malicious='<img src=x onerror=alert(1)>';
+  const events=[{...base,title:malicious,official_url:'javascript:1',source_url:'https://example.org/source'},
+    {...base,id:'next',start_date:'2027-02-01',end_date:'2027-02-02'},
+    {...base,id:'unknown',start_date:null,end_date:null}];
+  const view=app.renderTimeline(docStub,events,{now:NOW,maxAgeHours:216});
+  assert.equal(view.sections.length,3);assert.equal(view.buttons.length,3);
+  assert.equal(view.sections.flatMap(walk).filter(node=>node.tagName==='ARTICLE').length,3);
+  assert.ok(view.sections[0].textContent.includes(malicious));
+  assert.equal(view.sections.flatMap(walk).filter(node=>node.tagName==='IMG').length,0);
+  assert.equal(view.sections.flatMap(walk).filter(node=>node.tagName==='A' && !node.href.startsWith('https:')).length,0);
+  for(const [i,month] of ['2026-12','2027-02','unknown'].entries()) {
+    const section=view.sections[i],button=view.buttons[i];
+    assert.equal(section.tagName,'SECTION');assert.equal(section.className,'timeline-group');
+    assert.equal(section.attributes['data-month'],month);assert.equal(section.attributes.tabindex,'-1');
+    assert.equal(button.tagName,'BUTTON');assert.equal(button.type,'button');
+    assert.equal(button.attributes['data-month'],month);
+    assert.equal(button.attributes['aria-controls'],section.id);
+    assert.equal(walk(section).find(node=>node.id===section.attributes['aria-labelledby']).className,'timeline-heading');
+    assert.match(button.attributes['aria-label'],/跳至.*1 場展覽/);
+    assert.equal(button.listeners.keydown,undefined,'native Enter/Space clicks must not be overridden');
+    section.scrollIntoView=options=>{section.scrolled=options;};
+    await button.fire('click');assert.equal(section.focused,true);assert.equal(section.scrolled.block,'start');
+  }
+  assert.deepEqual(app.renderTimeline(docStub,[],{now:NOW}),{sections:[],buttons:[]});
+});
+
+test('production timeline wiring rebuilds its jump index across sort, filters, reset, load, failure and retry',async()=>{
+  const app=await ui();const {doc,nodes,regions}=pageStub();
+  const events=[
+    {...base,id:'dec-a',title:'A',last_verified_at:'2026-11-29T00:00:00Z'},
+    {...base,id:'dec-z',title:'Z',start_date:'2026-12-01',end_date:'2026-12-02'},
+    {...base,id:'jan',title:'0 January',start_date:'2027-01-01',end_date:'2027-01-02'},
+    {...base,id:'unknown',title:'! Unknown',start_date:'2026-02-30',end_date:null},
+    {...base,id:'osaka',title:'大阪跨月',country_code:'JP',country:'日本',city:'大阪',start_date:'2027-09-29',end_date:'2027-10-01'},
+    {...base,id:'october',title:'十月',country_code:'JP',country:'日本',city:'大阪',start_date:'2027-10-02',end_date:'2027-10-03'}
+  ];
+  let resolve;
+  const directory=app.createDirectory(doc,{fetcher:()=>new Promise(done=>{resolve=done;}),now:()=>NOW});
+  const index=()=>nodes['month-index'].children;
+  const months=()=>nodes['event-list'].children.map(node=>node.attributes['data-month']);
+  const assertEmpty=()=>{assert.deepEqual(index(),[]);assert.equal(nodes['month-rail'].hidden,true);assert.deepEqual(nodes['event-list'].children,[]);};
+  assertEmpty();
+  resolve({ok:true,json:async()=>({...dataset(),events})});await directory.ready;
+  const check=async(expected)=>{
+    assert.deepEqual(months(),expected);
+    assert.equal(nodes['month-rail'].hidden,false);
+    assert.deepEqual(index().map(button=>button.attributes['data-month']),expected);
+    for(const [i,button] of index().entries()) {
+      const target=nodes['event-list'].children[i];target.scrollIntoView=()=>{target.scrolled=true;};
+      await button.fire('click');assert.equal(target.focused,true);assert.equal(target.scrolled,true);
+    }
+  };
+  const ids=()=>eventRows(nodes['event-list']).map(row=>row.attributes['data-id']);
+  for(const sort of ['date-asc','date-desc','title','verified']) {
+    nodes.sort.value=sort;await nodes.sort.fire('change');
+    await check(sort==='date-desc'?['2027-01','2026-12','unknown']:['2026-12','2027-01','unknown']);
+    const sorted=core.filterEvents(events,{region:'taiwan',sort},NOW).events;
+    const expected=app.groupTimeline(sorted,sort).flatMap(group=>group.events.map(event=>event.id));
+    assert.deepEqual(ids(),expected);
+    const december=eventRows(nodes['event-list'].children.find(group=>group.attributes['data-month']==='2026-12')).map(row=>row.attributes['data-id']);
+    assert.deepEqual(december,sort==='date-asc' || sort==='verified'?['dec-z','dec-a']:['dec-a','dec-z'],'core ordering is preserved within the month, independently of the grouping helper');
+    assert.equal(new Set(ids()).size,4);
+  }
+  nodes.q.value='no match';await nodes.filters.fire('input',{target:nodes.q});assertEmpty();
+  await nodes.filters.fire('reset',{preventDefault(){}});await check(['2026-12','2027-01','unknown']);
+  nodes.from.value='2027-01-03';nodes.to.value='2027-01-02';await nodes.filters.fire('change',{target:nodes.to});assertEmpty();
+  directory.clearFilters();
+  nodes.from.validity={badInput:true};await nodes.filters.fire('input',{target:nodes.from});assertEmpty();
+  assert.match(nodes['filter-error'].textContent,/有效日期/);
+  nodes.from.validity={badInput:false};directory.clearFilters();
+  const overseas=regions.find(input=>input.value==='overseas');overseas.checked=true;
+  await overseas.fire('input',{target:overseas});await check(['2027-09','2027-10']);
+  nodes.month.value='2027-10';await nodes.filters.fire('change',{target:nodes.month});await check(['2027-09','2027-10']);
+  assert.deepEqual(ids(),['osaka','october'],'overlap is core semantics; Osaka stays in its September start group');
+  assert.equal(nodes.month.value,'2027-10','jumping never filters or changes selected month');
+  const reload=directory.load();assertEmpty();
+  directory.refresh();directory.clearFilters();assertEmpty();
+  resolve({ok:false});await reload;assertEmpty();assert.equal(nodes['load-error'].hidden,false);
+  const retry=nodes.retry.fire('click');assertEmpty();
+  resolve({ok:true,json:async()=>({...dataset(),events:[]})});await retry;assertEmpty();
+  assert.equal(nodes.empty.hidden,false);assert.equal(nodes['empty-clear'].hidden,true);
+  const recovery=directory.load();assertEmpty();
+  resolve({ok:true,json:async()=>({...dataset(),events})});await recovery;await check(['2027-09','2027-10']);
+  assert.equal(nodes.region.value,'overseas');
+});
+
 const dataset=()=>({schema_version:1,generated_at:'2026-12-01T00:00:00Z',last_success_at:'2026-12-01T00:00:00Z',last_full_success_at:'2026-11-27T00:00:00Z',events:fixtures,sources:[{id:'s',name:'Official',url:'https://example.org',status:'error',last_attempt_at:'2026-12-01T00:00:00Z',last_success_at:'2026-11-27T00:00:00Z'}]});
 test('source details explain payload cadence and grace without relabelling legacy data as weekly',async()=>{
   const app=await ui();
@@ -485,7 +605,7 @@ test('record-level freshness uses each success timestamp even when the overall p
       const stale=i>0 || policy.freshness_grace_hours!==48;
       const source=nodes['source-list'].children[i];
       assert.equal(source.textContent.includes('資料可能過期'),stale,`${source.textContent} has its own timestamp`);
-      const eventRow=nodes['event-list'].children.find(node=>node.textContent.includes(events[i].title));
+      const eventRow=eventRows(nodes['event-list']).find(node=>node.textContent.includes(events[i].title));
       assert.equal(eventRow.textContent.includes('資料可能過期'),stale);
     }
     assert.match(nodes['event-list'].textContent,/本來源本次查核失敗/);
@@ -576,12 +696,12 @@ test('directory canonical defaults and invalid input/change values fall back to 
         assert.deepEqual(nodes.country.children.map(option=>option.value),['','TW']);
         assert.deepEqual(nodes.city.children.map(option=>option.value),['','臺北']);
         assert.equal(nodes.country.value,'');assert.equal(nodes.city.value,'');
-        assert.equal(nodes['event-list'].children.length,2);
+        assert.equal(eventRows(nodes['event-list']).length,2);
         assert.doesNotMatch(nodes['event-list'].textContent,/Remote/,'invalid values cannot reach the historical all-region API');
       }
     }
     nodes.region.value='';directory.refresh();
-    assert.equal(nodes.region.value,'taiwan');assert.equal(nodes['event-list'].children.length,2);
+    assert.equal(nodes.region.value,'taiwan');assert.equal(eventRows(nodes['event-list']).length,2);
   }
 });
 
@@ -596,8 +716,26 @@ test('canonical hidden input accepts non-bubbling programmatic input and change 
       const canonical=value==='overseas'?'overseas':'taiwan';
       assert.equal(nodes.region.value,canonical);
       assert.deepEqual(regions.filter(input=>input.checked).map(input=>input.value),[canonical]);
-      assert.equal(nodes['event-list'].children.length,canonical==='overseas'?1:2);
+      assert.equal(eventRows(nodes['event-list']).length,canonical==='overseas'?1:2);
       assert.deepEqual(nodes.country.children.map(option=>option.value),['',canonical==='overseas'?'DE':'TW']);
+    }
+  }
+});
+
+test('external canonical input handles both bubbling and non-bubbling programmatic input/change',async()=>{
+  const app=await ui();const {doc,nodes,regions}=pageStub();
+  await app.createDirectory(doc,{fetcher:async()=>({ok:true,json:async()=>dataset()}),now:()=>NOW}).ready;
+  for(const type of ['input','change']) {
+    for(const bubbles of [true,false]) {
+      for(const value of ['overseas','taiwan','','all']) {
+        nodes.region.value=value;await nodes.region.fire(type,{target:nodes.region,bubbles});
+        const canonical=value==='overseas'?'overseas':'taiwan';
+        assert.equal(nodes.region.value,canonical);
+        assert.deepEqual(regions.filter(input=>input.checked).map(input=>input.value),[canonical]);
+        assert.equal(eventRows(nodes['event-list']).length,canonical==='overseas'?1:2);
+        assert.deepEqual(nodes.country.children.map(option=>option.value),['',canonical==='overseas'?'DE':'TW']);
+        assert.deepEqual(nodes['month-index'].children.map(button=>button.attributes['data-month']),canonical==='overseas'?['2026-12']:['2026-12','unknown']);
+      }
     }
   }
 });
@@ -627,7 +765,7 @@ test('clear APIs and canceled native reset clear other criteria but preserve eit
       assert.ok(topics.every(topic=>!topic.checked));
       assert.equal(nodes['filter-error'].hidden,true);
       assert.equal(nodes['advanced-summary'].textContent,'更多篩選');
-      assert.equal(nodes['event-list'].children.length,region==='taiwan'?2:1);
+      assert.equal(eventRows(nodes['event-list']).length,region==='taiwan'?2:1);
       assert.deepEqual(nodes.country.children.map(option=>option.value),['',region==='taiwan'?'TW':'DE']);
     }
   }
@@ -640,7 +778,7 @@ test('native region choices and canonical programmatic changes stay synchronized
   await directory.ready;
   const selected=value=>assert.deepEqual(regions.map(input=>input.checked),regions.map(input=>input.value===value));
   selected('taiwan');
-  assert.equal(nodes['event-list'].children.length,2);
+  assert.equal(eventRows(nodes['event-list']).length,2);
   topics[0].checked=true;
   nodes.country.value='TW';nodes.city.value='臺北';
   for(const type of ['input','change']) {
@@ -652,7 +790,7 @@ test('native region choices and canonical programmatic changes stay synchronized
     assert.ok(topics[0].checked,'region choices never masquerade as topics');
   }
   topics[0].checked=false;directory.refresh();
-  assert.equal(nodes['event-list'].children.length,1);
+  assert.equal(eventRows(nodes['event-list']).length,1);
   nodes.country.value='DE';nodes.city.value='Düsseldorf';
   nodes.region.value='taiwan';await nodes.filters.fire('change',{target:nodes.region});
   selected('taiwan');assert.equal(nodes.country.value,'');assert.equal(nodes.city.value,'');
@@ -662,19 +800,19 @@ test('native region choices and canonical programmatic changes stay synchronized
   await nodes.filters.fire('reset',{preventDefault(){}});
   selected('taiwan');assert.equal(nodes.region.value,'taiwan');
   assert.ok(topics.every(topic=>!topic.checked));
-  assert.equal(nodes['event-list'].children.length,2);
+  assert.equal(eventRows(nodes['event-list']).length,2);
   regions.find(input=>input.value==='taiwan').checked=true;await nodes.filters.fire('change',{target:regions.find(input=>input.value==='taiwan')});
   await nodes['empty-clear'].fire('click');selected('taiwan');assert.equal(nodes.q.focused,true);
 });
 
-test('external radio events apply immediately with the mobile sidebar closed and canonical events still synchronize',async()=>{
+test('external radio events apply immediately with advanced filters closed and canonical events still synchronize',async()=>{
   const app=await ui();const {doc,nodes,regions,topics}=pageStub();
-  const disclosure=nodes['filter-disclosure']=new NodeStub('details');
-  doc.defaultView={matchMedia:()=>({matches:true,addEventListener(){}})};
+  const disclosure=new NodeStub('details');disclosure.open=false;
+  disclosure.append(nodes['advanced-summary']);
   const directory=app.createDirectory(doc,{fetcher:async()=>({ok:true,json:async()=>dataset()}),now:()=>NOW});
   await directory.ready;
   const selected=value=>assert.deepEqual(regions.map(input=>input.checked),regions.map(input=>input.value===value));
-  const titles=()=>nodes['event-list'].children.map(row=>walk(row).find(node=>node.tagName==='H3').textContent);
+  const titles=()=>eventRows(nodes['event-list']).map(row=>walk(row).find(node=>node.tagName==='H3').textContent);
   for(const type of ['input','change']) {
     nodes.sort.value='date-desc';await nodes.sort.fire('change');
     nodes.region.value='taiwan';await nodes.filters.fire(type,{target:nodes.region});selected('taiwan');
@@ -696,7 +834,7 @@ test('external radio events apply immediately with the mobile sidebar closed and
     assert.deepEqual(titles(),['照護 Care（連結待確認）','照護 Care（連結待確認）']);
     topics[2].checked=true;await nodes.filters.fire('change',{target:topics[2]});
     regions.find(input=>input.value==='taiwan').checked=true;await regions.find(input=>input.value==='taiwan').fire(type,{target:regions.find(input=>input.value==='taiwan')});
-    assert.ok(topics[2].checked);assert.equal(nodes['event-list'].children.length,0);
+    assert.ok(topics[2].checked);assert.equal(eventRows(nodes['event-list']).length,0);
     nodes.q.value='retain';nodes.month.value='2027-01';nodes.from.value='2026-12-01';nodes.to.value='2027-01-03';nodes.status.value='all';
     let prevented=false;
     await nodes.filters.fire('reset',{preventDefault(){prevented=true;}});
@@ -704,7 +842,7 @@ test('external radio events apply immediately with the mobile sidebar closed and
     selected('taiwan');assert.equal(nodes.region.value,'taiwan');assert.equal(nodes.sort.value,'date-asc');
     for(const id of ['q','month','from','to','country','city']) assert.equal(nodes[id].value,'',id);
     assert.equal(nodes.status.value,'not-ended');assert.ok(topics.every(topic=>!topic.checked));
-    assert.equal(nodes['event-list'].children.length,2);
+    assert.equal(eventRows(nodes['event-list']).length,2);
     assert.equal(nodes['advanced-summary'].textContent,'更多篩選');
   }
   regions.find(input=>input.value==='overseas').checked=true;await regions.find(input=>input.value==='overseas').fire('change',{target:regions.find(input=>input.value==='overseas')});
@@ -728,110 +866,94 @@ test('external region radios disable during every load and failure and enable on
   const retry=nodes.retry.fire('click');disabled(true);assert.equal(requests,2);
   resolve({ok:true,json:async()=>dataset()});await retry;disabled(false);
   regions.find(input=>input.value==='overseas').checked=true;await regions.find(input=>input.value==='overseas').fire('change',{target:regions.find(input=>input.value==='overseas')});
-  assert.equal(nodes.region.value,'overseas');assert.equal(nodes['event-list'].children.length,1);
+  assert.equal(nodes.region.value,'overseas');assert.equal(eventRows(nodes['event-list']).length,1);
   const reload=directory.load();disabled(true);
   resolve({ok:false});await reload;disabled(true);
   const recovery=nodes.retry.fire('click');disabled(true);
   resolve({ok:true,json:async()=>dataset()});await recovery;disabled(false);
   assert.equal(nodes.region.value,'overseas');
   assert.deepEqual(regions.map(input=>input.checked),[false,true]);
-  assert.equal(nodes['event-list'].children.length,1);
+  assert.equal(eventRows(nodes['event-list']).length,1);
 });
 
-test('region segments keep native focus and 44px targets while topics remain a two-by-two grid',async()=>{
+test('region segments and compact topic chips retain native focus and 44px targets',async()=>{
   const css=await file('../assets/style.css');
   assert.match(css,/\.region-fields\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
   assert.match(css,/\.region-option span\s*\{[^}]*min-height:\s*44px/);
   assert.match(css,/\.region-option input:checked \+ span\s*\{[^}]*background:\s*var\(--primary\)/);
   assert.match(css,/\.region-option input:focus-visible \+ span\s*\{[^}]*outline:/);
-  assert.match(css,/\.topic-fields\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
-  assert.doesNotMatch(css,/\.topic-fields\s*\{[^}]*repeat\(4,/);
+  assert.match(css,/\.topic-fields\s*\{[^}]*display:\s*flex[^}]*flex-wrap:\s*wrap/);
+  assert.match(css,/\.topic-option span\s*\{[^}]*min-height:\s*44px/);
   const mobile=css.slice(css.indexOf('@media (max-width: 760px)'));
-  assert.match(mobile,/\.directory-toolbar \.region-fields\s*\{[^}]*flex-basis:\s*100%/);
+  assert.match(mobile,/\.region-fields\s*\{[^}]*max-width:\s*none/);
 });
 
-test('rounded light controls and exhibition rows retain compact Explore density without tiny sharp buttons',async()=>{
+test('rounded cool timeline controls and cards remain compact without tiny targets',async()=>{
   const css=await file('../assets/style.css');
   const rule=selector=>css.match(new RegExp('(?:^|\\n)'+selector.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*\\{([^}]+)\\}'))?.[1] || '';
   for(const [name,value] of Object.entries({'radius-control':'12px','radius-row':'12px','radius-small':'10px','radius-pill':'999px'})) assert.ok(css.includes(`--${name}: ${value};`),name);
   for(const selector of ['button, input, select','input, select','.topic-option span','.primary-button']) assert.match(rule(selector),/border-radius:\s*var\(--radius-control\)/,selector);
   for(const selector of ['.region-fields','.region-option span']) assert.match(rule(selector),/border-radius:\s*var\(--radius-pill\)/,selector);
-  assert.match(rule('.region-fields'),/max-width:\s*320px/,'two choices fit a compact desktop toolbar');
+  assert.match(rule('.region-fields'),/max-width:\s*320px/);
   assert.match(rule('.event-row'),/border-radius:\s*var\(--radius-row\)/);
   assert.match(rule('.event-row'),/border:\s*1px solid var\(--line\)/);
   assert.match(rule('.event-row'),/background:\s*var\(--surface\)/);
-  assert.match(rule('.event-row'),/padding-block:\s*6px/);
-  assert.match(rule('.event-row'),/padding-inline:\s*9px/,'compensate the new side borders without narrowing content');
+  assert.match(rule('.event-row'),/padding:\s*12px 18px/);
   for(const selector of ['.event-state','.event-range','.event-place','.notice','.event-warning']) assert.match(rule(selector),/border-radius:\s*var\(--radius-small\)/,selector);
-  assert.doesNotMatch(css,/border-radius:\s*[123]px\b/,'small control and fact corners are consistently softened');
-  assert.match(rule('.event-list'),/gap:\s*4px/,'rows remain a dense directory, not oversized cards');
+  assert.doesNotMatch(css,/border-radius:\s*[123]px\b/);
+  assert.match(rule('.timeline-entries'),/gap:\s*8px/);
   assert.match(rule('.text-button:hover:not(:disabled)'),/background:\s*var\(--wash\)/);
-  assert.match(rule('summary'),/border-radius:\s*var\(--radius-control\)/,'native disclosures also have a rounded focus perimeter');
+  assert.match(rule('summary'),/border-radius:\s*var\(--radius-control\)/);
 });
 
-test('region switch shares a compact desktop toolbar and a 16px full-width mobile row',async()=>{
+test('region switch precedes the top filters and stays a 16px full-width mobile row',async()=>{
   const html=await file('../index.html');
-  const toolbar=html.slice(html.indexOf('<div class="directory-toolbar">'),html.indexOf('<p id="freshness"'));
-  assert.match(toolbar,/<fieldset class="region-fields">/,'do not add a separate desktop row for the switch');
-  assert.match(toolbar,/<legend class="sr-only">展覽地區<\/legend>/);
-  assert.match(toolbar,/id="directory-title"/);assert.match(toolbar,/id="sort"/);
+  const bar=html.match(/<div class="region-bar">([\s\S]*?)<\/div>/)[1];
+  assert.match(bar,/<fieldset class="region-fields">/);
+  assert.match(bar,/<legend class="sr-only">展覽地區<\/legend>/);
+  assert.ok(html.indexOf('region-bar') < html.indexOf('id="filters"'));
   const css=await file('../assets/style.css');
   assert.match(css,/\.directory-toolbar\s*\{[^}]*flex-wrap:\s*wrap/);
   assert.match(css,/\.region-fields\s*\{[^}]*margin:\s*0/);
   assert.match(css,/\.region-option span\s*\{[^}]*font-size:\s*16px/);
   assert.match(css,/\.region-option input:disabled \+ span\s*\{[^}]*opacity:/);
   const mobile=css.slice(css.indexOf('@media (max-width: 760px)'));
-  assert.match(mobile,/\.directory-toolbar \.region-fields\s*\{[^}]*order:\s*-1/);
-  assert.match(mobile,/\.directory-toolbar \.region-fields\s*\{[^}]*max-width:\s*none/);
+  assert.match(mobile,/\.region-fields\s*\{[^}]*width:\s*100%[^}]*max-width:\s*none/);
   assert.doesNotMatch(css,/\.region-(?:fields|option)[^{]*\{[^}]*(?:display:\s*none|visibility:\s*hidden)/);
 });
 
-test('mobile filter disclosure follows breakpoint changes without resetting any filter values',async()=>{
-  const app=await ui();
-  const {doc,nodes,topics}=pageStub();
-  const disclosure=nodes['filter-disclosure']=new NodeStub('details');
-  disclosure.open=true;
-  const media=Object.assign(new NodeStub(),{matches:true});
-  doc.defaultView={matchMedia(query){assert.equal(query,'(max-width: 760px)');return media;}};
+test('top filters have no breakpoint-driven sidebar and advanced toggles never reset criteria',async()=>{
+  const app=await ui();const {doc,nodes,topics}=pageStub();
+  doc.defaultView={matchMedia(){throw new Error('timeline has no sidebar media subscription');}};
   const directory=app.createDirectory(doc,{fetcher:async()=>({ok:true,json:async()=>dataset()}),now:()=>NOW});
   await directory.ready;
-  assert.equal(disclosure.open,false,'mobile starts with the native summary only');
-  disclosure.open=true;
+  const advanced=new NodeStub('details');advanced.append(nodes['advanced-summary']);
   const values={q:'Care',region:'taiwan',country:'TW',city:'臺北',month:'2027-01',from:'2027-01-03',to:'2027-01-02',status:'all',sort:'title'};
   for(const [id,value] of Object.entries(values)) nodes[id].value=value;
   topics[0].checked=true;topics[2].checked=true;
   await nodes.filters.fire('input',{target:nodes.to});
   assert.match(nodes['filter-error'].textContent,/不得晚於/);
   const count=nodes['result-count'].textContent;
-  disclosure.open=false;await disclosure.fire('toggle');
-  disclosure.open=true;await disclosure.fire('toggle');
-  for(const mobile of [false,true,false]) {
-    media.matches=mobile;await media.fire('change',{matches:mobile});
-    assert.equal(disclosure.open,!mobile);
+  for(const open of [false,true,false]) {
+    advanced.open=open;await advanced.fire('toggle');
     for(const [id,value] of Object.entries(values)) assert.equal(nodes[id].value,value,id);
     assert.ok(topics[0].checked && topics[2].checked);
-    assert.equal(nodes['result-count'].textContent,count);
-    assert.equal(nodes['filter-error'].hidden,false);
+    assert.equal(nodes['result-count'].textContent,count);assert.equal(nodes['filter-error'].hidden,false);
   }
   await nodes.filters.fire('reset',{preventDefault(){}});
-  assert.equal(nodes.q.value,'');
-  assert.equal(nodes.from.value,'');
-  assert.equal(nodes.status.value,'not-ended');
+  assert.equal(nodes.q.value,'');assert.equal(nodes.from.value,'');assert.equal(nodes.status.value,'not-ended');
   assert.ok(topics.every(topic=>!topic.checked));
+  const source=await file('../assets/app.js');assert.doesNotMatch(source,/filter-disclosure|matchMedia|syncDisclosure/);
 });
 
-test('optional filter disclosure tolerates missing views, matchMedia and disclosure nodes',async()=>{
+test('timeline does not require a browser view or optional advanced-summary node',async()=>{
   const app=await ui();
-  for(const variant of ['no-view','no-match-media','no-disclosure','no-advanced-summary']) {
+  for(const variant of ['no-view','no-match-media','no-advanced-summary']) {
     const {doc,nodes}=pageStub();
-    const disclosure=new NodeStub('details');disclosure.open=true;
-    if(variant!=='no-disclosure') nodes['filter-disclosure']=disclosure;
     if(variant==='no-advanced-summary') delete nodes['advanced-summary'];
     if(variant==='no-match-media') doc.defaultView={};
-    if(variant==='no-disclosure') doc.defaultView={matchMedia(){throw new Error('missing optional element must not register media listeners');}};
     await app.createDirectory(doc,{fetcher:async()=>({ok:true,json:async()=>dataset()}),now:()=>NOW}).ready;
-    assert.equal(disclosure.open,true);
-    assert.equal(nodes['event-list'].children.length,2);
+    assert.equal(eventRows(nodes['event-list']).length,2);
     assert.equal(nodes['load-error'].hidden,true);
   }
 });
@@ -853,7 +975,7 @@ test('directory transitions from loading to actual results and offers a working 
   assert.equal(nodes.loading.hidden,true);
   assert.equal(nodes['filter-fields'].disabled,false);
   assert.match(nodes['result-count'].textContent,/2 \/ 4/);
-  assert.equal(nodes['event-list'].children.length,2);
+  assert.equal(eventRows(nodes['event-list']).length,2);
   assert.match(nodes.freshness.textContent,/查核失敗/);
   assert.equal(nodes.country.children.length,2);
   assert.equal(nodes.month.children.length,4);
@@ -864,7 +986,7 @@ test('filter controls update results, preserve invalid dates, show empty results
   const app=await ui();const {doc,nodes,topics}=pageStub();
   const directory=app.createDirectory(doc,{fetcher:async()=>({ok:true,json:async()=>dataset()}),now:()=>NOW});await directory.ready;
   nodes.q.value='does not exist';await nodes.filters.fire('input',{target:nodes.q});
-  assert.equal(nodes['event-list'].children.length,0);
+  assert.equal(eventRows(nodes['event-list']).length,0);
   assert.equal(nodes.empty.hidden,false);
   nodes.q.value='';nodes.from.value='2027-01-03';nodes.to.value='2027-01-02';await nodes.filters.fire('change',{target:nodes.to});
   assert.equal(nodes['filter-error'].hidden,false);
@@ -876,7 +998,7 @@ test('filter controls update results, preserve invalid dates, show empty results
   assert.match(nodes['filter-error'].textContent,/有效/);
   nodes.from.validity={badInput:false};nodes.from.value='2027-01-03';nodes.to.value='2027-01-03';await nodes.filters.fire('change',{target:nodes.to});
   assert.equal(nodes['filter-error'].hidden,true);
-  assert.equal(nodes['event-list'].children.length,1);
+  assert.equal(eventRows(nodes['event-list']).length,1);
   nodes.region.value='overseas';await nodes.filters.fire('change',{target:nodes.region});
   nodes.country.value='DE';await nodes.filters.fire('change',{target:nodes.country});
   assert.deepEqual(nodes.city.children.map(n=>n.value),['','Düsseldorf']);
@@ -886,9 +1008,9 @@ test('filter controls update results, preserve invalid dates, show empty results
   assert.equal(nodes.region.value,'overseas');
   assert.equal(nodes.status.value,'not-ended');assert.equal(nodes.sort.value,'date-asc');
   assert.ok(topics.every(topic=>!topic.checked));
-  assert.equal(nodes['event-list'].children.length,1);
+  assert.equal(eventRows(nodes['event-list']).length,1);
   nodes.sort.value='date-desc';await nodes.sort.fire('change');
-  assert.match(nodes['event-list'].children[0].textContent,/2026-12-01/);
+  assert.match(eventRows(nodes['event-list'])[0].textContent,/2026-12-01/);
   let prevented=false;await nodes.filters.fire('submit',{preventDefault(){prevented=true;}});assert.equal(prevented,true);
 });
 

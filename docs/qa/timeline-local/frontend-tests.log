@@ -1,0 +1,61 @@
+
+> test
+> node --test tests/frontend.test.mjs
+
+✔ timeline starts with the only native external region group and Taiwan canonical form state (9.0211ms)
+✔ safeURL only permits absolute HTTP and HTTPS URLs (0.3023ms)
+✔ eventStatus uses event timezone and inclusive local end dates; unknown dates stay unknown (17.464ms)
+✔ filter validation reports invalid and reversed date ranges without erasing input (0.2203ms)
+✔ filters combine search, OR multi-topics, region, country, city, status and inclusive date overlap (5.5562ms)
+✔ facets derive country/city and every overlapping month from actual events (0.5015ms)
+✔ freshness never mistakes generated or attempt timestamps for a successful update (0.2506ms)
+✔ weekly payload stays fresh for 72 hours and becomes stale only beyond its interval plus grace (0.1921ms)
+✔ incomplete or unsafe freshness policy falls back to legacy 48 hours without mutating payloads (0.4302ms)
+✔ loadEvents fetches a relative no-store resource and rejects broken responses with Chinese messages (1.9023ms)
+✔ page is an accessible relative-path directory with all labelled controls and fallback states (3.8329ms)
+✔ light technology entry assets and transitive core import share the release cache token (1.2692ms)
+✔ top filter strip keeps q topics and month visible with only advanced criteria collapsed (1.083ms)
+✔ compact top filters keep accessible labels and the full reading reminder in the footer (9.9999ms)
+✔ timeline styles use a narrow month index instead of a persistent filter sidebar (1.2214ms)
+✔ light technology skin uses cool surfaces, blue interaction states and a restrained cyan status accent (1.2739ms)
+✔ compact timeline retains 16px facts, 44px controls and wrapping rather than scaling or clamping (2.0684ms)
+✔ event rendering keeps source text inert, original title and local dates, and warns on stale verification (1.0346ms)
+✔ primary facts show labelled full dates and location outside every disclosure (0.7278ms)
+✔ secondary information is in a closed native disclosure while links and warnings stay visible (1.3685ms)
+✔ unknown primary facts remain explicit outside details without fabricated dates or unsafe links (1.3223ms)
+✔ event warnings use the safe legacy threshold when a caller supplies an invalid age limit (2.8151ms)
+✔ source panel reports real counts, partial/full success separately and Chinese failure notices (1.6802ms)
+✔ official catalog exploration reports verified versus pending items and warns on incomplete scans (4.0355ms)
+✔ timeline groups require a valid complete range, assign every event once, and keep unknown last (1.8456ms)
+✔ timeline rendering builds safe labelled sections and native jump buttons without filtering (1.6055ms)
+✔ production timeline wiring rebuilds its jump index across sort, filters, reset, load, failure and retry (37.215ms)
+✔ source details explain payload cadence and grace without relabelling legacy data as weekly (5.7385ms)
+✔ directory applies weekly freshness consistently to banner, events and individual sources (6.066ms)
+✔ record-level freshness uses each success timestamp even when the overall payload was just updated (9.7405ms)
+✔ closed advanced filters indicate only extra criteria and clear the hint after reset or facet removal (50.0481ms)
+✔ filter hints and region choices are initialized even without data and pending loads retain the API guard (1.8867ms)
+✔ directory canonical defaults and invalid input/change values fall back to Taiwan without mixed results or facets (151.382ms)
+✔ canonical hidden input accepts non-bubbling programmatic input and change events (12.4775ms)
+✔ external canonical input handles both bubbling and non-bubbling programmatic input/change (23.5204ms)
+✔ clear APIs and canceled native reset clear other criteria but preserve either current region (16.1352ms)
+✔ native region choices and canonical programmatic changes stay synchronized through facets and reset (13.305ms)
+✔ external radio events apply immediately with advanced filters closed and canonical events still synchronize (21.7921ms)
+✔ external region radios disable during every load and failure and enable only after a successful retry (3.194ms)
+✔ region segments and compact topic chips retain native focus and 44px targets (6.9614ms)
+✔ rounded cool timeline controls and cards remain compact without tiny targets (1.5422ms)
+✔ region switch precedes the top filters and stays a 16px full-width mobile row (1.1599ms)
+✔ top filters have no breakpoint-driven sidebar and advanced toggles never reset criteria (4.5489ms)
+✔ timeline does not require a browser view or optional advanced-summary node (2.9873ms)
+✔ directory transitions from loading to actual results and offers a working retry after failure (1.1979ms)
+✔ filter controls update results, preserve invalid dates, show empty results and reset criteria within the current region (8.4091ms)
+✔ empty official dataset is distinguished from no matching results and never implies a successful update (0.4731ms)
+✔ browser module entry actually boots against document and fetch without a backend dependency (6.1605ms)
+✔ malformed localized fields are rejected before the UI can leak English runtime errors (0.4396ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 49
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 596.2993

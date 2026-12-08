@@ -1,0 +1,902 @@
+
+> test
+> node --test tests/frontend.test.mjs
+
+✖ timeline starts with the only native external region group and Taiwan canonical form state (10.8124ms)
+✔ safeURL only permits absolute HTTP and HTTPS URLs (1.5126ms)
+✔ eventStatus uses event timezone and inclusive local end dates; unknown dates stay unknown (22.7728ms)
+✔ filter validation reports invalid and reversed date ranges without erasing input (0.412ms)
+✔ filters combine search, OR multi-topics, region, country, city, status and inclusive date overlap (6.6065ms)
+✔ facets derive country/city and every overlapping month from actual events (0.6501ms)
+✔ freshness never mistakes generated or attempt timestamps for a successful update (0.3314ms)
+✔ weekly payload stays fresh for 72 hours and becomes stale only beyond its interval plus grace (0.2675ms)
+✔ incomplete or unsafe freshness policy falls back to legacy 48 hours without mutating payloads (0.5435ms)
+✔ loadEvents fetches a relative no-store resource and rejects broken responses with Chinese messages (1.4581ms)
+✔ page is an accessible relative-path directory with all labelled controls and fallback states (4.1055ms)
+✔ light technology entry assets and transitive core import share the release cache token (2.0214ms)
+✖ top filter strip keeps q topics and month visible with only advanced criteria collapsed (1.1855ms)
+✖ compact top filters keep accessible labels and the full reading reminder in the footer (3.6144ms)
+✖ timeline styles use a narrow month index instead of a persistent filter sidebar (2.5842ms)
+✖ light technology skin uses cool surfaces, blue interaction states and a restrained cyan status accent (1.8242ms)
+✖ compact timeline retains 16px facts, 44px controls and wrapping rather than scaling or clamping (1.5178ms)
+✖ event rendering keeps source text inert, original title and local dates, and warns on stale verification (5.7972ms)
+✔ primary facts show labelled full dates and location outside every disclosure (1.0721ms)
+✖ secondary information is in a closed native disclosure while links and warnings stay visible (0.8668ms)
+✔ unknown primary facts remain explicit outside details without fabricated dates or unsafe links (1.7249ms)
+✔ event warnings use the safe legacy threshold when a caller supplies an invalid age limit (1.8245ms)
+✔ source panel reports real counts, partial/full success separately and Chinese failure notices (2.8412ms)
+✔ official catalog exploration reports verified versus pending items and warns on incomplete scans (6.2257ms)
+✔ timeline groups require a valid complete range, assign every event once, and keep unknown last (2.3737ms)
+✔ timeline rendering builds safe labelled sections and native jump buttons without filtering (1.713ms)
+✔ production timeline wiring rebuilds its jump index across sort, filters, reset, load, failure and retry (29.8476ms)
+✔ source details explain payload cadence and grace without relabelling legacy data as weekly (4.9057ms)
+✔ directory applies weekly freshness consistently to banner, events and individual sources (6.8522ms)
+✔ record-level freshness uses each success timestamp even when the overall payload was just updated (12.6246ms)
+✔ closed advanced filters indicate only extra criteria and clear the hint after reset or facet removal (58.4295ms)
+✔ filter hints and region choices are initialized even without data and pending loads retain the API guard (2.4482ms)
+✔ directory canonical defaults and invalid input/change values fall back to Taiwan without mixed results or facets (177.58ms)
+✔ canonical hidden input accepts non-bubbling programmatic input and change events (11.6754ms)
+✔ clear APIs and canceled native reset clear other criteria but preserve either current region (19.757ms)
+✔ native region choices and canonical programmatic changes stay synchronized through facets and reset (16.6386ms)
+✔ external radio events apply immediately with the mobile sidebar closed and canonical events still synchronize (25.2156ms)
+✔ external region radios disable during every load and failure and enable only after a successful retry (4.2972ms)
+✖ region segments and compact topic chips retain native focus and 44px targets (9.8655ms)
+✖ rounded cool timeline controls and cards remain compact without tiny targets (3.225ms)
+✖ region switch precedes the top filters and stays a 16px full-width mobile row (2.1963ms)
+✖ top filters have no breakpoint-driven sidebar and advanced toggles never reset criteria (5.7179ms)
+✔ timeline does not require a browser view or optional advanced-summary node (5.8924ms)
+✔ directory transitions from loading to actual results and offers a working retry after failure (2.0779ms)
+✔ filter controls update results, preserve invalid dates, show empty results and reset criteria within the current region (8.3068ms)
+✔ empty official dataset is distinguished from no matching results and never implies a successful update (0.4662ms)
+✔ browser module entry actually boots against document and fetch without a backend dependency (6.0478ms)
+✔ malformed localized fields are rejected before the UI can leak English runtime errors (0.5197ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 36
+ℹ fail 12
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 649.5994
+
+✖ failing tests:
+
+test at tests\frontend.test.mjs:5:1
+✖ timeline starts with the only native external region group and Taiwan canonical form state (10.8124ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /<input id="region" name="region" type="hidden" value="taiwan" form="filters">/. Input:
+
+  '<!doctype html>\n' +
+    '<html lang="zh-Hant">\n' +
+    '<head>\n' +
+    '  <meta charset="utf-8">\n' +
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+    '  <meta name="color-scheme" content="light">\n' +
+    '  <meta name="description" content="從官方來源整理臺灣與海外的輔具、長照、遠距醫療與智慧醫療展覽。依主題、地點與日期查找，逐筆標示來源與最後查核時間。">\n' +
+    '  <title>照護展覽誌｜醫療照護展覽目錄</title>\n' +
+    '  <link rel="stylesheet" href="./assets/style.css?v=timeline-1">\n' +
+    '  <script type="module" src="./assets/app.js?v=timeline-1"></script>\n' +
+    '</head>\n' +
+    '<body>\n' +
+    '  <a class="skip-link" href="#directory">跳至展覽目錄</a>\n' +
+    '  <header class="masthead page-width">\n' +
+    '    <div class="brand"><a href="./" aria-label="照護展覽誌首頁">照護展覽誌<span lang="en">CARE EXHIBITION DIRECTORY</span></a></div>\n' +
+    '    <p class="masthead-note">官方來源 · 臺灣與海外</p>\n' +
+    '  </header>\n' +
+    '  <main class="page-width">\n' +
+    '    <section class="intro" aria-labelledby="page-title">\n' +
+    '      <div><h1 id="page-title">查找醫療照護展覽</h1></div>\n' +
+    '      <p class="intro-note">展期為當地日期；出發前請確認官方公告。</p>\n' +
+    '    </section>\n' +
+    '    <noscript><p class="notice notice--warning">此目錄需要 JavaScript 才能讀取最新展覽與使用篩選。請啟用 JavaScript 後重新載入；未載入時不會顯示未經確認的展覽資料。</p></noscript>\n' +
+    '    <div class="directory-layout">\n' +
+    '      <aside class="filter-panel" aria-labelledby="filter-title">\n' +
+    '        <details id="filter-disclosure" open>\n' +
+    '        <summary class="filter-toggle">篩選展覽 <span>關鍵字、主題與地點</span></summary>\n' +
+    '        <form id="filters" novalidate>\n' +
+    '          <div class="filter-heading"><h2 id="filter-title">篩選</h2><button id="clear-filters" class="text-button" type="reset">清除篩選</button></div>\n' +
+    '          <fieldset id="filter-fields" disabled>\n' +
+    '            <legend class="sr-only">展覽篩選條件</legend>\n' +
+    '            <div class="field"><label for="q" class="sr-only">關鍵字</label><input id="q" name="q" type="search" placeholder="搜尋展名、地點…" autocomplete="off"></div>\n' +
+    '            <fieldset class="topic-fields"><legend>展覽主題 <span class="label-note">可複選</span></legend>\n' +
+    '              <label class="topic-option"><input name="topic" type="checkbox" value="輔具"><span>輔具</span></label>\n' +
+    '              <label class="topic-option"><input name="topic" type="checkbox" value="長照"><span>長照</span></label>\n' +
+    '              <label class="topic-option"><input name="topic" type="checkbox" value="遠距醫療"><span>遠距醫療</span></label>\n' +
+    '              <label class="topic-option"><input name="topic" type="checkbox" value="智慧醫療"><span>智慧醫療</span></label>\n' +
+    '            </fieldset>\n' +
+    '            <input id="region" name="region" type="hidden" value="taiwan">\n' +
+    '            <div class="field"><label for="month" class="sr-only">展覽月份</label><select id="month" name="month"><option value="">不限月份</option></select></div>\n' +
+    '            <details class="advanced-filters"><summary id="advanced-summary">更多篩選</summary>\n' +
+    '            <div class="field-pair"><div class="field"><label for="country">國家</label><select id="country" name="country"><option value="">所有國家</option></select></div><div class="field"><label for="city">城市</label><select id="city" name="city"><option value="">所有城市</option></select></div></div>\n' +
+    '            <fieldset class="date-fields"><legend>日期範圍</legend><div class="field"><label for="from">開始日期</label><input id="from" name="from" type="date" aria-describedby="date-help filter-error"></div><div class="field"><label for="to">結束日期</label><input id="to" name="to" type="date" aria-describedby="date-help filter-error"></div><p id="date-help" class="help">展期與所選日期有重疊即列入，跨月展覽也不漏掉。</p></fieldset>\n' +
+    '            <div class="field"><label for="status">展期狀態</label><select id="status" name="status"><option value="not-ended" selected>未結束（含日期待確認）</option><option value="upcoming">尚未開始</option><option value="ongoing">展出中</option><option value="ended">已結束</option><option value="unknown">日期待確認</option><option value="all">全部狀態</option></select></div>\n' +
+    '            </details>\n' +
+    '          </fieldset>\n' +
+    '          <p id="filter-error" class="filter-error" role="alert" hidden></p>\n' +
+    '        </form>\n' +
+    '        </details>\n' +
+    '      </aside>\n' +
+    '      <section id="directory" class="directory" aria-labelledby="directory-title" tabindex="-1">\n' +
+    '        <div class="directory-toolbar">\n' +
+    '          <div><h2 id="directory-title">展覽目錄</h2><p id="result-count" class="result-count" role="status" aria-live="polite" aria-atomic="true">正在讀取官方來源資料…</p></div>\n' +
+    '          <fieldset class="region-fields"><legend class="sr-only">展覽地區</legend>\n' +
+    '            <label class="region-option"><input name="region-choice" type="radio" value="taiwan" checked form="filters" disabled><span>臺灣展覽</span></label>\n' +
+    '            <label class="region-option"><input name="region-choice" type="radio" value="overseas" form="filters" disabled><span>國外展覽</span></label>\n' +
+    '          </fieldset>\n' +
+    '          <div class="sort-field"><label for="sort">排序方式</label><select id="sort" name="sort" form="filters" disabled><option value="date-asc">展期由近到遠</option><option value="date-desc">展期由遠到近</option><option value="title">展名順序</option><option value="verified">最近查核</option></select></div>\n' +
+    '        </div>\n' +
+    '        <p id="freshness" class="notice" role="status" hidden></p>\n' +
+    '        <div id="loading" class="state-panel" role="status"><p class="state-label">資料載入中</p><p>正在讀取展覽目錄，請稍候。</p></div>\n' +
+    '        <div id="load-error" class="state-panel state-panel--error" role="alert" hidden><h3>暫時無法載入目錄</h3><p id="load-error-message">請確認網路連線後重試。</p><button id="retry" type="button" class="primary-button">重新載入</button></div>\n' +
+    '        <div id="empty" class="state-panel" hidden><h3 id="empty-title">沒有符合條件的展覽</h3><p id="empty-message">試著放寬日期、地區或關鍵字，或清除篩選重新查找。</p><button id="empty-clear" class="primary-button" type="button">清除篩選</button></div>\n' +
+    '        <div id="event-list" class="event-list" aria-busy="true"></div>\n' +
+    '        <details id="source-status" class="source-status"><summary>來源與更新狀態 <span id="sources-summary">等待資料載入</span></summary><div class="source-content"><p class="help">「最近部分成功」指至少一個來源成功；「最近全部成功」指所有來源皆成功。執行嘗試與檔案產生時間，不代表查核成功。</p><dl id="update-times" class="update-times"></dl><div id="source-list" class="source-list"></div></div></details>\n' +
+    '      </section>\n' +
+    '    </div>\n' +
+    '  </main>\n' +
+    '  <footer class="site-footer page-width"><div><p>照護展覽誌 <span lang="en">CARE EXHIBITION DIRECTORY</span></p><p>官方來源整理 · 展期以展覽所在地日期計算</p></div><div class="reading-reminder"><p class="eyebrow">閱讀提醒</p><p>資料來自官方網站。展期、場地或報名方式可能變動，請以主辦單位最新公告為準。</p></div></footer>\n' +
+    '</body>\n' +
+    '</html>\n'
+
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:15:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<!doctype html>\n<html lang="zh-Hant">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <meta name="color-scheme" content="light">\n  <meta name="description" content="從官方來源整理臺灣與海外的輔具、長照、遠距醫療與智慧醫療展覽。依主題、地點與日期查找，逐筆標示來源與最後查核時間。">\n  <title>照護展覽誌｜醫療照護展覽目錄</title>\n  <link rel="stylesheet" href="./assets/style.css?v=timeline-1">\n  <script type="module" src="./assets/app.js?v=timeline-1"></script>\n</head>\n<body>\n  <a class="skip-link" href="#directory">跳至展覽目錄</a>\n  <header class="masthead page-width">\n    <div class="brand"><a href="./" aria-label="照護展覽誌首頁">照護展覽誌<span lang="en">CARE EXHIBITION DIRECTORY</span></a></div>\n    <p class="masthead-note">官方來源 · 臺灣與海外</p>\n  </header>\n  <main class="page-width">\n    <section class="intro" aria-labelledby="page-title">\n      <div><h1 id="page-title">查找醫療照護展覽</h1></div>\n      <p class="intro-note">展期為當地日期；出發前請確認官方公告。</p>\n    </section>\n    <noscript><p class="notice notice--warning">此目錄需要 JavaScript 才能讀取最新展覽與使用篩選。請啟用 JavaScript 後重新載入；未載入時不會顯示未經確認的展覽資料。</p></noscript>\n    <div class="directory-layout">\n      <aside class="filter-panel" aria-labelledby="filter-title">\n        <details id="filter-disclosure" open>\n        <summary class="filter-toggle">篩選展覽 <span>關鍵字、主題與地點</span></summary>\n        <form id="filters" novalidate>\n          <div class="filter-heading"><h2 id="filter-title">篩選</h2><button id="clear-filters" class="text-button" type="reset">清除篩選</button></div>\n          <fieldset id="filter-fields" disabled>\n            <legend class="sr-only">展覽篩選條件</legend>\n            <div class="field"><label for="q" class="sr-only">關鍵字</label><input id="q" name="q" type="search" placeholder="搜尋展名、地點…" autocomplete="off"></div>\n            <fieldset class="topic-fields"><legend>展覽主題 <span class="label-note">可複選</span></legend>\n              <label class="topic-option"><input name="topic" type="checkbox" value="輔具"><span>輔具</span></label>\n              <label class="topic-option"><input name="topic" type="checkbox" value="長照"><span>長照</span></label>\n              <label class="topic-option"><input name="topic" type="checkbox" value="遠距醫療"><span>遠距醫療</span></label>\n              <label class="topic-option"><input name="topic" type="checkbox" value="智慧醫療"><span>智慧醫療</span></label>\n            </fieldset>\n            <input id="region" name="region" type="hidden" value="taiwan">\n            <div class="field"><label for="month" class="sr-only">展覽月份</label><select id="month" name="month"><option value="">不限月份</option></select></div>\n            <details class="advanced-filters"><summary id="advanced-summary">更多篩選</summary>\n            <div class="field-pair"><div class="field"><label for="country">國家</label><select id="country" name="country"><option value="">所有國家</option></select></div><div class="field"><label for="city">城市</label><select id="city" name="city"><option value="">所有城市</option></select></div></div>\n            <fieldset class="date-fields"><legend>日期範圍</legend><div class="field"><label for="from">開始日期</label><input id="from" name="from" type="date" aria-describedby="date-help filter-error"></div><div class="field"><label for="to">結束日期</label><input id="to" name="to" type="date" aria-describedby="date-help filter-error"></div><p id="date-help" class="help">展期與所選日期有重疊即列入，跨月展覽也不漏掉。</p></fieldset>\n            <div class="field"><label for="status">展期狀態</label><select id="status" name="status"><option value="not-ended" selected>未結束（含日期待確認）</option><option value="upcoming">尚未開始</option><option value="ongoing">展出中</option><option value="ended">已結束</option><option value="unknown">日期待確認</option><option value="all">全部狀態</option></select></div>\n            </details>\n          </fieldset>\n          <p id="filter-error" class="filter-error" role="alert" hidden></p>\n        </form>\n        </details>\n      </aside>\n      <section id="directory" class="directory" aria-labelledby="directory-title" tabindex="-1">\n        <div class="directory-toolbar">\n          <div><h2 id="directory-title">展覽目錄</h2><p id="result-count" class="result-count" role="status" aria-live="polite" aria-atomic="true">正在讀取官方來源資料…</p></div>\n          <fieldset class="region-fields"><legend class="sr-only">展覽地區</legend>\n            <label class="region-option"><input name="region-choice" type="radio" value="taiwan" checked form="filters" disabled><span>臺灣展覽</span></label>\n            <label class="region-option"><input name="region-choice" type="radio" value="overseas" form="filters" disabled><span>國外展覽</span></label>\n          </fieldset>\n          <div class="sort-field"><label for="sort">排序方式</label><select id="sort" name="sort" form="filters" disabled><option value="date-asc">展期由近到遠</option><option value="date-desc">展期由遠到近</option><option value="title">展名順序</option><option value="verified">最近查核</option></select></div>\n        </div>\n        <p id="freshness" class="notice" role="status" hidden></p>\n        <div id="loading" class="state-panel" role="status"><p class="state-label">資料載入中</p><p>正在讀取展覽目錄，請稍候。</p></div>\n        <div id="load-error" class="state-panel state-panel--error" role="alert" hidden><h3>暫時無法載入目錄</h3><p id="load-error-message">請確認網路連線後重試。</p><button id="retry" type="button" class="primary-button">重新載入</button></div>\n        <div id="empty" class="state-panel" hidden><h3 id="empty-title">沒有符合條件的展覽</h3><p id="empty-message">試著放寬日期、地區或關鍵字，或清除篩選重新查找。</p><button id="empty-clear" class="primary-button" type="button">清除篩選</button></div>\n        <div id="event-list" class="event-list" aria-busy="true"></div>\n        <details id="source-status" class="source-status"><summary>來源與更新狀態 <span id="sources-summary">等待資料載入</span></summary><div class="source-content"><p class="help">「最近部分成功」指至少一個來源成功；「最近全部成功」指所有來源皆成功。執行嘗試與檔案產生時間，不代表查核成功。</p><dl id="update-times" class="update-times"></dl><div id="source-list" class="source-list"></div></div></details>\n      </section>\n    </div>\n  </main>\n  <footer class="site-footer page-width"><div><p>照護展覽誌 <span lang="en">CARE EXHIBITION DIRECTORY</span></p><p>官方來源整理 · 展期以展覽所在地日期計算</p></div><div class="reading-reminder"><p class="eyebrow">閱讀提醒</p><p>資料來自官方網站。展期、場地或報名方式可能變動，請以主辦單位最新公告為準。</p></div></footer>\n</body>\n</html>\n',
+    expected: /<input id="region" name="region" type="hidden" value="taiwan" form="filters">/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\frontend.test.mjs:181:1
+✖ top filter strip keeps q topics and month visible with only advanced criteria collapsed (1.1855ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /id="filter-disclosure"|class="filter-toggle"/. Input:
+
+  '<!doctype html>\n' +
+    '<html lang="zh-Hant">\n' +
+    '<head>\n' +
+    '  <meta charset="utf-8">\n' +
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+    '  <meta name="color-scheme" content="light">\n' +
+    '  <meta name="description" content="從官方來源整理臺灣與海外的輔具、長照、遠距醫療與智慧醫療展覽。依主題、地點與日期查找，逐筆標示來源與最後查核時間。">\n' +
+    '  <title>照護展覽誌｜醫療照護展覽目錄</title>\n' +
+    '  <link rel="stylesheet" href="./assets/style.css?v=timeline-1">\n' +
+    '  <script type="module" src="./assets/app.js?v=timeline-1"></script>\n' +
+    '</head>\n' +
+    '<body>\n' +
+    '  <a class="skip-link" href="#directory">跳至展覽目錄</a>\n' +
+    '  <header class="masthead page-width">\n' +
+    '    <div class="brand"><a href="./" aria-label="照護展覽誌首頁">照護展覽誌<span lang="en">CARE EXHIBITION DIRECTORY</span></a></div>\n' +
+    '    <p class="masthead-note">官方來源 · 臺灣與海外</p>\n' +
+    '  </header>\n' +
+    '  <main class="page-width">\n' +
+    '    <section class="intro" aria-labelledby="page-title">\n' +
+    '      <div><h1 id="page-title">查找醫療照護展覽</h1></div>\n' +
+    '      <p class="intro-note">展期為當地日期；出發前請確認官方公告。</p>\n' +
+    '    </section>\n' +
+    '    <noscript><p class="notice notice--warning">此目錄需要 JavaScript 才能讀取最新展覽與使用篩選。請啟用 JavaScript 後重新載入；未載入時不會顯示未經確認的展覽資料。</p></noscript>\n' +
+    '    <div class="directory-layout">\n' +
+    '      <aside class="filter-panel" aria-labelledby="filter-title">\n' +
+    '        <details id="filter-disclosure" open>\n' +
+    '        <summary class="filter-toggle">篩選展覽 <span>關鍵字、主題與地點</span></summary>\n' +
+    '        <form id="filters" novalidate>\n' +
+    '          <div class="filter-heading"><h2 id="filter-title">篩選</h2><button id="clear-filters" class="text-button" type="reset">清除篩選</button></div>\n' +
+    '          <fieldset id="filter-fields" disabled>\n' +
+    '            <legend class="sr-only">展覽篩選條件</legend>\n' +
+    '            <div class="field"><label for="q" class="sr-only">關鍵字</label><input id="q" name="q" type="search" placeholder="搜尋展名、地點…" autocomplete="off"></div>\n' +
+    '            <fieldset class="topic-fields"><legend>展覽主題 <span class="label-note">可複選</span></legend>\n' +
+    '              <label class="topic-option"><input name="topic" type="checkbox" value="輔具"><span>輔具</span></label>\n' +
+    '              <label class="topic-option"><input name="topic" type="checkbox" value="長照"><span>長照</span></label>\n' +
+    '              <label class="topic-option"><input name="topic" type="checkbox" value="遠距醫療"><span>遠距醫療</span></label>\n' +
+    '              <label class="topic-option"><input name="topic" type="checkbox" value="智慧醫療"><span>智慧醫療</span></label>\n' +
+    '            </fieldset>\n' +
+    '            <input id="region" name="region" type="hidden" value="taiwan">\n' +
+    '            <div class="field"><label for="month" class="sr-only">展覽月份</label><select id="month" name="month"><option value="">不限月份</option></select></div>\n' +
+    '            <details class="advanced-filters"><summary id="advanced-summary">更多篩選</summary>\n' +
+    '            <div class="field-pair"><div class="field"><label for="country">國家</label><select id="country" name="country"><option value="">所有國家</option></select></div><div class="field"><label for="city">城市</label><select id="city" name="city"><option value="">所有城市</option></select></div></div>\n' +
+    '            <fieldset class="date-fields"><legend>日期範圍</legend><div class="field"><label for="from">開始日期</label><input id="from" name="from" type="date" aria-describedby="date-help filter-error"></div><div class="field"><label for="to">結束日期</label><input id="to" name="to" type="date" aria-describedby="date-help filter-error"></div><p id="date-help" class="help">展期與所選日期有重疊即列入，跨月展覽也不漏掉。</p></fieldset>\n' +
+    '            <div class="field"><label for="status">展期狀態</label><select id="status" name="status"><option value="not-ended" selected>未結束（含日期待確認）</option><option value="upcoming">尚未開始</option><option value="ongoing">展出中</option><option value="ended">已結束</option><option value="unknown">日期待確認</option><option value="all">全部狀態</option></select></div>\n' +
+    '            </details>\n' +
+    '          </fieldset>\n' +
+    '          <p id="filter-error" class="filter-error" role="alert" hidden></p>\n' +
+    '        </form>\n' +
+    '        </details>\n' +
+    '      </aside>\n' +
+    '      <section id="directory" class="directory" aria-labelledby="directory-title" tabindex="-1">\n' +
+    '        <div class="directory-toolbar">\n' +
+    '          <div><h2 id="directory-title">展覽目錄</h2><p id="result-count" class="result-count" role="status" aria-live="polite" aria-atomic="true">正在讀取官方來源資料…</p></div>\n' +
+    '          <fieldset class="region-fields"><legend class="sr-only">展覽地區</legend>\n' +
+    '            <label class="region-option"><input name="region-choice" type="radio" value="taiwan" checked form="filters" disabled><span>臺灣展覽</span></label>\n' +
+    '            <label class="region-option"><input name="region-choice" type="radio" value="overseas" form="filters" disabled><span>國外展覽</span></label>\n' +
+    '          </fieldset>\n' +
+    '          <div class="sort-field"><label for="sort">排序方式</label><select id="sort" name="sort" form="filters" disabled><option value="date-asc">展期由近到遠</option><option value="date-desc">展期由遠到近</option><option value="title">展名順序</option><option value="verified">最近查核</option></select></div>\n' +
+    '        </div>\n' +
+    '        <p id="freshness" class="notice" role="status" hidden></p>\n' +
+    '        <div id="loading" class="state-panel" role="status"><p class="state-label">資料載入中</p><p>正在讀取展覽目錄，請稍候。</p></div>\n' +
+    '        <div id="load-error" class="state-panel state-panel--error" role="alert" hidden><h3>暫時無法載入目錄</h3><p id="load-error-message">請確認網路連線後重試。</p><button id="retry" type="button" class="primary-button">重新載入</button></div>\n' +
+    '        <div id="empty" class="state-panel" hidden><h3 id="empty-title">沒有符合條件的展覽</h3><p id="empty-message">試著放寬日期、地區或關鍵字，或清除篩選重新查找。</p><button id="empty-clear" class="primary-button" type="button">清除篩選</button></div>\n' +
+    '        <div id="event-list" class="event-list" aria-busy="true"></div>\n' +
+    '        <details id="source-status" class="source-status"><summary>來源與更新狀態 <span id="sources-summary">等待資料載入</span></summary><div class="source-content"><p class="help">「最近部分成功」指至少一個來源成功；「最近全部成功」指所有來源皆成功。執行嘗試與檔案產生時間，不代表查核成功。</p><dl id="update-times" class="update-times"></dl><div id="source-list" class="source-list"></div></div></details>\n' +
+    '      </section>\n' +
+    '    </div>\n' +
+    '  </main>\n' +
+    '  <footer class="site-footer page-width"><div><p>照護展覽誌 <span lang="en">CARE EXHIBITION DIRECTORY</span></p><p>官方來源整理 · 展期以展覽所在地日期計算</p></div><div class="reading-reminder"><p class="eyebrow">閱讀提醒</p><p>資料來自官方網站。展期、場地或報名方式可能變動，請以主辦單位最新公告為準。</p></div></footer>\n' +
+    '</body>\n' +
+    '</html>\n'
+
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:183:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<!doctype html>\n<html lang="zh-Hant">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <meta name="color-scheme" content="light">\n  <meta name="description" content="從官方來源整理臺灣與海外的輔具、長照、遠距醫療與智慧醫療展覽。依主題、地點與日期查找，逐筆標示來源與最後查核時間。">\n  <title>照護展覽誌｜醫療照護展覽目錄</title>\n  <link rel="stylesheet" href="./assets/style.css?v=timeline-1">\n  <script type="module" src="./assets/app.js?v=timeline-1"></script>\n</head>\n<body>\n  <a class="skip-link" href="#directory">跳至展覽目錄</a>\n  <header class="masthead page-width">\n    <div class="brand"><a href="./" aria-label="照護展覽誌首頁">照護展覽誌<span lang="en">CARE EXHIBITION DIRECTORY</span></a></div>\n    <p class="masthead-note">官方來源 · 臺灣與海外</p>\n  </header>\n  <main class="page-width">\n    <section class="intro" aria-labelledby="page-title">\n      <div><h1 id="page-title">查找醫療照護展覽</h1></div>\n      <p class="intro-note">展期為當地日期；出發前請確認官方公告。</p>\n    </section>\n    <noscript><p class="notice notice--warning">此目錄需要 JavaScript 才能讀取最新展覽與使用篩選。請啟用 JavaScript 後重新載入；未載入時不會顯示未經確認的展覽資料。</p></noscript>\n    <div class="directory-layout">\n      <aside class="filter-panel" aria-labelledby="filter-title">\n        <details id="filter-disclosure" open>\n        <summary class="filter-toggle">篩選展覽 <span>關鍵字、主題與地點</span></summary>\n        <form id="filters" novalidate>\n          <div class="filter-heading"><h2 id="filter-title">篩選</h2><button id="clear-filters" class="text-button" type="reset">清除篩選</button></div>\n          <fieldset id="filter-fields" disabled>\n            <legend class="sr-only">展覽篩選條件</legend>\n            <div class="field"><label for="q" class="sr-only">關鍵字</label><input id="q" name="q" type="search" placeholder="搜尋展名、地點…" autocomplete="off"></div>\n            <fieldset class="topic-fields"><legend>展覽主題 <span class="label-note">可複選</span></legend>\n              <label class="topic-option"><input name="topic" type="checkbox" value="輔具"><span>輔具</span></label>\n              <label class="topic-option"><input name="topic" type="checkbox" value="長照"><span>長照</span></label>\n              <label class="topic-option"><input name="topic" type="checkbox" value="遠距醫療"><span>遠距醫療</span></label>\n              <label class="topic-option"><input name="topic" type="checkbox" value="智慧醫療"><span>智慧醫療</span></label>\n            </fieldset>\n            <input id="region" name="region" type="hidden" value="taiwan">\n            <div class="field"><label for="month" class="sr-only">展覽月份</label><select id="month" name="month"><option value="">不限月份</option></select></div>\n            <details class="advanced-filters"><summary id="advanced-summary">更多篩選</summary>\n            <div class="field-pair"><div class="field"><label for="country">國家</label><select id="country" name="country"><option value="">所有國家</option></select></div><div class="field"><label for="city">城市</label><select id="city" name="city"><option value="">所有城市</option></select></div></div>\n            <fieldset class="date-fields"><legend>日期範圍</legend><div class="field"><label for="from">開始日期</label><input id="from" name="from" type="date" aria-describedby="date-help filter-error"></div><div class="field"><label for="to">結束日期</label><input id="to" name="to" type="date" aria-describedby="date-help filter-error"></div><p id="date-help" class="help">展期與所選日期有重疊即列入，跨月展覽也不漏掉。</p></fieldset>\n            <div class="field"><label for="status">展期狀態</label><select id="status" name="status"><option value="not-ended" selected>未結束（含日期待確認）</option><option value="upcoming">尚未開始</option><option value="ongoing">展出中</option><option value="ended">已結束</option><option value="unknown">日期待確認</option><option value="all">全部狀態</option></select></div>\n            </details>\n          </fieldset>\n          <p id="filter-error" class="filter-error" role="alert" hidden></p>\n        </form>\n        </details>\n      </aside>\n      <section id="directory" class="directory" aria-labelledby="directory-title" tabindex="-1">\n        <div class="directory-toolbar">\n          <div><h2 id="directory-title">展覽目錄</h2><p id="result-count" class="result-count" role="status" aria-live="polite" aria-atomic="true">正在讀取官方來源資料…</p></div>\n          <fieldset class="region-fields"><legend class="sr-only">展覽地區</legend>\n            <label class="region-option"><input name="region-choice" type="radio" value="taiwan" checked form="filters" disabled><span>臺灣展覽</span></label>\n            <label class="region-option"><input name="region-choice" type="radio" value="overseas" form="filters" disabled><span>國外展覽</span></label>\n          </fieldset>\n          <div class="sort-field"><label for="sort">排序方式</label><select id="sort" name="sort" form="filters" disabled><option value="date-asc">展期由近到遠</option><option value="date-desc">展期由遠到近</option><option value="title">展名順序</option><option value="verified">最近查核</option></select></div>\n        </div>\n        <p id="freshness" class="notice" role="status" hidden></p>\n        <div id="loading" class="state-panel" role="status"><p class="state-label">資料載入中</p><p>正在讀取展覽目錄，請稍候。</p></div>\n        <div id="load-error" class="state-panel state-panel--error" role="alert" hidden><h3>暫時無法載入目錄</h3><p id="load-error-message">請確認網路連線後重試。</p><button id="retry" type="button" class="primary-button">重新載入</button></div>\n        <div id="empty" class="state-panel" hidden><h3 id="empty-title">沒有符合條件的展覽</h3><p id="empty-message">試著放寬日期、地區或關鍵字，或清除篩選重新查找。</p><button id="empty-clear" class="primary-button" type="button">清除篩選</button></div>\n        <div id="event-list" class="event-list" aria-busy="true"></div>\n        <details id="source-status" class="source-status"><summary>來源與更新狀態 <span id="sources-summary">等待資料載入</span></summary><div class="source-content"><p class="help">「最近部分成功」指至少一個來源成功；「最近全部成功」指所有來源皆成功。執行嘗試與檔案產生時間，不代表查核成功。</p><dl id="update-times" class="update-times"></dl><div id="source-list" class="source-list"></div></div></details>\n      </section>\n    </div>\n  </main>\n  <footer class="site-footer page-width"><div><p>照護展覽誌 <span lang="en">CARE EXHIBITION DIRECTORY</span></p><p>官方來源整理 · 展期以展覽所在地日期計算</p></div><div class="reading-reminder"><p class="eyebrow">閱讀提醒</p><p>資料來自官方網站。展期、場地或報名方式可能變動，請以主辦單位最新公告為準。</p></div></footer>\n</body>\n</html>\n',
+    expected: /id="filter-disclosure"|class="filter-toggle"/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tests\frontend.test.mjs:207:1
+✖ compact top filters keep accessible labels and the full reading reminder in the footer (3.6144ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /class="filter-heading"/. Input:
+
+  '<!doctype html>\n' +
+    '<html lang="zh-Hant">\n' +
+    '<head>\n' +
+    '  <meta charset="utf-8">\n' +
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+    '  <meta name="color-scheme" content="light">\n' +
+    '  <meta name="description" content="從官方來源整理臺灣與海外的輔具、長照、遠距醫療與智慧醫療展覽。依主題、地點與日期查找，逐筆標示來源與最後查核時間。">\n' +
+    '  <title>照護展覽誌｜醫療照護展覽目錄</title>\n' +
+    '  <link rel="stylesheet" href="./assets/style.css?v=timeline-1">\n' +
+    '  <script type="module" src="./assets/app.js?v=timeline-1"></script>\n' +
+    '</head>\n' +
+    '<body>\n' +
+    '  <a class="skip-link" href="#directory">跳至展覽目錄</a>\n' +
+    '  <header class="masthead page-width">\n' +
+    '    <div class="brand"><a href="./" aria-label="照護展覽誌首頁">照護展覽誌<span lang="en">CARE EXHIBITION DIRECTORY</span></a></div>\n' +
+    '    <p class="masthead-note">官方來源 · 臺灣與海外</p>\n' +
+    '  </header>\n' +
+    '  <main class="page-width">\n' +
+    '    <section class="intro" aria-labelledby="page-title">\n' +
+    '      <div><h1 id="page-title">查找醫療照護展覽</h1></div>\n' +
+    '      <p class="intro-note">展期為當地日期；出發前請確認官方公告。</p>\n' +
+    '    </section>\n' +
+    '    <noscript><p class="notice notice--warning">此目錄需要 JavaScript 才能讀取最新展覽與使用篩選。請啟用 JavaScript 後重新載入；未載入時不會顯示未經確認的展覽資料。</p></noscript>\n' +
+    '    <div class="directory-layout">\n' +
+    '      <aside class="filter-panel" aria-labelledby="filter-title">\n' +
+    '        <details id="filter-disclosure" open>\n' +
+    '        <summary class="filter-toggle">篩選展覽 <span>關鍵字、主題與地點</span></summary>\n' +
+    '        <form id="filters" novalidate>\n' +
+    '          <div class="filter-heading"><h2 id="filter-title">篩選</h2><button id="clear-filters" class="text-button" type="reset">清除篩選</button></div>\n' +
+    '          <fieldset id="filter-fields" disabled>\n' +
+    '            <legend class="sr-only">展覽篩選條件</legend>\n' +
+    '            <div class="field"><label for="q" class="sr-only">關鍵字</label><input id="q" name="q" type="search" placeholder="搜尋展名、地點…" autocomplete="off"></div>\n' +
+    '            <fieldset class="topic-fields"><legend>展覽主題 <span class="label-note">可複選</span></legend>\n' +
+    '              <label class="topic-option"><input name="topic" type="checkbox" value="輔具"><span>輔具</span></label>\n' +
+    '              <label class="topic-option"><input name="topic" type="checkbox" value="長照"><span>長照</span></label>\n' +
+    '              <label class="topic-option"><input name="topic" type="checkbox" value="遠距醫療"><span>遠距醫療</span></label>\n' +
+    '              <label class="topic-option"><input name="topic" type="checkbox" value="智慧醫療"><span>智慧醫療</span></label>\n' +
+    '            </fieldset>\n' +
+    '            <input id="region" name="region" type="hidden" value="taiwan">\n' +
+    '            <div class="field"><label for="month" class="sr-only">展覽月份</label><select id="month" name="month"><option value="">不限月份</option></select></div>\n' +
+    '            <details class="advanced-filters"><summary id="advanced-summary">更多篩選</summary>\n' +
+    '            <div class="field-pair"><div class="field"><label for="country">國家</label><select id="country" name="country"><option value="">所有國家</option></select></div><div class="field"><label for="city">城市</label><select id="city" name="city"><option value="">所有城市</option></select></div></div>\n' +
+    '            <fieldset class="date-fields"><legend>日期範圍</legend><div class="field"><label for="from">開始日期</label><input id="from" name="from" type="date" aria-describedby="date-help filter-error"></div><div class="field"><label for="to">結束日期</label><input id="to" name="to" type="date" aria-describedby="date-help filter-error"></div><p id="date-help" class="help">展期與所選日期有重疊即列入，跨月展覽也不漏掉。</p></fieldset>\n' +
+    '            <div class="field"><label for="status">展期狀態</label><select id="status" name="status"><option value="not-ended" selected>未結束（含日期待確認）</option><option value="upcoming">尚未開始</option><option value="ongoing">展出中</option><option value="ended">已結束</option><option value="unknown">日期待確認</option><option value="all">全部狀態</option></select></div>\n' +
+    '            </details>\n' +
+    '          </fieldset>\n' +
+    '          <p id="filter-error" class="filter-error" role="alert" hidden></p>\n' +
+    '        </form>\n' +
+    '        </details>\n' +
+    '      </aside>\n' +
+    '      <section id="directory" class="directory" aria-labelledby="directory-title" tabindex="-1">\n' +
+    '        <div class="directory-toolbar">\n' +
+    '          <div><h2 id="directory-title">展覽目錄</h2><p id="result-count" class="result-count" role="status" aria-live="polite" aria-atomic="true">正在讀取官方來源資料…</p></div>\n' +
+    '          <fieldset class="region-fields"><legend class="sr-only">展覽地區</legend>\n' +
+    '            <label class="region-option"><input name="region-choice" type="radio" value="taiwan" checked form="filters" disabled><span>臺灣展覽</span></label>\n' +
+    '            <label class="region-option"><input name="region-choice" type="radio" value="overseas" form="filters" disabled><span>國外展覽</span></label>\n' +
+    '          </fieldset>\n' +
+    '          <div class="sort-field"><label for="sort">排序方式</label><select id="sort" name="sort" form="filters" disabled><option value="date-asc">展期由近到遠</option><option value="date-desc">展期由遠到近</option><option value="title">展名順序</option><option value="verified">最近查核</option></select></div>\n' +
+    '        </div>\n' +
+    '        <p id="freshness" class="notice" role="status" hidden></p>\n' +
+    '        <div id="loading" class="state-panel" role="status"><p class="state-label">資料載入中</p><p>正在讀取展覽目錄，請稍候。</p></div>\n' +
+    '        <div id="load-error" class="state-panel state-panel--error" role="alert" hidden><h3>暫時無法載入目錄</h3><p id="load-error-message">請確認網路連線後重試。</p><button id="retry" type="button" class="primary-button">重新載入</button></div>\n' +
+    '        <div id="empty" class="state-panel" hidden><h3 id="empty-title">沒有符合條件的展覽</h3><p id="empty-message">試著放寬日期、地區或關鍵字，或清除篩選重新查找。</p><button id="empty-clear" class="primary-button" type="button">清除篩選</button></div>\n' +
+    '        <div id="event-list" class="event-list" aria-busy="true"></div>\n' +
+    '        <details id="source-status" class="source-status"><summary>來源與更新狀態 <span id="sources-summary">等待資料載入</span></summary><div class="source-content"><p class="help">「最近部分成功」指至少一個來源成功；「最近全部成功」指所有來源皆成功。執行嘗試與檔案產生時間，不代表查核成功。</p><dl id="update-times" class="update-times"></dl><div id="source-list" class="source-list"></div></div></details>\n' +
+    '      </section>\n' +
+    '    </div>\n' +
+    '  </main>\n' +
+    '  <footer class="site-footer page-width"><div><p>照護展覽誌 <span lang="en">CARE EXHIBITION DIRECTORY</span></p><p>官方來源整理 · 展期以展覽所在地日期計算</p></div><div class="reading-reminder"><p class="eyebrow">閱讀提醒</p><p>資料來自官方網站。展期、場地或報名方式可能變動，請以主辦單位最新公告為準。</p></div></footer>\n' +
+    '</body>\n' +
+    '</html>\n'
+
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:209:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<!doctype html>\n<html lang="zh-Hant">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <meta name="color-scheme" content="light">\n  <meta name="description" content="從官方來源整理臺灣與海外的輔具、長照、遠距醫療與智慧醫療展覽。依主題、地點與日期查找，逐筆標示來源與最後查核時間。">\n  <title>照護展覽誌｜醫療照護展覽目錄</title>\n  <link rel="stylesheet" href="./assets/style.css?v=timeline-1">\n  <script type="module" src="./assets/app.js?v=timeline-1"></script>\n</head>\n<body>\n  <a class="skip-link" href="#directory">跳至展覽目錄</a>\n  <header class="masthead page-width">\n    <div class="brand"><a href="./" aria-label="照護展覽誌首頁">照護展覽誌<span lang="en">CARE EXHIBITION DIRECTORY</span></a></div>\n    <p class="masthead-note">官方來源 · 臺灣與海外</p>\n  </header>\n  <main class="page-width">\n    <section class="intro" aria-labelledby="page-title">\n      <div><h1 id="page-title">查找醫療照護展覽</h1></div>\n      <p class="intro-note">展期為當地日期；出發前請確認官方公告。</p>\n    </section>\n    <noscript><p class="notice notice--warning">此目錄需要 JavaScript 才能讀取最新展覽與使用篩選。請啟用 JavaScript 後重新載入；未載入時不會顯示未經確認的展覽資料。</p></noscript>\n    <div class="directory-layout">\n      <aside class="filter-panel" aria-labelledby="filter-title">\n        <details id="filter-disclosure" open>\n        <summary class="filter-toggle">篩選展覽 <span>關鍵字、主題與地點</span></summary>\n        <form id="filters" novalidate>\n          <div class="filter-heading"><h2 id="filter-title">篩選</h2><button id="clear-filters" class="text-button" type="reset">清除篩選</button></div>\n          <fieldset id="filter-fields" disabled>\n            <legend class="sr-only">展覽篩選條件</legend>\n            <div class="field"><label for="q" class="sr-only">關鍵字</label><input id="q" name="q" type="search" placeholder="搜尋展名、地點…" autocomplete="off"></div>\n            <fieldset class="topic-fields"><legend>展覽主題 <span class="label-note">可複選</span></legend>\n              <label class="topic-option"><input name="topic" type="checkbox" value="輔具"><span>輔具</span></label>\n              <label class="topic-option"><input name="topic" type="checkbox" value="長照"><span>長照</span></label>\n              <label class="topic-option"><input name="topic" type="checkbox" value="遠距醫療"><span>遠距醫療</span></label>\n              <label class="topic-option"><input name="topic" type="checkbox" value="智慧醫療"><span>智慧醫療</span></label>\n            </fieldset>\n            <input id="region" name="region" type="hidden" value="taiwan">\n            <div class="field"><label for="month" class="sr-only">展覽月份</label><select id="month" name="month"><option value="">不限月份</option></select></div>\n            <details class="advanced-filters"><summary id="advanced-summary">更多篩選</summary>\n            <div class="field-pair"><div class="field"><label for="country">國家</label><select id="country" name="country"><option value="">所有國家</option></select></div><div class="field"><label for="city">城市</label><select id="city" name="city"><option value="">所有城市</option></select></div></div>\n            <fieldset class="date-fields"><legend>日期範圍</legend><div class="field"><label for="from">開始日期</label><input id="from" name="from" type="date" aria-describedby="date-help filter-error"></div><div class="field"><label for="to">結束日期</label><input id="to" name="to" type="date" aria-describedby="date-help filter-error"></div><p id="date-help" class="help">展期與所選日期有重疊即列入，跨月展覽也不漏掉。</p></fieldset>\n            <div class="field"><label for="status">展期狀態</label><select id="status" name="status"><option value="not-ended" selected>未結束（含日期待確認）</option><option value="upcoming">尚未開始</option><option value="ongoing">展出中</option><option value="ended">已結束</option><option value="unknown">日期待確認</option><option value="all">全部狀態</option></select></div>\n            </details>\n          </fieldset>\n          <p id="filter-error" class="filter-error" role="alert" hidden></p>\n        </form>\n        </details>\n      </aside>\n      <section id="directory" class="directory" aria-labelledby="directory-title" tabindex="-1">\n        <div class="directory-toolbar">\n          <div><h2 id="directory-title">展覽目錄</h2><p id="result-count" class="result-count" role="status" aria-live="polite" aria-atomic="true">正在讀取官方來源資料…</p></div>\n          <fieldset class="region-fields"><legend class="sr-only">展覽地區</legend>\n            <label class="region-option"><input name="region-choice" type="radio" value="taiwan" checked form="filters" disabled><span>臺灣展覽</span></label>\n            <label class="region-option"><input name="region-choice" type="radio" value="overseas" form="filters" disabled><span>國外展覽</span></label>\n          </fieldset>\n          <div class="sort-field"><label for="sort">排序方式</label><select id="sort" name="sort" form="filters" disabled><option value="date-asc">展期由近到遠</option><option value="date-desc">展期由遠到近</option><option value="title">展名順序</option><option value="verified">最近查核</option></select></div>\n        </div>\n        <p id="freshness" class="notice" role="status" hidden></p>\n        <div id="loading" class="state-panel" role="status"><p class="state-label">資料載入中</p><p>正在讀取展覽目錄，請稍候。</p></div>\n        <div id="load-error" class="state-panel state-panel--error" role="alert" hidden><h3>暫時無法載入目錄</h3><p id="load-error-message">請確認網路連線後重試。</p><button id="retry" type="button" class="primary-button">重新載入</button></div>\n        <div id="empty" class="state-panel" hidden><h3 id="empty-title">沒有符合條件的展覽</h3><p id="empty-message">試著放寬日期、地區或關鍵字，或清除篩選重新查找。</p><button id="empty-clear" class="primary-button" type="button">清除篩選</button></div>\n        <div id="event-list" class="event-list" aria-busy="true"></div>\n        <details id="source-status" class="source-status"><summary>來源與更新狀態 <span id="sources-summary">等待資料載入</span></summary><div class="source-content"><p class="help">「最近部分成功」指至少一個來源成功；「最近全部成功」指所有來源皆成功。執行嘗試與檔案產生時間，不代表查核成功。</p><dl id="update-times" class="update-times"></dl><div id="source-list" class="source-list"></div></div></details>\n      </section>\n    </div>\n  </main>\n  <footer class="site-footer page-width"><div><p>照護展覽誌 <span lang="en">CARE EXHIBITION DIRECTORY</span></p><p>官方來源整理 · 展期以展覽所在地日期計算</p></div><div class="reading-reminder"><p class="eyebrow">閱讀提醒</p><p>資料來自官方網站。展期、場地或報名方式可能變動，請以主辦單位最新公告為準。</p></div></footer>\n</body>\n</html>\n',
+    expected: /class="filter-heading"/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tests\frontend.test.mjs:224:1
+✖ timeline styles use a narrow month index instead of a persistent filter sidebar (2.5842ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /\.timeline-layout\s*\{[^}]*grid-template-columns:\s*160px\s+minmax\(0,\s*1fr\)/. Input:
+
+  ':root {\n' +
+    '  --paper: #f4f8ff;\n' +
+    '  --surface: #ffffff;\n' +
+    '  --ink: #18324f;\n' +
+    '  --primary: #1664d9;\n' +
+    '  --primary-hover: #104eb2;\n' +
+    '  --focus: #0969da;\n' +
+    '  --control-line: #829ab8;\n' +
+    '  --accent: #086b78;\n' +
+    '  --accent-wash: #e3f6f8;\n' +
+    '  --muted: #52677f;\n' +
+    '  --line: #cbd9eb;\n' +
+    '  --wash: #eaf2ff;\n' +
+    '  --warning: #34458a;\n' +
+    '  --warning-line: #b9c8ed;\n' +
+    '  --warning-bg: #eef2ff;\n' +
+    '  --danger: #4b2e83;\n' +
+    '  --danger-bg: #f0edff;\n' +
+    '  --date-ink: #194d91;\n' +
+    '  --date-bg: #e7f0ff;\n' +
+    '  --place-ink: #125b6b;\n' +
+    '  --place-bg: #e4f4f8;\n' +
+    '  --radius-control: 12px;\n' +
+    '  --radius-row: 12px;\n' +
+    '  --radius-small: 10px;\n' +
+    '  --radius-pill: 999px;\n' +
+    '  --font: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;\n' +
+    '}\n' +
+    '* { box-sizing: border-box; }\n' +
+    '[hidden] { display: none !important; }\n' +
+    'html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }\n' +
+    'body { margin: 0; border-top: 4px solid var(--primary); font-family: var(--font); font-size: 16px; line-height: 1.5; }\n' +
+    'a { color: var(--primary); text-decoration-thickness: 1px; text-underline-offset: 4px; }\n' +
+    'a:hover { text-decoration-thickness: 2px; }\n' +
+    'button, input, select { font: inherit; border-radius: var(--radius-control); }\n' +
+    'button, select, input:not([type="checkbox"]):not([type="radio"]) { min-height: 44px; }\n' +
+    'button { cursor: pointer; }\n' +
+    'button:disabled, select:disabled, input:disabled { cursor: wait; opacity: .65; }\n' +
+    'input, select { width: 100%; min-width: 0; padding: 7px 9px; border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--surface); color: var(--ink); }\n' +
+    'input::placeholder { color: var(--muted); opacity: 1; }\n' +
+    'input[type="date"] { padding-inline: 8px; }\n' +
+    'input[aria-invalid="true"] { border-color: var(--danger); }\n' +
+    ':focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }\n' +
+    ':focus:not(:focus-visible) { outline: none; }\n' +
+    'h1, h2, h3, p { margin: 0; }\n' +
+    'h1, h2, h3 { line-height: 1.45; }\n' +
+    'fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }\n' +
+    'legend { padding: 0; }\n' +
+    'summary { border-radius: var(--radius-control); }\n' +
+    '.page-width { width: min(1440px, calc(100% - 48px)); margin-inline: auto; }\n' +
+    '.masthead { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 8px; border-bottom: 1px solid var(--primary); }\n' +
+    '.brand a { display: block; text-decoration: none; color: var(--primary); font-size: 22px; font-weight: 700; letter-spacing: .1em; }\n' +
+    '.brand span { display: block; font-size: 10px; font-weight: 600; letter-spacing: .14em; }\n' +
+    '.masthead-note { color: var(--muted); font-size: 14px; text-align: right; }\n' +
+    '.intro { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 12px; }\n' +
+    '.eyebrow { font-size: 12px; letter-spacing: .12em; font-weight: 700; color: var(--muted); }\n' +
+    'h1 { font-size: 24px; letter-spacing: .025em; font-weight: 700; }\n' +
+    '.intro-note { font-size: 14px; color: var(--muted); }\n' +
+    '.directory-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; align-items: start; border-top: 2px solid var(--primary); }\n' +
+    '.filter-panel { min-width: 0; padding-block: 12px; padding-right: 16px; border-right: 1px solid var(--line); }\n' +
+    '#filter-disclosure > .filter-toggle { display: none; }\n' +
+    '.filter-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }\n' +
+    '.filter-heading h2 { font-size: 18px; }\n' +
+    '.text-button { border: 0; padding: 5px 0 5px 10px; background: transparent; color: var(--primary); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }\n' +
+    '.text-button:hover:not(:disabled) { background: var(--wash); }\n' +
+    '.field { margin-bottom: 10px; }\n' +
+    '.field label, .topic-fields legend, .region-fields legend, .date-fields legend { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; }\n' +
+    '.label-note { margin-left: 6px; font-size: 12px; color: var(--muted); font-weight: 400; }\n' +
+    '.topic-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }\n' +
+    '.topic-fields legend { margin-bottom: 4px; }\n' +
+    '.topic-option { position: relative; cursor: pointer; }\n' +
+    '.topic-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }\n' +
+    '.topic-option span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px; border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--surface); font-size: 14px; }\n' +
+    '.topic-option input:checked + span { background: var(--primary); color: var(--surface); border-color: var(--primary); font-weight: 700; }\n' +
+    '.topic-option input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }\n' +
+    '.topic-option:hover span { border-color: var(--primary); }\n' +
+    '.region-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; flex: 1 1 240px; max-width: 320px; margin: 0; padding: 3px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--wash); }\n' +
+    '.region-option { position: relative; cursor: pointer; }\n' +
+    '.region-option input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; border: 0; }\n' +
+    '.region-option span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 4px; border: 1px solid var(--control-line); border-radius: var(--radius-pill); background: var(--surface); font-size: 16px; font-weight: 700; }\n' +
+    '.region-option input:checked + span { background: var(--primary); color: var(--surface); border-color: var(--primary); font-weight: 700; }\n' +
+    '.region-option input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }\n' +
+    '.region-option input:disabled + span { cursor: wait; opacity: .65; }\n' +
+    '.region-option:hover span { border-color: var(--primary); }\n' +
+    '.field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }\n' +
+    '.advanced-filters { min-width: 0; border-top: 1px solid var(--line); }\n' +
+    '.advanced-filters > summary { min-height: 44px; padding-block: 11px; cursor: pointer; font-size: 14px; font-weight: 700; }\n' +
+    '.date-fields { margin-bottom: 10px; padding-block: 8px; border-bottom: 1px solid var(--line); }\n' +
+    '.date-fields .field { margin-bottom: 10px; }\n' +
+    '.date-fields .field label { font-weight: 400; font-size: 13px; }\n' +
+    '.help { font-size: 13px; color: var(--muted); line-height: 1.65; }\n' +
+    '.filter-error { margin-block: 12px; color: var(--danger); font-size: 14px; font-weight: 700; }\n' +
+    '.reading-reminder { max-width: 620px; font-size: 13px; }\n' +
+    '.reading-reminder p + p { margin-top: 6px; }\n' +
+    '.directory { min-width: 0; padding-top: 12px; }\n' +
+    '.directory-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 10px; }\n' +
+    '.directory-toolbar h2 { font-size: 22px; letter-spacing: .025em; }\n' +
+    '.result-count { margin-top: 2px; font-size: 14px; color: var(--muted); }\n' +
+    '.sort-field { width: 175px; flex-shrink: 0; }\n' +
+    '.sort-field label { display: block; margin-bottom: 2px; font-size: 12px; line-height: 1.4; color: var(--muted); }\n' +
+    '.sort-field select { font-size: 16px; }\n' +
+    '.notice { margin-bottom: 10px; padding: 6px 10px; background: var(--wash); font-size: 14px; line-height: 1.45; border: 1px solid var(--line); border-radius: var(--radius-small); }\n' +
+    '.notice--warning { background: var(--warning-bg); color: var(--warning); border-color: var(--warning-line); }\n' +
+    '.event-list { display: grid; gap: 4px; }\n' +
+    '.event-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding-block: 6px; padding-inline: 9px; border: 1px solid var(--line); border-radius: var(--radius-row); background: var(--surface); }\n' +
+    '.event-date { color: var(--date-ink); padding-top: 2px; font-variant-numeric: tabular-nums; }\n' +
+    '.date-month { display: block; font-size: 12px; font-weight: 600; letter-spacing: .02em; }\n' +
+    '.date-day { display: block; font-size: 24px; font-weight: 700; line-height: 1.3; }\n' +
+    '.date-through { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }\n' +
+    '.date-unknown { display: block; font-size: 14px; font-weight: 700; }\n' +
+    '.event-content { min-width: 0; overflow-wrap: anywhere; }\n' +
+    '.event-kicker { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; margin-bottom: 2px; }\n' +
+    '.event-state { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-wash); padding: 1px 7px; border-radius: var(--radius-small); }\n' +
+    '.event-state--ongoing { background: var(--primary); color: white; }\n' +
+    '.event-state--ended, .event-state--unknown { background: var(--wash); color: var(--muted); }\n' +
+    '.event-topic { font-size: 12px; color: var(--muted); }\n' +
+    '.event-row h3 { font-size: 20px; line-height: 1.35; font-weight: 700; }\n' +
+    '.event-row h3 a { text-decoration: none; }\n' +
+    '.event-row h3 a:hover { text-decoration: underline; }\n' +
+    '.event-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 6px 8px; margin-top: 6px; font-size: 16px; line-height: 1.4; }\n' +
+    '.fact-label { display: inline-block; margin-right: 8px; font-weight: 700; }\n' +
+    '.event-range { padding: 4px 8px; background: var(--date-bg); color: var(--date-ink); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; border-radius: var(--radius-small); }\n' +
+    '.event-range time { white-space: nowrap; }\n' +
+    '.event-place { min-width: 0; padding: 4px 8px; background: var(--place-bg); color: var(--place-ink); border-radius: var(--radius-small); }\n' +
+    '.event-location { font-size: 16px; font-weight: 600; }\n' +
+    '.event-venue { font-size: 16px; }\n' +
+    '.event-actions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 0 16px; }\n' +
+    '.event-actions > a, .event-actions > span { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }\n' +
+    '.event-details { min-width: 0; margin-left: auto; font-size: 16px; }\n' +
+    '.event-details > summary { min-height: 44px; padding-block: 10px; cursor: pointer; color: var(--primary); }\n' +
+    '.event-details[open] { flex-basis: 100%; margin-left: 0; padding-bottom: 8px; }\n' +
+    '.event-original { font-size: 16px; color: var(--muted); }\n' +
+    '.event-timezone { margin-top: 8px; color: v'... 4822 more characters
+
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:227:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: ':root {\n  --paper: #f4f8ff;\n  --surface: #ffffff;\n  --ink: #18324f;\n  --primary: #1664d9;\n  --primary-hover: #104eb2;\n  --focus: #0969da;\n  --control-line: #829ab8;\n  --accent: #086b78;\n  --accent-wash: #e3f6f8;\n  --muted: #52677f;\n  --line: #cbd9eb;\n  --wash: #eaf2ff;\n  --warning: #34458a;\n  --warning-line: #b9c8ed;\n  --warning-bg: #eef2ff;\n  --danger: #4b2e83;\n  --danger-bg: #f0edff;\n  --date-ink: #194d91;\n  --date-bg: #e7f0ff;\n  --place-ink: #125b6b;\n  --place-bg: #e4f4f8;\n  --radius-control: 12px;\n  --radius-row: 12px;\n  --radius-small: 10px;\n  --radius-pill: 999px;\n  --font: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;\n}\n* { box-sizing: border-box; }\n[hidden] { display: none !important; }\nhtml { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }\nbody { margin: 0; border-top: 4px solid var(--primary); font-family: var(--font); font-size: 16px; line-height: 1.5; }\na { color: var(--primary); text-decoration-thickness: 1px; text-underline-offset: 4px; }\na:hover { text-decoration-thickness: 2px; }\nbutton, input, select { font: inherit; border-radius: var(--radius-control); }\nbutton, select, input:not([type="checkbox"]):not([type="radio"]) { min-height: 44px; }\nbutton { cursor: pointer; }\nbutton:disabled, select:disabled, input:disabled { cursor: wait; opacity: .65; }\ninput, select { width: 100%; min-width: 0; padding: 7px 9px; border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--surface); color: var(--ink); }\ninput::placeholder { color: var(--muted); opacity: 1; }\ninput[type="date"] { padding-inline: 8px; }\ninput[aria-invalid="true"] { border-color: var(--danger); }\n:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }\n:focus:not(:focus-visible) { outline: none; }\nh1, h2, h3, p { margin: 0; }\nh1, h2, h3 { line-height: 1.45; }\nfieldset { min-width: 0; margin: 0; padding: 0; border: 0; }\nlegend { padding: 0; }\nsummary { border-radius: var(--radius-control); }\n.page-width { width: min(1440px, calc(100% - 48px)); margin-inline: auto; }\n.masthead { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 8px; border-bottom: 1px solid var(--primary); }\n.brand a { display: block; text-decoration: none; color: var(--primary); font-size: 22px; font-weight: 700; letter-spacing: .1em; }\n.brand span { display: block; font-size: 10px; font-weight: 600; letter-spacing: .14em; }\n.masthead-note { color: var(--muted); font-size: 14px; text-align: right; }\n.intro { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 12px; }\n.eyebrow { font-size: 12px; letter-spacing: .12em; font-weight: 700; color: var(--muted); }\nh1 { font-size: 24px; letter-spacing: .025em; font-weight: 700; }\n.intro-note { font-size: 14px; color: var(--muted); }\n.directory-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; align-items: start; border-top: 2px solid var(--primary); }\n.filter-panel { min-width: 0; padding-block: 12px; padding-right: 16px; border-right: 1px solid var(--line); }\n#filter-disclosure > .filter-toggle { display: none; }\n.filter-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }\n.filter-heading h2 { font-size: 18px; }\n.text-button { border: 0; padding: 5px 0 5px 10px; background: transparent; color: var(--primary); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }\n.text-button:hover:not(:disabled) { background: var(--wash); }\n.field { margin-bottom: 10px; }\n.field label, .topic-fields legend, .region-fields legend, .date-fields legend { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; }\n.label-note { margin-left: 6px; font-size: 12px; color: var(--muted); font-weight: 400; }\n.topic-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }\n.topic-fields legend { margin-bottom: 4px; }\n.topic-option { position: relative; cursor: pointer; }\n.topic-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }\n.topic-option span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px; border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--surface); font-size: 14px; }\n.topic-option input:checked + span { background: var(--primary); color: var(--surface); border-color: var(--primary); font-weight: 700; }\n.topic-option input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }\n.topic-option:hover span { border-color: var(--primary); }\n.region-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; flex: 1 1 240px; max-width: 320px; margin: 0; padding: 3px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--wash); }\n.region-option { position: relative; cursor: pointer; }\n.region-option input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; border: 0; }\n.region-option span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 4px; border: 1px solid var(--control-line); border-radius: var(--radius-pill); background: var(--surface); font-size: 16px; font-weight: 700; }\n.region-option input:checked + span { background: var(--primary); color: var(--surface); border-color: var(--primary); font-weight: 700; }\n.region-option input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }\n.region-option input:disabled + span { cursor: wait; opacity: .65; }\n.region-option:hover span { border-color: var(--primary); }\n.field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }\n.advanced-filters { min-width: 0; border-top: 1px solid var(--line); }\n.advanced-filters > summary { min-height: 44px; padding-block: 11px; cursor: pointer; font-size: 14px; font-weight: 700; }\n.date-fields { margin-bottom: 10px; padding-block: 8px; border-bottom: 1px solid var(--line); }\n.date-fields .field { margin-bottom: 10px; }\n.date-fields .field label { font-weight: 400; font-size: 13px; }\n.help { font-size: 13px; color: var(--muted); line-height: 1.65; }\n.filter-error { margin-block: 12px; color: var(--danger); font-size: 14px; font-weight: 700; }\n.reading-reminder { max-width: 620px; font-size: 13px; }\n.reading-reminder p + p { margin-top: 6px; }\n.directory { min-width: 0; padding-top: 12px; }\n.directory-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 10px; }\n.directory-toolbar h2 { font-size: 22px; letter-spacing: .025em; }\n.result-count { margin-top: 2px; font-size: 14px; color: var(--muted); }\n.sort-field { width: 175px; flex-shrink: 0; }\n.sort-field label { display: block; margin-bottom: 2px; font-size: 12px; line-height: 1.4; color: var(--muted); }\n.sort-field select { font-size: 16px; }\n.notice { margin-bottom: 10px; padding: 6px 10px; background: var(--wash); font-size: 14px; line-height: 1.45; border: 1px solid var(--line); border-radius: var(--radius-small); }\n.notice--warning { background: var(--warning-bg); color: var(--warning); border-color: var(--warning-line); }\n.event-list { display: grid; gap: 4px; }\n.event-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding-block: 6px; padding-inline: 9px; border: 1px solid var(--line); border-radius: var(--radius-row); background: var(--surface); }\n.event-date { color: var(--date-ink); padding-top: 2px; font-variant-numeric: tabular-nums; }\n.date-month { display: block; font-size: 12px; font-weight: 600; letter-spacing: .02em; }\n.date-day { display: block; font-size: 24px; font-weight: 700; line-height: 1.3; }\n.date-through { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }\n.date-unknown { display: block; font-size: 14px; font-weight: 700; }\n.event-content { min-width: 0; overflow-wrap: anywhere; }\n.event-kicker { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; margin-bottom: 2px; }\n.event-state { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-wash); padding: 1px 7px; border-radius: var(--radius-small); }\n.event-state--ongoing { background: var(--primary); color: white; }\n.event-state--ended, .event-state--unknown { background: var(--wash); color: var(--muted); }\n.event-topic { font-size: 12px; color: var(--muted); }\n.event-row h3 { font-size: 20px; line-height: 1.35; font-weight: 700; }\n.event-row h3 a { text-decoration: none; }\n.event-row h3 a:hover { text-decoration: underline; }\n.event-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 6px 8px; margin-top: 6px; font-size: 16px; line-height: 1.4; }\n.fact-label { display: inline-block; margin-right: 8px; font-weight: 700; }\n.event-range { padding: 4px 8px; background: var(--date-bg); color: var(--date-ink); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; border-radius: var(--radius-small); }\n.event-range time { white-space: nowrap; }\n.event-place { min-width: 0; padding: 4px 8px; background: var(--place-bg); color: var(--place-ink); border-radius: var(--radius-small); }\n.event-location { font-size: 16px; font-weight: 600; }\n.event-venue { font-size: 16px; }\n.event-actions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 0 16px; }\n.event-actions > a, .event-actions > span { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }\n.event-details { min-width: 0; margin-left: auto; font-size: 16px; }\n.event-details > summary { min-height: 44px; padding-block: 10px; cursor: pointer; color: var(--primary); }\n.event-details[open] { flex-basis: 100%; margin-left: 0; padding-bottom: 8px; }\n.event-original { font-size: 16px; color: var(--muted); }\n.event-timezone { margin-top: 8px; color: v'... 4822 more characters,
+    expected: /\.timeline-layout\s*\{[^}]*grid-template-columns:\s*160px\s+minmax\(0,\s*1fr\)/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\frontend.test.mjs:237:1
+✖ light technology skin uses cool surfaces, blue interaction states and a restrained cyan status accent (1.8242ms)
+  AssertionError [ERR_ASSERTION]: month headings use the approved cool date token
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:248:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: ':root {\n  --paper: #f4f8ff;\n  --surface: #ffffff;\n  --ink: #18324f;\n  --primary: #1664d9;\n  --primary-hover: #104eb2;\n  --focus: #0969da;\n  --control-line: #829ab8;\n  --accent: #086b78;\n  --accent-wash: #e3f6f8;\n  --muted: #52677f;\n  --line: #cbd9eb;\n  --wash: #eaf2ff;\n  --warning: #34458a;\n  --warning-line: #b9c8ed;\n  --warning-bg: #eef2ff;\n  --danger: #4b2e83;\n  --danger-bg: #f0edff;\n  --date-ink: #194d91;\n  --date-bg: #e7f0ff;\n  --place-ink: #125b6b;\n  --place-bg: #e4f4f8;\n  --radius-control: 12px;\n  --radius-row: 12px;\n  --radius-small: 10px;\n  --radius-pill: 999px;\n  --font: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;\n}\n* { box-sizing: border-box; }\n[hidden] { display: none !important; }\nhtml { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }\nbody { margin: 0; border-top: 4px solid var(--primary); font-family: var(--font); font-size: 16px; line-height: 1.5; }\na { color: var(--primary); text-decoration-thickness: 1px; text-underline-offset: 4px; }\na:hover { text-decoration-thickness: 2px; }\nbutton, input, select { font: inherit; border-radius: var(--radius-control); }\nbutton, select, input:not([type="checkbox"]):not([type="radio"]) { min-height: 44px; }\nbutton { cursor: pointer; }\nbutton:disabled, select:disabled, input:disabled { cursor: wait; opacity: .65; }\ninput, select { width: 100%; min-width: 0; padding: 7px 9px; border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--surface); color: var(--ink); }\ninput::placeholder { color: var(--muted); opacity: 1; }\ninput[type="date"] { padding-inline: 8px; }\ninput[aria-invalid="true"] { border-color: var(--danger); }\n:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }\n:focus:not(:focus-visible) { outline: none; }\nh1, h2, h3, p { margin: 0; }\nh1, h2, h3 { line-height: 1.45; }\nfieldset { min-width: 0; margin: 0; padding: 0; border: 0; }\nlegend { padding: 0; }\nsummary { border-radius: var(--radius-control); }\n.page-width { width: min(1440px, calc(100% - 48px)); margin-inline: auto; }\n.masthead { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 8px; border-bottom: 1px solid var(--primary); }\n.brand a { display: block; text-decoration: none; color: var(--primary); font-size: 22px; font-weight: 700; letter-spacing: .1em; }\n.brand span { display: block; font-size: 10px; font-weight: 600; letter-spacing: .14em; }\n.masthead-note { color: var(--muted); font-size: 14px; text-align: right; }\n.intro { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 12px; }\n.eyebrow { font-size: 12px; letter-spacing: .12em; font-weight: 700; color: var(--muted); }\nh1 { font-size: 24px; letter-spacing: .025em; font-weight: 700; }\n.intro-note { font-size: 14px; color: var(--muted); }\n.directory-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; align-items: start; border-top: 2px solid var(--primary); }\n.filter-panel { min-width: 0; padding-block: 12px; padding-right: 16px; border-right: 1px solid var(--line); }\n#filter-disclosure > .filter-toggle { display: none; }\n.filter-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }\n.filter-heading h2 { font-size: 18px; }\n.text-button { border: 0; padding: 5px 0 5px 10px; background: transparent; color: var(--primary); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }\n.text-button:hover:not(:disabled) { background: var(--wash); }\n.field { margin-bottom: 10px; }\n.field label, .topic-fields legend, .region-fields legend, .date-fields legend { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; }\n.label-note { margin-left: 6px; font-size: 12px; color: var(--muted); font-weight: 400; }\n.topic-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }\n.topic-fields legend { margin-bottom: 4px; }\n.topic-option { position: relative; cursor: pointer; }\n.topic-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }\n.topic-option span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px; border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--surface); font-size: 14px; }\n.topic-option input:checked + span { background: var(--primary); color: var(--surface); border-color: var(--primary); font-weight: 700; }\n.topic-option input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }\n.topic-option:hover span { border-color: var(--primary); }\n.region-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; flex: 1 1 240px; max-width: 320px; margin: 0; padding: 3px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--wash); }\n.region-option { position: relative; cursor: pointer; }\n.region-option input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; border: 0; }\n.region-option span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 4px; border: 1px solid var(--control-line); border-radius: var(--radius-pill); background: var(--surface); font-size: 16px; font-weight: 700; }\n.region-option input:checked + span { background: var(--primary); color: var(--surface); border-color: var(--primary); font-weight: 700; }\n.region-option input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }\n.region-option input:disabled + span { cursor: wait; opacity: .65; }\n.region-option:hover span { border-color: var(--primary); }\n.field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }\n.advanced-filters { min-width: 0; border-top: 1px solid var(--line); }\n.advanced-filters > summary { min-height: 44px; padding-block: 11px; cursor: pointer; font-size: 14px; font-weight: 700; }\n.date-fields { margin-bottom: 10px; padding-block: 8px; border-bottom: 1px solid var(--line); }\n.date-fields .field { margin-bottom: 10px; }\n.date-fields .field label { font-weight: 400; font-size: 13px; }\n.help { font-size: 13px; color: var(--muted); line-height: 1.65; }\n.filter-error { margin-block: 12px; color: var(--danger); font-size: 14px; font-weight: 700; }\n.reading-reminder { max-width: 620px; font-size: 13px; }\n.reading-reminder p + p { margin-top: 6px; }\n.directory { min-width: 0; padding-top: 12px; }\n.directory-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 10px; }\n.directory-toolbar h2 { font-size: 22px; letter-spacing: .025em; }\n.result-count { margin-top: 2px; font-size: 14px; color: var(--muted); }\n.sort-field { width: 175px; flex-shrink: 0; }\n.sort-field label { display: block; margin-bottom: 2px; font-size: 12px; line-height: 1.4; color: var(--muted); }\n.sort-field select { font-size: 16px; }\n.notice { margin-bottom: 10px; padding: 6px 10px; background: var(--wash); font-size: 14px; line-height: 1.45; border: 1px solid var(--line); border-radius: var(--radius-small); }\n.notice--warning { background: var(--warning-bg); color: var(--warning); border-color: var(--warning-line); }\n.event-list { display: grid; gap: 4px; }\n.event-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding-block: 6px; padding-inline: 9px; border: 1px solid var(--line); border-radius: var(--radius-row); background: var(--surface); }\n.event-date { color: var(--date-ink); padding-top: 2px; font-variant-numeric: tabular-nums; }\n.date-month { display: block; font-size: 12px; font-weight: 600; letter-spacing: .02em; }\n.date-day { display: block; font-size: 24px; font-weight: 700; line-height: 1.3; }\n.date-through { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }\n.date-unknown { display: block; font-size: 14px; font-weight: 700; }\n.event-content { min-width: 0; overflow-wrap: anywhere; }\n.event-kicker { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; margin-bottom: 2px; }\n.event-state { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-wash); padding: 1px 7px; border-radius: var(--radius-small); }\n.event-state--ongoing { background: var(--primary); color: white; }\n.event-state--ended, .event-state--unknown { background: var(--wash); color: var(--muted); }\n.event-topic { font-size: 12px; color: var(--muted); }\n.event-row h3 { font-size: 20px; line-height: 1.35; font-weight: 700; }\n.event-row h3 a { text-decoration: none; }\n.event-row h3 a:hover { text-decoration: underline; }\n.event-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 6px 8px; margin-top: 6px; font-size: 16px; line-height: 1.4; }\n.fact-label { display: inline-block; margin-right: 8px; font-weight: 700; }\n.event-range { padding: 4px 8px; background: var(--date-bg); color: var(--date-ink); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; border-radius: var(--radius-small); }\n.event-range time { white-space: nowrap; }\n.event-place { min-width: 0; padding: 4px 8px; background: var(--place-bg); color: var(--place-ink); border-radius: var(--radius-small); }\n.event-location { font-size: 16px; font-weight: 600; }\n.event-venue { font-size: 16px; }\n.event-actions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 0 16px; }\n.event-actions > a, .event-actions > span { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }\n.event-details { min-width: 0; margin-left: auto; font-size: 16px; }\n.event-details > summary { min-height: 44px; padding-block: 10px; cursor: pointer; color: var(--primary); }\n.event-details[open] { flex-basis: 100%; margin-left: 0; padding-bottom: 8px; }\n.event-original { font-size: 16px; color: var(--muted); }\n.event-timezone { margin-top: 8px; color: v'... 4822 more characters,
+    expected: /\.timeline-heading\s*\{[^}]*color:\s*var\(--date-ink\)/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\frontend.test.mjs:255:1
+✖ compact timeline retains 16px facts, 44px controls and wrapping rather than scaling or clamping (1.5178ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /padding-block:\s*8px/. Input:
+
+  ' display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 12px; '
+
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:261:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: ' display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 12px; ',
+    expected: /padding-block:\s*8px/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\frontend.test.mjs:299:1
+✖ event rendering keeps source text inert, original title and local dates, and warns on stale verification (5.7972ms)
+  AssertionError [ERR_ASSERTION]: timeline has no redundant date tile
+
+  1 !== 0
+
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:304:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\frontend.test.mjs:339:1
+✖ secondary information is in a closed native disclosure while links and warnings stay visible (0.8668ms)
+  AssertionError [ERR_ASSERTION]: secondary disclosure is not squeezed into the official-link column
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:345:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\frontend.test.mjs:856:1
+✖ region segments and compact topic chips retain native focus and 44px targets (9.8655ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /\.topic-fields\s*\{[^}]*display:\s*flex[^}]*flex-wrap:\s*wrap/. Input:
+
+  ':root {\n' +
+    '  --paper: #f4f8ff;\n' +
+    '  --surface: #ffffff;\n' +
+    '  --ink: #18324f;\n' +
+    '  --primary: #1664d9;\n' +
+    '  --primary-hover: #104eb2;\n' +
+    '  --focus: #0969da;\n' +
+    '  --control-line: #829ab8;\n' +
+    '  --accent: #086b78;\n' +
+    '  --accent-wash: #e3f6f8;\n' +
+    '  --muted: #52677f;\n' +
+    '  --line: #cbd9eb;\n' +
+    '  --wash: #eaf2ff;\n' +
+    '  --warning: #34458a;\n' +
+    '  --warning-line: #b9c8ed;\n' +
+    '  --warning-bg: #eef2ff;\n' +
+    '  --danger: #4b2e83;\n' +
+    '  --danger-bg: #f0edff;\n' +
+    '  --date-ink: #194d91;\n' +
+    '  --date-bg: #e7f0ff;\n' +
+    '  --place-ink: #125b6b;\n' +
+    '  --place-bg: #e4f4f8;\n' +
+    '  --radius-control: 12px;\n' +
+    '  --radius-row: 12px;\n' +
+    '  --radius-small: 10px;\n' +
+    '  --radius-pill: 999px;\n' +
+    '  --font: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;\n' +
+    '}\n' +
+    '* { box-sizing: border-box; }\n' +
+    '[hidden] { display: none !important; }\n' +
+    'html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }\n' +
+    'body { margin: 0; border-top: 4px solid var(--primary); font-family: var(--font); font-size: 16px; line-height: 1.5; }\n' +
+    'a { color: var(--primary); text-decoration-thickness: 1px; text-underline-offset: 4px; }\n' +
+    'a:hover { text-decoration-thickness: 2px; }\n' +
+    'button, input, select { font: inherit; border-radius: var(--radius-control); }\n' +
+    'button, select, input:not([type="checkbox"]):not([type="radio"]) { min-height: 44px; }\n' +
+    'button { cursor: pointer; }\n' +
+    'button:disabled, select:disabled, input:disabled { cursor: wait; opacity: .65; }\n' +
+    'input, select { width: 100%; min-width: 0; padding: 7px 9px; border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--surface); color: var(--ink); }\n' +
+    'input::placeholder { color: var(--muted); opacity: 1; }\n' +
+    'input[type="date"] { padding-inline: 8px; }\n' +
+    'input[aria-invalid="true"] { border-color: var(--danger); }\n' +
+    ':focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }\n' +
+    ':focus:not(:focus-visible) { outline: none; }\n' +
+    'h1, h2, h3, p { margin: 0; }\n' +
+    'h1, h2, h3 { line-height: 1.45; }\n' +
+    'fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }\n' +
+    'legend { padding: 0; }\n' +
+    'summary { border-radius: var(--radius-control); }\n' +
+    '.page-width { width: min(1440px, calc(100% - 48px)); margin-inline: auto; }\n' +
+    '.masthead { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 8px; border-bottom: 1px solid var(--primary); }\n' +
+    '.brand a { display: block; text-decoration: none; color: var(--primary); font-size: 22px; font-weight: 700; letter-spacing: .1em; }\n' +
+    '.brand span { display: block; font-size: 10px; font-weight: 600; letter-spacing: .14em; }\n' +
+    '.masthead-note { color: var(--muted); font-size: 14px; text-align: right; }\n' +
+    '.intro { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 12px; }\n' +
+    '.eyebrow { font-size: 12px; letter-spacing: .12em; font-weight: 700; color: var(--muted); }\n' +
+    'h1 { font-size: 24px; letter-spacing: .025em; font-weight: 700; }\n' +
+    '.intro-note { font-size: 14px; color: var(--muted); }\n' +
+    '.directory-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; align-items: start; border-top: 2px solid var(--primary); }\n' +
+    '.filter-panel { min-width: 0; padding-block: 12px; padding-right: 16px; border-right: 1px solid var(--line); }\n' +
+    '#filter-disclosure > .filter-toggle { display: none; }\n' +
+    '.filter-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }\n' +
+    '.filter-heading h2 { font-size: 18px; }\n' +
+    '.text-button { border: 0; padding: 5px 0 5px 10px; background: transparent; color: var(--primary); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }\n' +
+    '.text-button:hover:not(:disabled) { background: var(--wash); }\n' +
+    '.field { margin-bottom: 10px; }\n' +
+    '.field label, .topic-fields legend, .region-fields legend, .date-fields legend { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; }\n' +
+    '.label-note { margin-left: 6px; font-size: 12px; color: var(--muted); font-weight: 400; }\n' +
+    '.topic-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }\n' +
+    '.topic-fields legend { margin-bottom: 4px; }\n' +
+    '.topic-option { position: relative; cursor: pointer; }\n' +
+    '.topic-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }\n' +
+    '.topic-option span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px; border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--surface); font-size: 14px; }\n' +
+    '.topic-option input:checked + span { background: var(--primary); color: var(--surface); border-color: var(--primary); font-weight: 700; }\n' +
+    '.topic-option input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }\n' +
+    '.topic-option:hover span { border-color: var(--primary); }\n' +
+    '.region-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; flex: 1 1 240px; max-width: 320px; margin: 0; padding: 3px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--wash); }\n' +
+    '.region-option { position: relative; cursor: pointer; }\n' +
+    '.region-option input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; border: 0; }\n' +
+    '.region-option span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 4px; border: 1px solid var(--control-line); border-radius: var(--radius-pill); background: var(--surface); font-size: 16px; font-weight: 700; }\n' +
+    '.region-option input:checked + span { background: var(--primary); color: var(--surface); border-color: var(--primary); font-weight: 700; }\n' +
+    '.region-option input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }\n' +
+    '.region-option input:disabled + span { cursor: wait; opacity: .65; }\n' +
+    '.region-option:hover span { border-color: var(--primary); }\n' +
+    '.field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }\n' +
+    '.advanced-filters { min-width: 0; border-top: 1px solid var(--line); }\n' +
+    '.advanced-filters > summary { min-height: 44px; padding-block: 11px; cursor: pointer; font-size: 14px; font-weight: 700; }\n' +
+    '.date-fields { margin-bottom: 10px; padding-block: 8px; border-bottom: 1px solid var(--line); }\n' +
+    '.date-fields .field { margin-bottom: 10px; }\n' +
+    '.date-fields .field label { font-weight: 400; font-size: 13px; }\n' +
+    '.help { font-size: 13px; color: var(--muted); line-height: 1.65; }\n' +
+    '.filter-error { margin-block: 12px; color: var(--danger); font-size: 14px; font-weight: 700; }\n' +
+    '.reading-reminder { max-width: 620px; font-size: 13px; }\n' +
+    '.reading-reminder p + p { margin-top: 6px; }\n' +
+    '.directory { min-width: 0; padding-top: 12px; }\n' +
+    '.directory-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 10px; }\n' +
+    '.directory-toolbar h2 { font-size: 22px; letter-spacing: .025em; }\n' +
+    '.result-count { margin-top: 2px; font-size: 14px; color: var(--muted); }\n' +
+    '.sort-field { width: 175px; flex-shrink: 0; }\n' +
+    '.sort-field label { display: block; margin-bottom: 2px; font-size: 12px; line-height: 1.4; color: var(--muted); }\n' +
+    '.sort-field select { font-size: 16px; }\n' +
+    '.notice { margin-bottom: 10px; padding: 6px 10px; background: var(--wash); font-size: 14px; line-height: 1.45; border: 1px solid var(--line); border-radius: var(--radius-small); }\n' +
+    '.notice--warning { background: var(--warning-bg); color: var(--warning); border-color: var(--warning-line); }\n' +
+    '.event-list { display: grid; gap: 4px; }\n' +
+    '.event-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding-block: 6px; padding-inline: 9px; border: 1px solid var(--line); border-radius: var(--radius-row); background: var(--surface); }\n' +
+    '.event-date { color: var(--date-ink); padding-top: 2px; font-variant-numeric: tabular-nums; }\n' +
+    '.date-month { display: block; font-size: 12px; font-weight: 600; letter-spacing: .02em; }\n' +
+    '.date-day { display: block; font-size: 24px; font-weight: 700; line-height: 1.3; }\n' +
+    '.date-through { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }\n' +
+    '.date-unknown { display: block; font-size: 14px; font-weight: 700; }\n' +
+    '.event-content { min-width: 0; overflow-wrap: anywhere; }\n' +
+    '.event-kicker { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; margin-bottom: 2px; }\n' +
+    '.event-state { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-wash); padding: 1px 7px; border-radius: var(--radius-small); }\n' +
+    '.event-state--ongoing { background: var(--primary); color: white; }\n' +
+    '.event-state--ended, .event-state--unknown { background: var(--wash); color: var(--muted); }\n' +
+    '.event-topic { font-size: 12px; color: var(--muted); }\n' +
+    '.event-row h3 { font-size: 20px; line-height: 1.35; font-weight: 700; }\n' +
+    '.event-row h3 a { text-decoration: none; }\n' +
+    '.event-row h3 a:hover { text-decoration: underline; }\n' +
+    '.event-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 6px 8px; margin-top: 6px; font-size: 16px; line-height: 1.4; }\n' +
+    '.fact-label { display: inline-block; margin-right: 8px; font-weight: 700; }\n' +
+    '.event-range { padding: 4px 8px; background: var(--date-bg); color: var(--date-ink); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; border-radius: var(--radius-small); }\n' +
+    '.event-range time { white-space: nowrap; }\n' +
+    '.event-place { min-width: 0; padding: 4px 8px; background: var(--place-bg); color: var(--place-ink); border-radius: var(--radius-small); }\n' +
+    '.event-location { font-size: 16px; font-weight: 600; }\n' +
+    '.event-venue { font-size: 16px; }\n' +
+    '.event-actions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 0 16px; }\n' +
+    '.event-actions > a, .event-actions > span { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }\n' +
+    '.event-details { min-width: 0; margin-left: auto; font-size: 16px; }\n' +
+    '.event-details > summary { min-height: 44px; padding-block: 10px; cursor: pointer; color: var(--primary); }\n' +
+    '.event-details[open] { flex-basis: 100%; margin-left: 0; padding-bottom: 8px; }\n' +
+    '.event-original { font-size: 16px; color: var(--muted); }\n' +
+    '.event-timezone { margin-top: 8px; color: v'... 4822 more characters
+
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:862:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: ':root {\n  --paper: #f4f8ff;\n  --surface: #ffffff;\n  --ink: #18324f;\n  --primary: #1664d9;\n  --primary-hover: #104eb2;\n  --focus: #0969da;\n  --control-line: #829ab8;\n  --accent: #086b78;\n  --accent-wash: #e3f6f8;\n  --muted: #52677f;\n  --line: #cbd9eb;\n  --wash: #eaf2ff;\n  --warning: #34458a;\n  --warning-line: #b9c8ed;\n  --warning-bg: #eef2ff;\n  --danger: #4b2e83;\n  --danger-bg: #f0edff;\n  --date-ink: #194d91;\n  --date-bg: #e7f0ff;\n  --place-ink: #125b6b;\n  --place-bg: #e4f4f8;\n  --radius-control: 12px;\n  --radius-row: 12px;\n  --radius-small: 10px;\n  --radius-pill: 999px;\n  --font: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;\n}\n* { box-sizing: border-box; }\n[hidden] { display: none !important; }\nhtml { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }\nbody { margin: 0; border-top: 4px solid var(--primary); font-family: var(--font); font-size: 16px; line-height: 1.5; }\na { color: var(--primary); text-decoration-thickness: 1px; text-underline-offset: 4px; }\na:hover { text-decoration-thickness: 2px; }\nbutton, input, select { font: inherit; border-radius: var(--radius-control); }\nbutton, select, input:not([type="checkbox"]):not([type="radio"]) { min-height: 44px; }\nbutton { cursor: pointer; }\nbutton:disabled, select:disabled, input:disabled { cursor: wait; opacity: .65; }\ninput, select { width: 100%; min-width: 0; padding: 7px 9px; border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--surface); color: var(--ink); }\ninput::placeholder { color: var(--muted); opacity: 1; }\ninput[type="date"] { padding-inline: 8px; }\ninput[aria-invalid="true"] { border-color: var(--danger); }\n:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }\n:focus:not(:focus-visible) { outline: none; }\nh1, h2, h3, p { margin: 0; }\nh1, h2, h3 { line-height: 1.45; }\nfieldset { min-width: 0; margin: 0; padding: 0; border: 0; }\nlegend { padding: 0; }\nsummary { border-radius: var(--radius-control); }\n.page-width { width: min(1440px, calc(100% - 48px)); margin-inline: auto; }\n.masthead { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 8px; border-bottom: 1px solid var(--primary); }\n.brand a { display: block; text-decoration: none; color: var(--primary); font-size: 22px; font-weight: 700; letter-spacing: .1em; }\n.brand span { display: block; font-size: 10px; font-weight: 600; letter-spacing: .14em; }\n.masthead-note { color: var(--muted); font-size: 14px; text-align: right; }\n.intro { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 12px; }\n.eyebrow { font-size: 12px; letter-spacing: .12em; font-weight: 700; color: var(--muted); }\nh1 { font-size: 24px; letter-spacing: .025em; font-weight: 700; }\n.intro-note { font-size: 14px; color: var(--muted); }\n.directory-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; align-items: start; border-top: 2px solid var(--primary); }\n.filter-panel { min-width: 0; padding-block: 12px; padding-right: 16px; border-right: 1px solid var(--line); }\n#filter-disclosure > .filter-toggle { display: none; }\n.filter-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }\n.filter-heading h2 { font-size: 18px; }\n.text-button { border: 0; padding: 5px 0 5px 10px; background: transparent; color: var(--primary); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }\n.text-button:hover:not(:disabled) { background: var(--wash); }\n.field { margin-bottom: 10px; }\n.field label, .topic-fields legend, .region-fields legend, .date-fields legend { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; }\n.label-note { margin-left: 6px; font-size: 12px; color: var(--muted); font-weight: 400; }\n.topic-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }\n.topic-fields legend { margin-bottom: 4px; }\n.topic-option { position: relative; cursor: pointer; }\n.topic-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }\n.topic-option span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px; border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--surface); font-size: 14px; }\n.topic-option input:checked + span { background: var(--primary); color: var(--surface); border-color: var(--primary); font-weight: 700; }\n.topic-option input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }\n.topic-option:hover span { border-color: var(--primary); }\n.region-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; flex: 1 1 240px; max-width: 320px; margin: 0; padding: 3px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--wash); }\n.region-option { position: relative; cursor: pointer; }\n.region-option input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; border: 0; }\n.region-option span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 4px; border: 1px solid var(--control-line); border-radius: var(--radius-pill); background: var(--surface); font-size: 16px; font-weight: 700; }\n.region-option input:checked + span { background: var(--primary); color: var(--surface); border-color: var(--primary); font-weight: 700; }\n.region-option input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }\n.region-option input:disabled + span { cursor: wait; opacity: .65; }\n.region-option:hover span { border-color: var(--primary); }\n.field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }\n.advanced-filters { min-width: 0; border-top: 1px solid var(--line); }\n.advanced-filters > summary { min-height: 44px; padding-block: 11px; cursor: pointer; font-size: 14px; font-weight: 700; }\n.date-fields { margin-bottom: 10px; padding-block: 8px; border-bottom: 1px solid var(--line); }\n.date-fields .field { margin-bottom: 10px; }\n.date-fields .field label { font-weight: 400; font-size: 13px; }\n.help { font-size: 13px; color: var(--muted); line-height: 1.65; }\n.filter-error { margin-block: 12px; color: var(--danger); font-size: 14px; font-weight: 700; }\n.reading-reminder { max-width: 620px; font-size: 13px; }\n.reading-reminder p + p { margin-top: 6px; }\n.directory { min-width: 0; padding-top: 12px; }\n.directory-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 10px; }\n.directory-toolbar h2 { font-size: 22px; letter-spacing: .025em; }\n.result-count { margin-top: 2px; font-size: 14px; color: var(--muted); }\n.sort-field { width: 175px; flex-shrink: 0; }\n.sort-field label { display: block; margin-bottom: 2px; font-size: 12px; line-height: 1.4; color: var(--muted); }\n.sort-field select { font-size: 16px; }\n.notice { margin-bottom: 10px; padding: 6px 10px; background: var(--wash); font-size: 14px; line-height: 1.45; border: 1px solid var(--line); border-radius: var(--radius-small); }\n.notice--warning { background: var(--warning-bg); color: var(--warning); border-color: var(--warning-line); }\n.event-list { display: grid; gap: 4px; }\n.event-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding-block: 6px; padding-inline: 9px; border: 1px solid var(--line); border-radius: var(--radius-row); background: var(--surface); }\n.event-date { color: var(--date-ink); padding-top: 2px; font-variant-numeric: tabular-nums; }\n.date-month { display: block; font-size: 12px; font-weight: 600; letter-spacing: .02em; }\n.date-day { display: block; font-size: 24px; font-weight: 700; line-height: 1.3; }\n.date-through { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }\n.date-unknown { display: block; font-size: 14px; font-weight: 700; }\n.event-content { min-width: 0; overflow-wrap: anywhere; }\n.event-kicker { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; margin-bottom: 2px; }\n.event-state { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-wash); padding: 1px 7px; border-radius: var(--radius-small); }\n.event-state--ongoing { background: var(--primary); color: white; }\n.event-state--ended, .event-state--unknown { background: var(--wash); color: var(--muted); }\n.event-topic { font-size: 12px; color: var(--muted); }\n.event-row h3 { font-size: 20px; line-height: 1.35; font-weight: 700; }\n.event-row h3 a { text-decoration: none; }\n.event-row h3 a:hover { text-decoration: underline; }\n.event-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 6px 8px; margin-top: 6px; font-size: 16px; line-height: 1.4; }\n.fact-label { display: inline-block; margin-right: 8px; font-weight: 700; }\n.event-range { padding: 4px 8px; background: var(--date-bg); color: var(--date-ink); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; border-radius: var(--radius-small); }\n.event-range time { white-space: nowrap; }\n.event-place { min-width: 0; padding: 4px 8px; background: var(--place-bg); color: var(--place-ink); border-radius: var(--radius-small); }\n.event-location { font-size: 16px; font-weight: 600; }\n.event-venue { font-size: 16px; }\n.event-actions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 0 16px; }\n.event-actions > a, .event-actions > span { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }\n.event-details { min-width: 0; margin-left: auto; font-size: 16px; }\n.event-details > summary { min-height: 44px; padding-block: 10px; cursor: pointer; color: var(--primary); }\n.event-details[open] { flex-basis: 100%; margin-left: 0; padding-bottom: 8px; }\n.event-original { font-size: 16px; color: var(--muted); }\n.event-timezone { margin-top: 8px; color: v'... 4822 more characters,
+    expected: /\.topic-fields\s*\{[^}]*display:\s*flex[^}]*flex-wrap:\s*wrap/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\frontend.test.mjs:868:1
+✖ rounded cool timeline controls and cards remain compact without tiny targets (3.225ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /padding:\s*12px 18px/. Input:
+
+  ' display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding-block: 6px; padding-inline: 9px; border: 1px solid var(--line); border-radius: var(--radius-row); background: var(--surface); '
+
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:878:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: ' display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding-block: 6px; padding-inline: 9px; border: 1px solid var(--line); border-radius: var(--radius-row); background: var(--surface); ',
+    expected: /padding:\s*12px 18px/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\frontend.test.mjs:886:1
+✖ region switch precedes the top filters and stays a 16px full-width mobile row (2.1963ms)
+  TypeError [Error]: Cannot read properties of null (reading '1')
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:888:68)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\frontend.test.mjs:902:1
+✖ top filters have no breakpoint-driven sidebar and advanced toggles never reset criteria (5.7179ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /filter-disclosure|matchMedia|syncDisclosure/. Input:
+
+  "import {safeURL, isDate, eventStatus, isStale, freshnessPolicy, dataHealth, filterEvents, getFacets, loadEvents} from './core.mjs?v=timeline-1';\n" +
+    '\n' +
+    'export function renderSources(doc, data, now = new Date()) {\n' +
+    '  const health = dataHealth(data,now);\n' +
+    '  const {intervalHours,graceHours,maxAgeHours} = freshnessPolicy(data);\n' +
+    '  const times = [];\n' +
+    "  for (const [label,value] of [['最近部分成功（至少一來源）',data.last_success_at],['最近全部成功（所有來源）',data.last_full_success_at],['檔案產生時間（非查核成功時間）',data.generated_at]]) {\n" +
+    "    times.push(element(doc,'dt','',label),element(doc,'dd','',instant(value)));\n" +
+    '  }\n' +
+    '  const cadence = intervalHours === null\n' +
+    '    ? `未提供有效更新週期，沿用舊版 ${duration(maxAgeHours)}新鮮度門檻。`\n' +
+    "    : `${intervalHours === 168 ? '每週更新' : `每 ${duration(intervalHours)}更新`}；寬限 ${graceHours} 小時；超過 ${duration(maxAgeHours)}無成功查核才標示過期。`;\n" +
+    "  times.push(element(doc,'dt','','更新週期與新鮮度'),element(doc,'dd','',cadence));\n" +
+    "  if (data.discovery?.mode === 'official_catalogs' && Array.isArray(data.discovery.catalogs)) {\n" +
+    '    const count = value=>Number.isSafeInteger(value) && value >= 0 ? value : 0;\n' +
+    '    const pending = Array.isArray(data.discovery.candidates) ? data.discovery.candidates.length : 0;\n' +
+    "    times.push(element(doc,'dt','','官方名錄探索（非全網搜尋）'),element(doc,'dd','',`每週一臺灣時間 08:17 執行；本次新增 ${count(data.discovery.new_events)} 筆，待確認 ${pending} 筆（未上架）。`));\n" +
+    '    for (const catalog of data.discovery.catalogs) {\n' +
+    "      if (!catalog || typeof catalog.name !== 'string') continue;\n" +
+    "      const label=element(doc,'dt');\n" +
+    '      label.append(externalLink(doc,catalog.name,catalog.url));\n' +
+    "      const state=catalog.status==='ok' ? '本次掃描成功' : '本次未完整完成';\n" +
+    "      times.push(label,element(doc,'dd','',`${state} · 成功讀取 ${count(catalog.pages_checked)} 頁；最後完整成功：${instant(catalog.last_success_at)}`));\n" +
+    '    }\n' +
+    '  }\n' +
+    '  const sources = data.sources.map(source => {\n' +
+    "    const entry = element(doc,'section','source-entry');\n" +
+    "    const heading = element(doc,'h3');\n" +
+    '    heading.append(externalLink(doc,source.name || source.id,source.url));\n' +
+    '    const count = data.events.filter(event=>event.source_id === source.id).length;\n' +
+    "    entry.append(heading,element(doc,'p',source.status === 'ok' ? '' : 'source-error',source.status === 'ok' ? `本次查核成功 · 收錄 ${count} 筆展覽` : `本次查核失敗 · 保留 ${count} 筆展覽，請至官方網站確認。`));\n" +
+    "    entry.append(element(doc,'p','',`最近嘗試：${source.last_attempt_at ? instant(source.last_attempt_at) : '尚無執行紀錄'}`),element(doc,'p','',`最後成功：${instant(source.last_success_at)}`));\n" +
+    "    if (isStale(source.last_success_at,now,maxAgeHours)) entry.append(element(doc,'p','source-error',staleMessage(maxAgeHours)));\n" +
+    '    return entry;\n' +
+    '  });\n' +
+    '  return {summary:`${health.successful} / ${health.total} 來源本次查核成功`,sources,times};\n' +
+    '}\n' +
+    '\n' +
+    "const STATUS_LABELS = {upcoming:'尚未開始',ongoing:'展出中',ended:'已結束',unknown:'日期待確認'};\n" +
+    '\n' +
+    "function element(doc, tag, className = '', text) {\n" +
+    '  const node = doc.createElement(tag);\n' +
+    '  if (className) node.className = className;\n' +
+    '  if (text !== undefined) node.textContent = text;\n' +
+    '  return node;\n' +
+    '}\n' +
+    '\n' +
+    "function externalLink(doc, title, value, className = '') {\n" +
+    '  const url = safeURL(value);\n' +
+    "  if (!url) return element(doc,'span',className,`${title}（連結待確認）`);\n" +
+    "  const link = element(doc,'a',className,title);\n" +
+    '  link.href = url;\n' +
+    "  link.target = '_blank';\n" +
+    "  link.rel = 'noopener noreferrer';\n" +
+    "  link.setAttribute('aria-label',`${title}（另開視窗）`);\n" +
+    '  return link;\n' +
+    '}\n' +
+    '\n' +
+    'function instant(value) {\n' +
+    "  if (!value || !Number.isFinite(new Date(value).getTime())) return '尚無成功紀錄';\n" +
+    "  return `${new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(value))}（臺灣時間）`;\n" +
+    '}\n' +
+    '\n' +
+    'function duration(hours) {\n' +
+    '  return hours >= 72 && hours % 24 === 0 ? `${hours / 24} 天` : `${hours} 小時`;\n' +
+    '}\n' +
+    '\n' +
+    'function staleMessage(maxAgeHours) {\n' +
+    '  const hours = Number.isFinite(maxAgeHours) && maxAgeHours >= 0 ? maxAgeHours : 48;\n' +
+    '  return `資料可能過期：超過 ${duration(hours)} 無成功查核，或成功時間缺漏、無效或在未來；請以官方公告為準。`;\n' +
+    '}\n' +
+    '\n' +
+    'export function renderEvent(doc, event, now = new Date(), maxAgeHours = 48) {\n' +
+    "  const row = element(doc,'article','event-row');\n" +
+    "  row.setAttribute('data-id',event.id);\n" +
+    "  const date = element(doc,'div','event-date');\n" +
+    "  date.setAttribute('aria-hidden','true');\n" +
+    '  const datesKnown = isDate(event.start_date) && isDate(event.end_date) && event.start_date <= event.end_date;\n' +
+    '  if (datesKnown) {\n' +
+    "    date.append(element(doc,'span','date-month',event.start_date.slice(0,7).replace('-','.')),element(doc,'span','date-day',event.start_date.slice(8)),element(doc,'span','date-through',`至 ${event.end_date.slice(0,7) === event.start_date.slice(0,7) ? event.end_date.slice(8) : event.end_date.slice(0,10).replaceAll('-','.')} 止`));\n" +
+    "  } else date.append(element(doc,'span','date-unknown','日期待確認'));\n" +
+    "  const content = element(doc,'div','event-content');\n" +
+    '  const status = eventStatus(event,now);\n' +
+    "  const kicker = element(doc,'div','event-kicker');\n" +
+    "  kicker.append(element(doc,'span',`event-state event-state--${status}`,STATUS_LABELS[status]));\n" +
+    "  for (const topic of event.topics || []) kicker.append(element(doc,'span','event-topic',topic));\n" +
+    "  const heading = element(doc,'h3');\n" +
+    '  heading.append(externalLink(doc,event.title,event.official_url));\n' +
+    '  content.append(kicker,heading);\n' +
+    "  const facts = element(doc,'div','event-facts');\n" +
+    "  const range = element(doc,'p','event-range');\n" +
+    "  range.append(element(doc,'span','fact-label','展期'));\n" +
+    '  if (datesKnown) {\n' +
+    "    const start = element(doc,'time','',event.start_date); start.dateTime = event.start_date;\n" +
+    "    const end = element(doc,'time','',event.end_date); end.dateTime = event.end_date;\n" +
+    "    range.append(start,element(doc,'span','',' — '),end);\n" +
+    "  } else range.append(element(doc,'span','','日期待確認'));\n" +
+    "  const location = element(doc,'div','event-place');\n" +
+    "  const locality = element(doc,'p','event-location');\n" +
+    "  locality.append(element(doc,'span','fact-label','地點'),element(doc,'span','',[event.country,event.city].filter(Boolean).join(' · ') || '地點待公布'));\n" +
+    "  location.append(locality,element(doc,'p','event-venue',event.venue || '場地待公布'));\n" +
+    '  facts.append(range,location);\n' +
+    '  content.append(facts);\n' +
+    "  const actions = element(doc,'div','event-actions');\n" +
+    "  actions.append(externalLink(doc,'官方網站',event.official_url),externalLink(doc,'公告來源',event.source_url));\n" +
+    "  const details = element(doc,'details','event-details');\n" +
+    "  details.append(element(doc,'summary','','更多資訊'));\n" +
+    "  if (event.title_original && event.title_original !== event.title) details.append(element(doc,'p','event-original',event.title_original));\n" +
+    "  if (event.summary) details.append(element(doc,'p','event-summary',event.summary));\n" +
+    "  details.append(element(doc,'p','event-timezone',`展覽當地日期 · ${event.timezone || '時區待確認'}`));\n" +
+    "  const meta = element(doc,'div','event-meta');\n" +
+    "  if (event.organizer) meta.append(element(doc,'span','',`主辦：${event.organizer}`));\n" +
+    "  meta.append(element(doc,'span','event-verified',`最後成功查核：${instant(event.last_verified_at)}`));\n" +
+    '  details.append(meta);\n' +
+    '  actions.append(details);\n' +
+    '  content.append(actions);\n' +
+    '  const warnings = [];\n' +
+    '  if (isStale(event.last_verified_at,now,maxAgeHours)) warnings.push(staleMessage(maxAgeHours));\n' +
+    "  if (event.source_status === 'error') warnings.push('本來源本次查核失敗，顯示上次成功資料。');\n" +
+    "  if (warnings.length) content.append(element(doc,'p','event-warning',warnings.join(' ')));\n" +
+    '  row.append(date,content);\n' +
+    '  return row;\n' +
+    '}\n' +
+    '\n' +
+    '// Input is already ordered by core.filterEvents; preserve that order inside each month.\n' +
+    "export function groupTimeline(events, sort = 'date-asc') {\n" +
+    '  const months = new Map();\n' +
+    '  for (const event of events) {\n' +
+    '    const known = isDate(event.start_date) && isDate(event.end_date) && event.start_date <= event.end_date;\n' +
+    "    const month = known ? event.start_date.slice(0,7) : 'unknown';\n" +
+    '    if (!months.has(month)) months.set(month,[]);\n' +
+    '    months.get(month).push(event);\n' +
+    '  }\n' +
+    '  return [...months.keys()].sort((a,b)=>{\n' +
+    "    if (a === 'unknown') return 1;\n" +
+    "    if (b === 'unknown') return -1;\n" +
+    "    return (sort === 'date-desc' ? -1 : 1) * a.localeCompare(b);\n" +
+    "  }).map(month=>({month,label:month === 'unknown' ? '日期待確認' : `${month.slice(0,4)} 年 ${Number(month.slice(5))} 月`,events:months.get(month)}));\n" +
+    '}\n' +
+    '\n' +
+    "export function renderTimeline(doc, events, {sort = 'date-asc', now = new Date(), maxAgeHours = 48} = {}) {\n" +
+    '  const sections = [], buttons = [];\n' +
+    '  for (const group of groupTimeline(events,sort)) {\n' +
+    "    const section = element(doc,'section','timeline-group');\n" +
+    '    section.id = `timeline-${group.month}`;\n' +
+    "    section.setAttribute('data-month',group.month);\n" +
+    "    section.setAttribute('tabindex','-1');\n" +
+    "    const heading = element(doc,'h3','timeline-heading',group.label);\n" +
+    '    heading.id = `timeline-heading-${group.month}`;\n' +
+    "    section.setAttribute('aria-labelledby',heading.id);\n" +
+    "    const header = element(doc,'div','timeline-header');\n" +
+    "    header.append(heading,element(doc,'span','month-count',`${group.events.length} 場展覽`));\n" +
+    "    const entries = element(doc,'div','timeline-entries');\n" +
+    '    entries.append(...group.events.map(event=>renderEvent(doc,event,now,maxAgeHours)));\n' +
+    '    section.append(header,entries);\n' +
+    "    const button = element(doc,'button');\n" +
+    "    button.type = 'button';\n" +
+    "    button.setAttribute('data-month',group.month);\n" +
+    "    button.setAttribute('aria-controls',section.id);\n" +
+    "    button.setAttribute('aria-label',`跳至${group.label}，${group.events.length} 場展覽`);\n" +
+    "    button.append(element(doc,'span','',group.label),element(doc,'span','month-total',group.events.length));\n" +
+    "    button.addEventListener('click',()=>{\n" +
+    '      section.focus({preventScroll:true});\n' +
+    "      section.scrollIntoView({block:'start'});\n" +
+    '    });\n' +
+    '    sections.push(section);\n' +
+    '    buttons.push(button);\n' +
+    '  }\n' +
+    '  return {sections,buttons};\n' +
+    '}\n' +
+    '\n' +
+    'export function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new Date()} = {}) {\n' +
+    '  const get = id=>doc.getElementById(id);\n' +
+    "  const disclosure = get('filter-disclosure');\n" +
+    "  if (disclosure && typeof doc.defaultView?.matchMedia === 'function') {\n" +
+    "    const mobile = doc.defaultView.matchMedia('(max-width: 760px)');\n" +
+    '    const syncDisclosure = ()=>{disclosure.open = !mobile.matches;};\n' +
+    '    syncDisclosure();\n' +
+    '    mobile.addEvent'... 7874 more characters
+
+      at TestContext.<anonymous> (file:///C:/aiii/%E5%B1%95%E8%A6%BD/tests/frontend.test.mjs:923:54)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "import {safeURL, isDate, eventStatus, isStale, freshnessPolicy, dataHealth, filterEvents, getFacets, loadEvents} from './core.mjs?v=timeline-1';\n\nexport function renderSources(doc, data, now = new Date()) {\n  const health = dataHealth(data,now);\n  const {intervalHours,graceHours,maxAgeHours} = freshnessPolicy(data);\n  const times = [];\n  for (const [label,value] of [['最近部分成功（至少一來源）',data.last_success_at],['最近全部成功（所有來源）',data.last_full_success_at],['檔案產生時間（非查核成功時間）',data.generated_at]]) {\n    times.push(element(doc,'dt','',label),element(doc,'dd','',instant(value)));\n  }\n  const cadence = intervalHours === null\n    ? `未提供有效更新週期，沿用舊版 ${duration(maxAgeHours)}新鮮度門檻。`\n    : `${intervalHours === 168 ? '每週更新' : `每 ${duration(intervalHours)}更新`}；寬限 ${graceHours} 小時；超過 ${duration(maxAgeHours)}無成功查核才標示過期。`;\n  times.push(element(doc,'dt','','更新週期與新鮮度'),element(doc,'dd','',cadence));\n  if (data.discovery?.mode === 'official_catalogs' && Array.isArray(data.discovery.catalogs)) {\n    const count = value=>Number.isSafeInteger(value) && value >= 0 ? value : 0;\n    const pending = Array.isArray(data.discovery.candidates) ? data.discovery.candidates.length : 0;\n    times.push(element(doc,'dt','','官方名錄探索（非全網搜尋）'),element(doc,'dd','',`每週一臺灣時間 08:17 執行；本次新增 ${count(data.discovery.new_events)} 筆，待確認 ${pending} 筆（未上架）。`));\n    for (const catalog of data.discovery.catalogs) {\n      if (!catalog || typeof catalog.name !== 'string') continue;\n      const label=element(doc,'dt');\n      label.append(externalLink(doc,catalog.name,catalog.url));\n      const state=catalog.status==='ok' ? '本次掃描成功' : '本次未完整完成';\n      times.push(label,element(doc,'dd','',`${state} · 成功讀取 ${count(catalog.pages_checked)} 頁；最後完整成功：${instant(catalog.last_success_at)}`));\n    }\n  }\n  const sources = data.sources.map(source => {\n    const entry = element(doc,'section','source-entry');\n    const heading = element(doc,'h3');\n    heading.append(externalLink(doc,source.name || source.id,source.url));\n    const count = data.events.filter(event=>event.source_id === source.id).length;\n    entry.append(heading,element(doc,'p',source.status === 'ok' ? '' : 'source-error',source.status === 'ok' ? `本次查核成功 · 收錄 ${count} 筆展覽` : `本次查核失敗 · 保留 ${count} 筆展覽，請至官方網站確認。`));\n    entry.append(element(doc,'p','',`最近嘗試：${source.last_attempt_at ? instant(source.last_attempt_at) : '尚無執行紀錄'}`),element(doc,'p','',`最後成功：${instant(source.last_success_at)}`));\n    if (isStale(source.last_success_at,now,maxAgeHours)) entry.append(element(doc,'p','source-error',staleMessage(maxAgeHours)));\n    return entry;\n  });\n  return {summary:`${health.successful} / ${health.total} 來源本次查核成功`,sources,times};\n}\n\nconst STATUS_LABELS = {upcoming:'尚未開始',ongoing:'展出中',ended:'已結束',unknown:'日期待確認'};\n\nfunction element(doc, tag, className = '', text) {\n  const node = doc.createElement(tag);\n  if (className) node.className = className;\n  if (text !== undefined) node.textContent = text;\n  return node;\n}\n\nfunction externalLink(doc, title, value, className = '') {\n  const url = safeURL(value);\n  if (!url) return element(doc,'span',className,`${title}（連結待確認）`);\n  const link = element(doc,'a',className,title);\n  link.href = url;\n  link.target = '_blank';\n  link.rel = 'noopener noreferrer';\n  link.setAttribute('aria-label',`${title}（另開視窗）`);\n  return link;\n}\n\nfunction instant(value) {\n  if (!value || !Number.isFinite(new Date(value).getTime())) return '尚無成功紀錄';\n  return `${new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(value))}（臺灣時間）`;\n}\n\nfunction duration(hours) {\n  return hours >= 72 && hours % 24 === 0 ? `${hours / 24} 天` : `${hours} 小時`;\n}\n\nfunction staleMessage(maxAgeHours) {\n  const hours = Number.isFinite(maxAgeHours) && maxAgeHours >= 0 ? maxAgeHours : 48;\n  return `資料可能過期：超過 ${duration(hours)} 無成功查核，或成功時間缺漏、無效或在未來；請以官方公告為準。`;\n}\n\nexport function renderEvent(doc, event, now = new Date(), maxAgeHours = 48) {\n  const row = element(doc,'article','event-row');\n  row.setAttribute('data-id',event.id);\n  const date = element(doc,'div','event-date');\n  date.setAttribute('aria-hidden','true');\n  const datesKnown = isDate(event.start_date) && isDate(event.end_date) && event.start_date <= event.end_date;\n  if (datesKnown) {\n    date.append(element(doc,'span','date-month',event.start_date.slice(0,7).replace('-','.')),element(doc,'span','date-day',event.start_date.slice(8)),element(doc,'span','date-through',`至 ${event.end_date.slice(0,7) === event.start_date.slice(0,7) ? event.end_date.slice(8) : event.end_date.slice(0,10).replaceAll('-','.')} 止`));\n  } else date.append(element(doc,'span','date-unknown','日期待確認'));\n  const content = element(doc,'div','event-content');\n  const status = eventStatus(event,now);\n  const kicker = element(doc,'div','event-kicker');\n  kicker.append(element(doc,'span',`event-state event-state--${status}`,STATUS_LABELS[status]));\n  for (const topic of event.topics || []) kicker.append(element(doc,'span','event-topic',topic));\n  const heading = element(doc,'h3');\n  heading.append(externalLink(doc,event.title,event.official_url));\n  content.append(kicker,heading);\n  const facts = element(doc,'div','event-facts');\n  const range = element(doc,'p','event-range');\n  range.append(element(doc,'span','fact-label','展期'));\n  if (datesKnown) {\n    const start = element(doc,'time','',event.start_date); start.dateTime = event.start_date;\n    const end = element(doc,'time','',event.end_date); end.dateTime = event.end_date;\n    range.append(start,element(doc,'span','',' — '),end);\n  } else range.append(element(doc,'span','','日期待確認'));\n  const location = element(doc,'div','event-place');\n  const locality = element(doc,'p','event-location');\n  locality.append(element(doc,'span','fact-label','地點'),element(doc,'span','',[event.country,event.city].filter(Boolean).join(' · ') || '地點待公布'));\n  location.append(locality,element(doc,'p','event-venue',event.venue || '場地待公布'));\n  facts.append(range,location);\n  content.append(facts);\n  const actions = element(doc,'div','event-actions');\n  actions.append(externalLink(doc,'官方網站',event.official_url),externalLink(doc,'公告來源',event.source_url));\n  const details = element(doc,'details','event-details');\n  details.append(element(doc,'summary','','更多資訊'));\n  if (event.title_original && event.title_original !== event.title) details.append(element(doc,'p','event-original',event.title_original));\n  if (event.summary) details.append(element(doc,'p','event-summary',event.summary));\n  details.append(element(doc,'p','event-timezone',`展覽當地日期 · ${event.timezone || '時區待確認'}`));\n  const meta = element(doc,'div','event-meta');\n  if (event.organizer) meta.append(element(doc,'span','',`主辦：${event.organizer}`));\n  meta.append(element(doc,'span','event-verified',`最後成功查核：${instant(event.last_verified_at)}`));\n  details.append(meta);\n  actions.append(details);\n  content.append(actions);\n  const warnings = [];\n  if (isStale(event.last_verified_at,now,maxAgeHours)) warnings.push(staleMessage(maxAgeHours));\n  if (event.source_status === 'error') warnings.push('本來源本次查核失敗，顯示上次成功資料。');\n  if (warnings.length) content.append(element(doc,'p','event-warning',warnings.join(' ')));\n  row.append(date,content);\n  return row;\n}\n\n// Input is already ordered by core.filterEvents; preserve that order inside each month.\nexport function groupTimeline(events, sort = 'date-asc') {\n  const months = new Map();\n  for (const event of events) {\n    const known = isDate(event.start_date) && isDate(event.end_date) && event.start_date <= event.end_date;\n    const month = known ? event.start_date.slice(0,7) : 'unknown';\n    if (!months.has(month)) months.set(month,[]);\n    months.get(month).push(event);\n  }\n  return [...months.keys()].sort((a,b)=>{\n    if (a === 'unknown') return 1;\n    if (b === 'unknown') return -1;\n    return (sort === 'date-desc' ? -1 : 1) * a.localeCompare(b);\n  }).map(month=>({month,label:month === 'unknown' ? '日期待確認' : `${month.slice(0,4)} 年 ${Number(month.slice(5))} 月`,events:months.get(month)}));\n}\n\nexport function renderTimeline(doc, events, {sort = 'date-asc', now = new Date(), maxAgeHours = 48} = {}) {\n  const sections = [], buttons = [];\n  for (const group of groupTimeline(events,sort)) {\n    const section = element(doc,'section','timeline-group');\n    section.id = `timeline-${group.month}`;\n    section.setAttribute('data-month',group.month);\n    section.setAttribute('tabindex','-1');\n    const heading = element(doc,'h3','timeline-heading',group.label);\n    heading.id = `timeline-heading-${group.month}`;\n    section.setAttribute('aria-labelledby',heading.id);\n    const header = element(doc,'div','timeline-header');\n    header.append(heading,element(doc,'span','month-count',`${group.events.length} 場展覽`));\n    const entries = element(doc,'div','timeline-entries');\n    entries.append(...group.events.map(event=>renderEvent(doc,event,now,maxAgeHours)));\n    section.append(header,entries);\n    const button = element(doc,'button');\n    button.type = 'button';\n    button.setAttribute('data-month',group.month);\n    button.setAttribute('aria-controls',section.id);\n    button.setAttribute('aria-label',`跳至${group.label}，${group.events.length} 場展覽`);\n    button.append(element(doc,'span','',group.label),element(doc,'span','month-total',group.events.length));\n    button.addEventListener('click',()=>{\n      section.focus({preventScroll:true});\n      section.scrollIntoView({block:'start'});\n    });\n    sections.push(section);\n    buttons.push(button);\n  }\n  return {sections,buttons};\n}\n\nexport function createDirectory(doc, {fetcher = globalThis.fetch, now = ()=>new Date()} = {}) {\n  const get = id=>doc.getElementById(id);\n  const disclosure = get('filter-disclosure');\n  if (disclosure && typeof doc.defaultView?.matchMedia === 'function') {\n    const mobile = doc.defaultView.matchMedia('(max-width: 760px)');\n    const syncDisclosure = ()=>{disclosure.open = !mobile.matches;};\n    syncDisclosure();\n    mobile.addEvent"... 7874 more characters,
+    expected: /filter-disclosure|matchMedia|syncDisclosure/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
