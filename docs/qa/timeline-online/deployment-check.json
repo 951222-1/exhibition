@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "run_id": "47974010588",
+  "trigger_sha": "f77163ea3dc632024f12c8c6956d2bb92cd24e9d",
+  "deployment_sha": "2eb33af4c87a06d08f80bbdeff1d541ea2305b85",
+  "release": "timeline-1",
+  "region_values": [
+    "taiwan",
+    "overseas"
+  ],
+  "default_region": "taiwan",
+  "backend_configuration_unchanged": true,
+  "events": 10,
+  "taiwan_records": 4,
+  "overseas_records": 6,
+  "successful_sources": 10,
+  "source_count": 10,
+  "last_success_at": "2026-12-08T02:50:21Z",
+  "catalogs": [
+    {
+      "id": "messe-international",
+      "status": "partial"
+    },
+    {
+      "id": "chanchao-taiwan",
+      "status": "ok"
+    }
+  ],
+  "workflow_active": true,
+  "artifacts": [
+    {
+      "path": "index.html",
+      "url": "https://951222-1.github.io/exhibition/",
+      "same_ignoring_line_endings": true,
+      "sha256_normalized": "cebaf930952293238ee74ea645ec76a7f8aa779031e668f6425d408534fd728b"
+    },
+    {
+      "path": "assets/style.css",
+      "url": "https://951222-1.github.io/exhibition/assets/style.css?v=timeline-1",
+      "same_ignoring_line_endings": true,
+      "sha256_normalized": "17a7963ef4e58c4527be96554df4933c76e64a25170b45c5b145eb5556d7d3ec"
+    },
+    {
+      "path": "assets/app.js",
+      "url": "https://951222-1.github.io/exhibition/assets/app.js?v=timeline-1",
+      "same_ignoring_line_endings": true,
+      "sha256_normalized": "a50d05730eb66af85e8f4eec9c4d69a920e531887e56861fa7b9f869f21076b9"
+    },
+    {
+      "path": "assets/core.mjs",
+      "url": "https://951222-1.github.io/exhibition/assets/core.mjs?v=timeline-1",
+      "same_ignoring_line_endings": true,
+      "sha256_normalized": "6bdb9bc953b845196cb78ccb7ae086fea519c4bf6e3dd7108da98abe9cd47545"
+    },
+    {
+      "path": "data/events.json",
+      "url": "https://951222-1.github.io/exhibition/data/events.json?verification=47974010588",
+      "same_ignoring_line_endings": true,
+      "sha256_normalized": "32a5d2d613193921c5236f17abe5ff5ebfe69c32d983ca1224eb14250899b495"
+    }
+  ]
+}
